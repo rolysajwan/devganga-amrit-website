@@ -1,0 +1,76 @@
+/* Typography adjustments for Devanagari, Bengali and Tamil text.
+   Imported after design.css so these win. Latin/English is untouched. */
+
+/* Letter-spacing splits conjuncts and combining marks in Indic scripts, and
+   uppercase has no meaning there. */
+html:is(:lang(hi), :lang(bn), :lang(mr), :lang(ta))
+  :is(
+    h2,
+    h3,
+    .eyebrow,
+    .section-index,
+    .hero-note,
+    .hero-subtitle,
+    .stage-coords span,
+    .stage-coords small,
+    .brand-copy small,
+    .origin-chip small,
+    .origin-chip strong,
+    .product-caption small,
+    .product-subtitle,
+    .specs dt,
+    .ritual-warning,
+    .coming-soon-badge,
+    .coming-soon-eyebrow,
+    .coming-soon-dialog h2,
+    .btn,
+    .lang-switch__button,
+    main:not(#main) h1,
+    main:not(#main) h2
+  ) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Taller line boxes so matras above/below the line are not clipped. */
+html:is(:lang(hi), :lang(bn), :lang(mr), :lang(ta))
+  :is(
+    h2,
+    h3,
+    .hero-subtitle,
+    .origin-chip strong,
+    .coming-soon-dialog h2,
+    main:not(#main) h1,
+    main:not(#main) h2
+  ) {
+  line-height: 1.35;
+}
+
+html:is(:lang(hi), :lang(bn), :lang(mr), :lang(ta)) :is(em, .hero-subtitle) {
+  font-style: normal;
+}
+
+/* Long words must wrap instead of overflowing narrow cards on small screens. */
+html:is(:lang(hi), :lang(bn), :lang(mr), :lang(ta))
+  :is(h2, h3, p, li, dd, dt, a, button, strong, small, figcaption) {
+  overflow-wrap: anywhere;
+}
+
+/* Header: longer labels need a little less padding on mid-width screens. */
+@media (min-width: 961px) and (max-width: 1060px) {
+  html:not(:lang(en)) .brand-copy small {
+    display: none;
+  }
+
+  html:not(:lang(en)) .nav-cta svg {
+    display: none;
+  }
+
+  html:not(:lang(en)) .site-header .navigation {
+    gap: 0;
+  }
+
+  html:not(:lang(en)) .site-header .navigation a {
+    font-size: 0.8125rem;
+  }
+}
