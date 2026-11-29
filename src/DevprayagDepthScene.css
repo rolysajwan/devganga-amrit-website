@@ -23,7 +23,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 55%;
+  /* Keeps the ghat tip (about 48% down the photo) and the rapids in view. */
+  object-position: 45% 48%;
 }
 
 /* Midground: a soft veil of river light with a faint champagne glow. */
@@ -46,7 +47,7 @@
 
 /* Foreground: the existing bottle artwork, unaltered, as a framed card. */
 .dg-depth__product {
-  top: 9%;
+  top: 30%;
   right: 6%;
   width: 34%;
   aspect-ratio: 1024 / 1535;
@@ -83,10 +84,16 @@
 
 @media (max-width: 640px) {
   .dg-depth__product {
-    top: 7%;
+    top: 24%;
     right: 5%;
-    width: 32%;
+    width: 30%;
     border-radius: var(--r-sm);
+  }
+}
+
+@media (max-width: 400px) {
+  .dg-depth__product {
+    top: 20%;
   }
 }
 

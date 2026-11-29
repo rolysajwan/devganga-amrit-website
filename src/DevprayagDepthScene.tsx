@@ -3,8 +3,11 @@ import { reducedMotion } from './effects'
 import './DevprayagDepthScene.css'
 
 type Props = {
-  /** Devprayag aerial photograph (background layer). */
+  /** Background photograph (largest file, used as the fallback src). */
   aerialSrc: string
+  /** Optional responsive candidates for the background photograph. */
+  aerialSrcSet?: string
+  aerialSizes?: string
   /** Alt text for the aerial photograph. */
   aerialAlt: string
   /** Existing product bottle artwork, shown unaltered (foreground layer). */
@@ -30,6 +33,8 @@ type Props = {
  */
 export default function DevprayagDepthScene({
   aerialSrc,
+  aerialSrcSet,
+  aerialSizes,
   aerialAlt,
   productSrc,
   children,
@@ -120,8 +125,10 @@ export default function DevprayagDepthScene({
       <div ref={bgRef} className="dg-depth__layer dg-depth__bg">
         <img
           src={aerialSrc}
-          width={864}
-          height={1536}
+          srcSet={aerialSrcSet}
+          sizes={aerialSizes}
+          width={1088}
+          height={1445}
           alt={aerialAlt}
           loading="lazy"
           decoding="async"
