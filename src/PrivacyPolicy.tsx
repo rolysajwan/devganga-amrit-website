@@ -1,8 +1,11 @@
 import { ArrowLeft } from 'lucide-react'
+import { useI18n } from './i18n/I18nProvider'
 
 const base = import.meta.env.BASE_URL
 
 function PrivacyPolicy() {
+const { lang, t } = useI18n()
+
 return (
 <main className="section-pad">
 <div style={{ maxWidth: '850px', margin: '0 auto' }}>
@@ -10,20 +13,26 @@ return (
 href={base}
 className="underlined-link"
 >
-<ArrowLeft size={16} /> Back to Home
+<ArrowLeft size={16} /> {t('legal.back')}
 </a>
 
     <p className="eyebrow" style={{ marginTop: '40px' }}>
-      DEVGANGA AMRIT · WEBSITE POLICY
+      {t('legal.eyebrow')}
     </p>
 
     <h1 style={{ marginBottom: '16px' }}>
-      Privacy <em>Policy</em>
+      {t('legal.privacy.title.a')} <em>{t('legal.privacy.title.b')}</em>
     </h1>
 
     <p style={{ lineHeight: 1.8 }}>
-      Last updated: 16 November 2026
+      {t('legal.updated')}
     </p>
+
+    {lang !== 'en' && (
+      <p style={{ lineHeight: 1.8 }}>
+        <em>{t('legal.notice')}</em>
+      </p>
+    )}
 
     <p style={{ lineHeight: 1.9 }}>
       DevGanga Amrit respects your privacy. This Privacy
