@@ -30,6 +30,7 @@ import {
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
 import LanguageSwitcher from './LanguageSwitcher'
+import './StoryFigure.css'
 import { useI18n } from './i18n/I18nProvider'
 import type { MessageKey } from './i18n/messages'
 
@@ -53,6 +54,10 @@ const img = {
   product768: `${base}images/product-bottle-768.webp`,
   poster: `${base}images/devganga-amrit-poster.png`,
   aerial: `${base}images/devprayag-aerial.webp`,
+  confluence1088: `${base}images/devprayag-confluence-1088.webp`,
+  confluence720: `${base}images/devprayag-confluence-720.webp`,
+  ghat1088: `${base}images/riverside-ghat-1088.webp`,
+  ghat720: `${base}images/riverside-ghat-720.webp`,
   founder: `${base}images/founder-thumb.webp`,
 }
 
@@ -441,6 +446,19 @@ function App() {
               </div>
             </div>
 
+            <figure className="story-figure" data-reveal>
+              <img
+                src={img.ghat1088}
+                srcSet={`${img.ghat720} 720w, ${img.ghat1088} 1088w`}
+                sizes="(max-width: 600px) 92vw, 520px"
+                width={1088}
+                height={1444}
+                alt={t('alt.ghat')}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
             <ul className="values" aria-label={t('values.label')}>
               <li data-reveal>
                 <Mountain size={26} strokeWidth={1.25} aria-hidden="true" />
@@ -505,8 +523,10 @@ function App() {
           <div className="wrap origin-grid">
             <div className="origin-figure" data-reveal>
               <DevprayagDepthScene
-                aerialSrc={img.aerial}
-                aerialAlt={t('alt.aerial')}
+                aerialSrc={img.confluence1088}
+                aerialSrcSet={`${img.confluence720} 720w, ${img.confluence1088} 1088w`}
+                aerialSizes="(max-width: 900px) min(92vw, 520px), 480px"
+                aerialAlt={t('alt.confluence')}
                 productSrc={img.product768}
               >
                 <div className="glass origin-chip">
