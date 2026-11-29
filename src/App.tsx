@@ -29,19 +29,22 @@ import {
   useScrollEffects,
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
+import LanguageSwitcher from './LanguageSwitcher'
+import { useI18n } from './i18n/I18nProvider'
+import type { MessageKey } from './i18n/messages'
 
 const base = import.meta.env.BASE_URL
-const navItems = [
-  { label: 'Home', href: '#home', id: 'home' },
-  { label: 'Our Story', href: '#story', id: 'story' },
-  { label: 'Devprayag', href: '#devprayag', id: 'devprayag' },
-  { label: 'The Product', href: '#product', id: 'product' },
-  { label: 'Founder', href: `${base}founder/`, id: '' },
+const navItems: { labelKey: MessageKey; href: string; id: string }[] = [
+  { labelKey: 'nav.home', href: '#home', id: 'home' },
+  { labelKey: 'nav.story', href: '#story', id: 'story' },
+  { labelKey: 'nav.devprayag', href: '#devprayag', id: 'devprayag' },
+  { labelKey: 'nav.product', href: '#product', id: 'product' },
+  { labelKey: 'nav.founder', href: `${base}founder/`, id: '' },
 ]
 const sectionIds = navItems.filter((item) => item.id).map((item) => item.id)
 
-const whatsappLink =
-  'https://wa.me/919643345474?text=Hello%2C%20DEVGANGA%20AMRIT%20Team!%20I%20would%20like%20to%20know%20more%20about%20your%20Ganga%20Jal%20product.'
+const whatsappLink = (message: string) =>
+  `https://wa.me/919643345474?text=${encodeURIComponent(message)}`
 
 const img = {
   logo128: `${base}images/logo-128.png`,
@@ -53,13 +56,13 @@ const img = {
   founder: `${base}images/founder-thumb.webp`,
 }
 
-const occasions = [
-  { label: 'Puja', Icon: Flower2 },
-  { label: 'Abhishek', Icon: Droplets },
-  { label: 'Havan', Icon: Flame },
-  { label: 'Tarpan', Icon: Hand },
-  { label: 'Shraddh', Icon: Landmark },
-  { label: 'Festivals', Icon: Sparkles },
+const occasions: { labelKey: MessageKey; Icon: typeof Flower2 }[] = [
+  { labelKey: 'occasion.puja', Icon: Flower2 },
+  { labelKey: 'occasion.abhishek', Icon: Droplets },
+  { labelKey: 'occasion.havan', Icon: Flame },
+  { labelKey: 'occasion.tarpan', Icon: Hand },
+  { labelKey: 'occasion.shraddh', Icon: Landmark },
+  { labelKey: 'occasion.festivals', Icon: Sparkles },
 ]
 
 type Marketplace = 'amazon' | 'flipkart' | 'meesho'
@@ -81,55 +84,49 @@ function AmazonLogo() {
   )
 }
 
-const highlights = [
-  {
-    Icon: Droplets,
-    title: 'From Devprayag',
-    text: 'At the meeting of two sacred rivers',
-  },
-  {
-    Icon: Flower2,
-    title: 'For Puja',
-    text: 'For your sacred rituals and worship',
-  },
-  {
-    Icon: Mountain,
-    title: 'Himalayan Heritage',
-    text: 'Rooted in the spiritual landscape of Uttarakhand',
-  },
+const highlights: {
+  Icon: typeof Flower2
+  titleKey: MessageKey
+  textKey: MessageKey
+}[] = [
+  { Icon: Droplets, titleKey: 'highlight.1.title', textKey: 'highlight.1.text' },
+  { Icon: Flower2, titleKey: 'highlight.2.title', textKey: 'highlight.2.text' },
+  { Icon: Mountain, titleKey: 'highlight.3.title', textKey: 'highlight.3.text' },
 ]
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 function Brand({ footer = false }: { footer?: boolean }) {
+  const { t } = useI18n()
   return (
     <a
       href="#home"
       className={footer ? 'brand footer-brand' : 'brand'}
-      aria-label="DevGanga Amrit home"
+      aria-label={t('brand.home')}
     >
       <span className="brand-symbol">
         <img
           src={footer ? img.logo512 : img.logo128}
           width={footer ? 512 : 128}
           height={footer ? 512 : 128}
-          alt="DevGanga Amrit logo"
+          alt={t('brand.logoAlt')}
         />
       </span>
       <span className="brand-copy">
         <strong>DEVGANGA AMRIT</strong>
-        <small>THE SPIRIT OF DEVPRAYAG</small>
+        <small>{t('brand.tagline')}</small>
       </span>
     </a>
   )
 }
 
 function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
+  const { t } = useI18n()
   return (
     <div
       className="marketplace-buttons"
       role="group"
-      aria-label="Marketplace launch updates"
+      aria-label={t('market.groupLabel')}
     >
       {marketplaces.map(({ id, name, logoSrc }) => (
         <button
@@ -147,7 +144,9 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
             )}
           </span>
           <span className="mp-btn__divider" aria-hidden="true" />
-          <span className="mp-btn__label">Buy on {name}</span>
+          <span className="mp-btn__label">
+            {t('market.buy', { name })}
+          </span>
           <span className="mp-btn__arrow" aria-hidden="true">
             <ArrowRight size={15} strokeWidth={2} />
           </span>
@@ -164,6 +163,7 @@ function ComingSoonDialog({
   open: boolean
   onClose: () => void
 }) {
+  const { t } = useI18n()
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -198,29 +198,23 @@ function ComingSoonDialog({
         <button
           className="coming-soon-close"
           type="button"
-          aria-label="Close coming soon message"
+          aria-label={t('dialog.close')}
           onClick={closeDialog}
           autoFocus
         >
           <X size={19} aria-hidden="true" />
         </button>
-        <span className="coming-soon-badge">Coming Soon</span>
-        <p className="coming-soon-eyebrow">A little something is on its way</p>
-        <h2 id="coming-soon-title">A Sacred Journey Is About to Begin.</h2>
+        <span className="coming-soon-badge">{t('dialog.badge')}</span>
+        <p className="coming-soon-eyebrow">{t('dialog.eyebrow')}</p>
+        <h2 id="coming-soon-title">{t('dialog.title')}</h2>
         <div className="coming-soon-copy">
-          <p>Thank you for your interest in DevGanga Amrit.</p>
-          <p>
-            We're preparing to bring our sacred offering to this marketplace.
-            Our launch is coming soon, and we'd love for you to be part of the
-            journey.
-          </p>
+          <p>{t('dialog.p1')}</p>
+          <p>{t('dialog.p2')}</p>
         </div>
-        <p className="coming-soon-closing">
-          Stay connected. The wait will be worth it.
-        </p>
+        <p className="coming-soon-closing">{t('dialog.closing')}</p>
         <p className="coming-soon-signature">
-          With devotion,
-          <strong>Team DevGanga Amrit</strong>
+          {t('dialog.signature')}
+          <strong>{t('dialog.team')}</strong>
         </p>
       </div>
     </dialog>
@@ -228,6 +222,7 @@ function ComingSoonDialog({
 }
 
 function App() {
+  const { t } = useI18n()
   const [menuOpen, setMenuOpen] = useState(false)
   const [marketplaceDialogOpen, setMarketplaceDialogOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -268,7 +263,7 @@ function App() {
       </div>
 
       <a className="skip-link" href="#main">
-        Skip to content
+        {t('meta.skip')}
       </a>
 
       {/* HEADER */}
@@ -283,18 +278,18 @@ function App() {
         <nav
           id="site-navigation"
           className={menuOpen ? 'navigation navigation-open' : 'navigation'}
-          aria-label="Primary"
+          aria-label={t('nav.primaryLabel')}
         >
           {navItems.map((item, i) => (
             <a
-              key={item.label}
+              key={item.href}
               href={item.href}
               className={active === item.id ? 'is-active' : undefined}
               aria-current={active === item.id ? 'true' : undefined}
               style={delay(60 + i * 45)}
               onClick={closeMenu}
             >
-              {item.label}
+              {t(item.labelKey)}
             </a>
           ))}
 
@@ -304,15 +299,17 @@ function App() {
             style={delay(60 + navItems.length * 45)}
             onClick={closeMenu}
           >
-            Meet the Founder <ArrowRight size={15} />
+            {t('nav.cta')} <ArrowRight size={15} />
           </a>
         </nav>
+
+        <LanguageSwitcher onOpen={closeMenu} />
 
         <button
           className="menu-toggle"
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
           aria-expanded={menuOpen}
           aria-controls="site-navigation"
         >
@@ -329,7 +326,7 @@ function App() {
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <p className="eyebrow rise" style={delay(80)}>
-                Inspired by the sacred confluence
+                {t('hero.eyebrow')}
               </p>
 
               <h1>
@@ -342,26 +339,25 @@ function App() {
               </h1>
 
               <p className="hero-subtitle rise" style={delay(380)}>
-                A sacred connection to Devprayag
+                {t('hero.subtitle')}
               </p>
               <p className="hero-description rise" style={delay(450)}>
-                Inspired by the confluence of the Alaknanda and Bhagirathi, for
-                your puja and sacred rituals.
+                {t('hero.description')}
               </p>
 
               <div className="hero-actions rise" style={delay(540)}>
                 <a href="#devprayag" className="btn btn-primary">
-                  Explore the Origin <ArrowRight size={17} />
+                  {t('hero.cta.origin')} <ArrowRight size={17} />
                 </a>
                 <a href="#story" className="btn btn-glass">
-                  Our Story
+                  {t('hero.cta.story')}
                 </a>
               </div>
 
               <p className="hero-note rise" style={delay(640)}>
-                A heritage that flows through generations
+                {t('hero.note.a')}
                 <span aria-hidden="true"> · </span>
-                Rooted in heritage
+                {t('hero.note.b')}
               </p>
             </div>
 
@@ -373,22 +369,22 @@ function App() {
                     src={img.aerial}
                     width={864}
                     height={1536}
-                    alt="Aerial view of Devprayag, where the Bhagirathi and Alaknanda rivers meet to form the Ganga"
+                    alt={t('alt.aerial')}
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
                   />
                   <div className="stage-wash" aria-hidden="true" />
 
-                  <div className="glass stage-panel" aria-label="Brand highlights">
-                    {highlights.map(({ Icon, title, text }) => (
-                      <div className="stage-row" key={title}>
+                  <div className="glass stage-panel" aria-label={t('hero.panelLabel')}>
+                    {highlights.map(({ Icon, titleKey, textKey }) => (
+                      <div className="stage-row" key={titleKey}>
                         <span className="stage-icon" aria-hidden="true">
                           <Icon size={19} strokeWidth={1.5} />
                         </span>
                         <span>
-                          <strong>{title}</strong>
-                          <small>{text}</small>
+                          <strong>{t(titleKey)}</strong>
+                          <small>{t(textKey)}</small>
                         </span>
                       </div>
                     ))}
@@ -399,7 +395,7 @@ function App() {
                   <span>
                     30°08&apos; N <i /> 78°35&apos; E
                   </span>
-                  <small>DEVPRAYAG · UTTARAKHAND</small>
+                  <small>{t('hero.coords')}</small>
                 </div>
 
                 <div className="glass stage-badge" aria-hidden="true">
@@ -412,7 +408,7 @@ function App() {
           <a
             className="scroll-indicator"
             href="#story"
-            aria-label="Scroll to our story"
+            aria-label={t('hero.scrollToStory')}
           >
             <span />
           </a>
@@ -423,51 +419,43 @@ function App() {
         <section className="story section" id="story">
           <div className="wrap">
             <div className="section-head" data-reveal>
-              <span className="section-index">01 / Our philosophy</span>
+              <span className="section-index">{t('story.index')}</span>
             </div>
 
             <div className="story-grid">
               <div data-reveal style={delay(60)}>
-                <p className="eyebrow">More than a place. A feeling.</p>
+                <p className="eyebrow">{t('story.eyebrow')}</p>
                 <h2>
-                  A sacred tradition,
+                  {t('story.title.a')}
                   <br />
-                  <em>carried with care.</em>
+                  <em>{t('story.title.b')}</em>
                 </h2>
               </div>
 
               <div className="story-copy" data-reveal style={delay(160)}>
-                <p>
-                  Some places are more than destinations. They hold memories,
-                  traditions and a sense of belonging that travels across
-                  generations.
-                </p>
-                <p>
-                  DevGanga Amrit draws inspiration from Devprayag, the revered
-                  Himalayan confluence, bringing the spirit of this heritage
-                  into your moments of prayer and devotion.
-                </p>
+                <p>{t('story.p1')}</p>
+                <p>{t('story.p2')}</p>
                 <a className="link-arrow" href="#devprayag">
-                  The story of our origin <ArrowRight size={16} />
+                  {t('story.link')} <ArrowRight size={16} />
                 </a>
               </div>
             </div>
 
-            <ul className="values" aria-label="Brand values">
+            <ul className="values" aria-label={t('values.label')}>
               <li data-reveal>
                 <Mountain size={26} strokeWidth={1.25} aria-hidden="true" />
-                <h3>Himalayan Roots</h3>
-                <p>Inspired by the land of Devprayag.</p>
+                <h3>{t('value.1.title')}</h3>
+                <p>{t('value.1.text')}</p>
               </li>
               <li data-reveal style={delay(100)}>
                 <Sparkles size={26} strokeWidth={1.25} aria-hidden="true" />
-                <h3>Living Heritage</h3>
-                <p>Honouring traditions of devotion.</p>
+                <h3>{t('value.2.title')}</h3>
+                <p>{t('value.2.text')}</p>
               </li>
               <li data-reveal style={delay(200)}>
                 <ShieldCheck size={26} strokeWidth={1.25} aria-hidden="true" />
-                <h3>Thoughtful Purpose</h3>
-                <p>Created for religious and ritual use.</p>
+                <h3>{t('value.3.title')}</h3>
+                <p>{t('value.3.text')}</p>
               </li>
             </ul>
           </div>
@@ -478,19 +466,13 @@ function App() {
         <section className="about section section-tint" id="about">
           <div className="wrap about-grid">
             <div data-reveal>
-              <span className="section-index">About DEVGANGA AMRIT</span>
+              <span className="section-index">{t('about.index')}</span>
               <h2>
-                Rooted in faith.
+                {t('about.title.a')}
                 <br />
-                <em>Inspired by Devprayag.</em>
+                <em>{t('about.title.b')}</em>
               </h2>
-              <p className="lede">
-                DEVGANGA AMRIT is a spiritual heritage brand inspired by the
-                sacred traditions and natural beauty of Devprayag,
-                Uttarakhand. Our purpose is to bring an expression of this
-                heritage into homes and places of worship through products
-                intended for religious and ritual use.
-              </p>
+              <p className="lede">{t('about.lede')}</p>
             </div>
 
             <aside className="glass founder-card" data-reveal style={delay(140)}>
@@ -499,19 +481,19 @@ function App() {
                 src={img.founder}
                 width={320}
                 height={320}
-                alt="Rahul Sajwan, founder of DevGanga Amrit"
+                alt={t('founder.alt')}
                 loading="lazy"
                 decoding="async"
               />
-              <span className="eyebrow">The person behind the vision</span>
-              <h3>Meet Rahul Sajwan</h3>
-              <p>Founder of DevGanga Amrit</p>
+              <span className="eyebrow">{t('founder.eyebrow')}</span>
+              <h3>{t('founder.name')}</h3>
+              <p>{t('founder.role')}</p>
               <a
                 href={`${base}founder/`}
                 className="btn btn-primary"
-                aria-label="Meet Rahul Sajwan, founder of DevGanga Amrit"
+                aria-label={t('founder.cardLabel')}
               >
-                Meet the Founder <ArrowRight size={16} />
+                {t('nav.cta')} <ArrowRight size={16} />
               </a>
             </aside>
           </div>
@@ -524,32 +506,27 @@ function App() {
             <div className="origin-figure" data-reveal>
               <DevprayagDepthScene
                 aerialSrc={img.aerial}
-                aerialAlt="Aerial view of Devprayag, where the Bhagirathi and Alaknanda rivers meet to form the Ganga"
+                aerialAlt={t('alt.aerial')}
                 productSrc={img.product768}
               >
                 <div className="glass origin-chip">
-                  <small>The confluence</small>
-                  <strong>Bhagirathi &amp; Alaknanda</strong>
+                  <small>{t('origin.chip.label')}</small>
+                  <strong>{t('origin.chip.title')}</strong>
                 </div>
               </DevprayagDepthScene>
             </div>
 
             <div className="origin-copy" data-reveal style={delay(120)}>
-              <span className="section-index">02 / Our origin</span>
-              <p className="eyebrow">In the heart of the Himalayas</p>
+              <span className="section-index">{t('origin.index')}</span>
+              <p className="eyebrow">{t('origin.eyebrow')}</p>
               <h2>
-                Devprayag.
+                {t('origin.title.a')}
                 <br />
-                <em>Where a sacred journey begins.</em>
+                <em>{t('origin.title.b')}</em>
               </h2>
-              <p className="lede">
-                Nestled in Uttarakhand, Devprayag is known for the confluence
-                of the Bhagirathi and Alaknanda rivers, which together form
-                the Ganga. Its landscape and spiritual traditions inspire
-                everything our brand stands for.
-              </p>
+              <p className="lede">{t('origin.lede')}</p>
               <a href="#product" className="btn btn-glass">
-                Explore the collection <ArrowRight size={16} />
+                {t('origin.cta')} <ArrowRight size={16} />
               </a>
             </div>
           </div>
@@ -564,17 +541,14 @@ function App() {
         >
           <div className="wrap">
             <div className="product-heading" data-reveal>
-              <span className="section-index">03 / Our offering</span>
-              <p className="eyebrow">A moment of devotion</p>
+              <span className="section-index">{t('product.index')}</span>
+              <p className="eyebrow">{t('product.eyebrow')}</p>
               <h2>
-                Tradition, held
+                {t('product.title.a')}
                 <br />
-                <em>with reverence.</em>
+                <em>{t('product.title.b')}</em>
               </h2>
-              <p className="lede">
-                An offering inspired by the spiritual heritage of Devprayag,
-                intended for your sacred rituals and moments of prayer.
-              </p>
+              <p className="lede">{t('product.lede')}</p>
             </div>
 
             <div className="product-stage">
@@ -585,13 +559,13 @@ function App() {
                   sizes="(max-width: 900px) 86vw, 460px"
                   width={1024}
                   height={1535}
-                  alt="DEVGANGA AMRIT 250 ml Ganga Jal bottle concept visual, shown against the Devprayag river landscape"
+                  alt={t('product.imageAlt')}
                   loading="lazy"
                   decoding="async"
                 />
                 <figcaption className="glass product-caption">
-                  <small>Concept visual</small>
-                  <strong>Inspired by the sacred Ganga</strong>
+                  <small>{t('product.caption.label')}</small>
+                  <strong>{t('product.caption.title')}</strong>
                 </figcaption>
               </figure>
 
@@ -600,49 +574,41 @@ function App() {
                 data-reveal
                 style={delay(120)}
               >
-                <p className="eyebrow">The DevGanga collection</p>
+                <p className="eyebrow">{t('product.collection')}</p>
                 <h3>DevGanga Amrit</h3>
-                <p className="product-subtitle">Ganga Jal · 250 ml</p>
+                <p className="product-subtitle">{t('product.subtitle')}</p>
 
                 <p className="product-description">
-                  Thoughtfully presented for puja, prayer and religious
-                  observances. A reminder of the spiritual connection between
-                  tradition, place and devotion.
+                  {t('product.description')}
                 </p>
 
                 <dl className="specs">
                   <div>
-                    <dt>Product</dt>
-                    <dd>Ganga Jal</dd>
+                    <dt>{t('spec.product.label')}</dt>
+                    <dd>{t('spec.product.value')}</dd>
                   </div>
                   <div>
-                    <dt>Size</dt>
+                    <dt>{t('spec.size.label')}</dt>
                     <dd>250 ml</dd>
                   </div>
                   <div>
-                    <dt>Intended use</dt>
-                    <dd>Religious &amp; ritual use only</dd>
+                    <dt>{t('spec.use.label')}</dt>
+                    <dd>{t('spec.use.value')}</dd>
                   </div>
                 </dl>
 
-                <p className="ritual-warning">
-                  For religious &amp; ritual use only — not for drinking.
-                </p>
+                <p className="ritual-warning">{t('product.warning')}</p>
 
                 <a href="#contact" className="btn btn-primary">
-                  Enquire About Our Product <ArrowRight size={16} />
+                  {t('product.cta')} <ArrowRight size={16} />
                 </a>
 
                 <p className="availability-note">
-                  Visual concept only. Product availability and pricing are not
-                  confirmed.
+                  {t('product.availability')}
                 </p>
                 <div className="marketplace-launch">
-                  <p className="eyebrow">Our marketplace launch</p>
-                  <p className="marketplace-note">
-                    We are not listed yet. Choose a marketplace to hear about
-                    our upcoming launch.
-                  </p>
+                  <p className="eyebrow">{t('market.eyebrow')}</p>
+                  <p className="marketplace-note">{t('market.note')}</p>
                   <MarketplaceButtons
                     onSelect={() => setMarketplaceDialogOpen(true)}
                   />
@@ -655,17 +621,17 @@ function App() {
                 src={img.poster}
                 width={1024}
                 height={1536}
-                alt="DEVGANGA AMRIT brand poster"
+                alt={t('poster.alt')}
                 loading="lazy"
                 decoding="async"
               />
             </figure>
 
-            <ul className="occasions" data-reveal aria-label="Observances">
-              {occasions.map(({ label, Icon }) => (
-                <li key={label}>
+            <ul className="occasions" data-reveal aria-label={t('occasions.label')}>
+              {occasions.map(({ labelKey, Icon }) => (
+                <li key={labelKey}>
                   <Icon size={22} strokeWidth={1.3} aria-hidden="true" />
-                  <span>{label}</span>
+                  <span>{t(labelKey)}</span>
                 </li>
               ))}
             </ul>
@@ -676,18 +642,15 @@ function App() {
 
         <section className="closing section">
           <div className="wrap closing-inner" data-reveal>
-            <p className="eyebrow">A connection that endures</p>
+            <p className="eyebrow">{t('closing.eyebrow')}</p>
             <h2>
-              Bring tradition
+              {t('closing.title.a')}
               <br />
-              <em>closer to home.</em>
+              <em>{t('closing.title.b')}</em>
             </h2>
-            <p className="lede">
-              Inspired by Devprayag. Created with reverence for your sacred
-              rituals.
-            </p>
+            <p className="lede">{t('closing.lede')}</p>
             <a href="#contact" className="btn btn-primary">
-              Connect With Us <ArrowRight size={16} />
+              {t('closing.cta')} <ArrowRight size={16} />
             </a>
           </div>
         </section>
@@ -700,42 +663,43 @@ function App() {
           <div className="footer-main">
             <div className="footer-brandblock">
               <Brand footer />
-              <p className="footer-story">
-                A spiritual heritage brand inspired by Devprayag, Uttarakhand.
-              </p>
+              <p className="footer-story">{t('footer.story')}</p>
             </div>
 
-            <nav className="footer-col" aria-label="Footer">
-              <span className="eyebrow">Explore</span>
+            <nav className="footer-col" aria-label={t('footer.navLabel')}>
+              <span className="eyebrow">{t('footer.explore')}</span>
               {navItems.slice(1, 5).map((item) => (
-                <a key={item.label} href={item.href}>
-                  {item.label}
+                <a key={item.href} href={item.href}>
+                  {t(item.labelKey)}
                 </a>
               ))}
             </nav>
 
             <div className="footer-col">
-              <span className="eyebrow">Get in touch</span>
+              <span className="eyebrow">{t('footer.touch')}</span>
               <a href="mailto:devgangaamrit@gmail.com">
                 devgangaamrit@gmail.com
               </a>
               <a href="tel:+919643345474">+91 96433 45474</a>
               <a
-                href={whatsappLink}
+                href={whatsappLink(t('whatsapp.message'))}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp Enquiry <ArrowRight size={14} />
+                {t('footer.whatsapp')} <ArrowRight size={14} />
               </a>
             </div>
 
-            <nav className="footer-col footer-social" aria-label="Social media">
-              <span className="eyebrow">Follow us</span>
+            <nav
+              className="footer-col footer-social"
+              aria-label={t('footer.socialLabel')}
+            >
+              <span className="eyebrow">{t('footer.follow')}</span>
               <a
                 href="https://www.instagram.com/devgangaamrit/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow DEVGANGA AMRIT on Instagram (@devgangaamrit)"
+                aria-label={t('footer.instagramLabel')}
               >
                 <Instagram size={18} strokeWidth={1.7} aria-hidden="true" />
                 <span>@devgangaamrit</span>
@@ -744,7 +708,7 @@ function App() {
                 href="https://www.facebook.com/devgangaamrit/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow DEVGANGA AMRIT on Facebook (@devgangaamrit)"
+                aria-label={t('footer.facebookLabel')}
               >
                 <Facebook size={18} strokeWidth={1.7} aria-hidden="true" />
                 <span>@devgangaamrit</span>
@@ -754,12 +718,12 @@ function App() {
 
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} DEVGANGA AMRIT</span>
-            <span>Inspired by Devprayag, Uttarakhand, India</span>
+            <span>{t('footer.inspired')}</span>
             <div className="footer-legal-links">
-              <a href={`${base}?page=privacy-policy`}>Privacy Policy</a>
-              <a href={`${base}?page=terms`}>Terms &amp; Conditions</a>
+              <a href={`${base}?page=privacy-policy`}>{t('footer.privacy')}</a>
+              <a href={`${base}?page=terms`}>{t('footer.terms')}</a>
             </div>
-            <a href="#home">Back to top ↑</a>
+            <a href="#home">{t('footer.top')}</a>
           </div>
         </div>
       </footer>
@@ -767,14 +731,14 @@ function App() {
       {/* FLOATING WHATSAPP BUTTON */}
 
       <a
-        href={whatsappLink}
+        href={whatsappLink(t('whatsapp.message'))}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Enquire about DevGanga Amrit on WhatsApp"
+        aria-label={t('whatsapp.fabLabel')}
         className="glass floating-whatsapp"
       >
         <MessageCircle size={21} />
-        <span>Enquire on WhatsApp</span>
+        <span>{t('whatsapp.fab')}</span>
       </a>
 
       <ComingSoonDialog
