@@ -849,7 +849,7 @@ p {
 }
 
 .stage-coords small {
-  color: var(--ink-3);
+  color: #FFFFFF;
   font-size: 0.625rem;
   letter-spacing: 0.16em;
 }
