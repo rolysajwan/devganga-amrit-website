@@ -29,8 +29,10 @@ import {
   useScrollEffects,
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
+import LivingGlassAtmosphere from './LivingGlassAtmosphere'
 import LanguageSwitcher from './LanguageSwitcher'
 import './StoryFigure.css'
+import './living-glass-atmosphere.css'
 import { useI18n } from './i18n/I18nProvider'
 import type { MessageKey } from './i18n/messages'
 
@@ -76,14 +78,27 @@ type Marketplace = 'amazon' | 'flipkart' | 'meesho'
 // logo files live in public/images/marketplaces/.
 const marketplaces: { id: Marketplace; name: string; logoSrc?: string }[] = [
   { id: 'amazon', name: 'Amazon' },
-  { id: 'flipkart', name: 'Flipkart', logoSrc: `${base}images/marketplaces/flipkart.png` },
-  { id: 'meesho', name: 'Meesho', logoSrc: `${base}images/marketplaces/meesho.png` },
+  {
+    id: 'flipkart',
+    name: 'Flipkart',
+    logoSrc: `${base}images/marketplaces/flipkart.png`,
+  },
+  {
+    id: 'meesho',
+    name: 'Meesho',
+    logoSrc: `${base}images/marketplaces/meesho.png`,
+  },
 ]
 
 // Amazon "a" glyph — Font Awesome Free (CC BY 4.0), fontawesome.com
 function AmazonLogo() {
   return (
-    <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 448 512"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M257.2 162.7c-48.7 1.8-169.5 15.5-169.5 117.5 0 109.5 138.3 114 183.5 43.2 6.5 10.2 35.4 37.5 45.3 46.8l56.8-56S341 288.9 341 261.4V114.3C341 89 316.5 32 228.7 32 140.7 32 94 87 94 136.3l73.5 6.8c16.3-49.5 54.2-49.5 54.2-49.5 40.7-.1 35.5 29.8 35.5 69.1zm0 86.8c0 80-84.2 68-84.2 17.2 0-47.2 50.5-56.7 84.2-57.8v40.6zm136 163.5c-7.7 10-70 67-174.5 67S34.2 408.5 9.7 379c-6.8-7.7 1-11.3 5.5-8.3C88.5 415.2 203 488.5 387.7 401c7.5-3.7 13.3 2 5.5 12zm39.8 2.2c-6.5 15.8-16 26.8-21.2 31-5.5 4.5-9.5 2.7-6.5-3.8s19.3-46.5 12.7-55c-6.5-8.3-37-4.3-48-3.2-10.8 1-13 2-14-.3-2.3-5.7 21.7-15.5 37.5-17.5 15.7-1.8 41-.8 46 5.7 3.7 5.1 0 27.1-6.5 43.1z" />
     </svg>
   )
@@ -103,6 +118,7 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 function Brand({ footer = false }: { footer?: boolean }) {
   const { t } = useI18n()
+
   return (
     <a
       href="#home"
@@ -127,6 +143,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
 
 function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
   const { t } = useI18n()
+
   return (
     <div
       className="marketplace-buttons"
@@ -145,7 +162,13 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
             {id === 'amazon' ? (
               <AmazonLogo />
             ) : (
-              <img src={logoSrc} alt="" width={36} height={36} decoding="async" />
+              <img
+                src={logoSrc}
+                alt=""
+                width={36}
+                height={36}
+                decoding="async"
+              />
             )}
           </span>
           <span className="mp-btn__divider" aria-hidden="true" />
@@ -180,8 +203,10 @@ function ComingSoonDialog({
 
   useEffect(() => {
     if (!open) return
+
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
     return () => {
       document.body.style.overflow = previousOverflow
     }
@@ -247,12 +272,16 @@ function App() {
   // Lock page scroll and support Escape while the mobile menu is open.
   useEffect(() => {
     if (!menuOpen) return
+
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false)
     }
+
     window.addEventListener('keydown', onKey)
+
     return () => {
       document.body.style.overflow = previous
       window.removeEventListener('keydown', onKey)
@@ -326,6 +355,8 @@ function App() {
         {/* HERO */}
 
         <section className="hero" id="home" ref={heroRef} data-parallax>
+          <LivingGlassAtmosphere theme="sangam" />
+
           <div className="hero-glow" aria-hidden="true" />
 
           <div className="wrap hero-inner">
@@ -381,7 +412,10 @@ function App() {
                   />
                   <div className="stage-wash" aria-hidden="true" />
 
-                  <div className="glass stage-panel" aria-label={t('hero.panelLabel')}>
+                  <div
+                    className="glass stage-panel"
+                    aria-label={t('hero.panelLabel')}
+                  >
                     {highlights.map(({ Icon, titleKey, textKey }) => (
                       <div className="stage-row" key={titleKey}>
                         <span className="stage-icon" aria-hidden="true">
@@ -647,7 +681,11 @@ function App() {
               />
             </figure>
 
-            <ul className="occasions" data-reveal aria-label={t('occasions.label')}>
+            <ul
+              className="occasions"
+              data-reveal
+              aria-label={t('occasions.label')}
+            >
               {occasions.map(({ labelKey, Icon }) => (
                 <li key={labelKey}>
                   <Icon size={22} strokeWidth={1.3} aria-hidden="true" />
