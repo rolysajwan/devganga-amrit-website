@@ -4,11 +4,15 @@
    Original Language Glass + Matching Shop Glass
    ========================================================= */
 
-/* HEADER NAVIGATION */
+
+/* =========================================================
+   HEADER NAVIGATION
+   ========================================================= */
 
 .site-header > .navigation {
   margin-left: auto;
 }
+
 
 /* =========================================================
    LANGUAGE SWITCHER
@@ -64,22 +68,81 @@
 
 /* =========================================================
    SHOP BUTTON
-   ORIGINAL DIMENSIONS + SUBTLE GLASS EFFECT
+   ORIGINAL 42x42 DIMENSIONS
+   ORIGINAL 19px CART ICON
+   MATCHING TRANSPARENT GLASS EFFECT
    ========================================================= */
 
 .site-header .header-shop-button {
-  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+
+  flex: 0 0 42px;
+
+  margin-inline-start: 10px;
+  padding: 0;
+
   border: 1px solid var(--button-glass-border);
   border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
 
   box-shadow:
     inset 0 1px 0 var(--button-glass-highlight),
     0 0 0 1px var(--button-glass-border),
     0 3px 9px -6px rgba(41, 75, 109, 0.28);
 
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease);
 }
+
+/* Keep the cart icon at its original size */
+
+.site-header .header-shop-button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  min-height: 19px;
+  flex: 0 0 19px;
+}
+
+/* Subtle glass highlight on hover */
+
+.site-header .header-shop-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: var(--button-glass-border);
+  transform: translateY(-1px);
+}
+
+/* Return to the original position */
+
+.site-header .header-shop-button:active {
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility */
+
+.site-header .header-shop-button:focus-visible {
+  outline: 2px solid var(--blue-action, #26527a);
+  outline-offset: 2px;
+}
+
 
 /* =========================================================
    LANGUAGE DROPDOWN
@@ -184,7 +247,9 @@
 }
 
 
-/* Prevent header wrapping at intermediate desktop widths */
+/* =========================================================
+   PREVENT HEADER WRAPPING AT INTERMEDIATE WIDTHS
+   ========================================================= */
 
 @media (min-width: 961px) and (max-width: 1060px) {
   .site-header .navigation a:not(.nav-cta) {
@@ -203,6 +268,7 @@
 
 /* =========================================================
    SMALL PHONES
+   KEEP SHOP BUTTON SIZE AND CART ICON UNCHANGED
    ========================================================= */
 
 @media (max-width: 400px) {
@@ -226,5 +292,12 @@
     margin-left: 3px;
     margin-inline-start: 3px;
     padding: 0;
+  }
+
+  .site-header .header-shop-button svg {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    min-height: 19px;
   }
 }
