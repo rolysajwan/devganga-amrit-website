@@ -1,209 +1,432 @@
-/* Shared Living Light × Liquid Glass atmosphere. Decorative only. */
-.living-glass-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;contain:paint}
-.lg-atmosphere-glow{position:absolute;inset:-12%;background:radial-gradient(ellipse at 72% 13%,rgba(255,226,170,.26),transparent 37%),radial-gradient(ellipse at 10% 72%,rgba(154,208,229,.17),transparent 40%);filter:blur(18px);animation:lg-ambient-drift 30s ease-in-out infinite alternate}
-.lg-atmosphere-beam{position:absolute;left:-18%;top:22%;width:136%;height:28%;background:linear-gradient(180deg,transparent,rgba(255,248,220,.10),rgba(255,255,255,.08),transparent);filter:blur(22px);transform:rotate(-5deg);animation:lg-beam-drift 25s ease-in-out infinite alternate}
-.lg-ring,.lg-frame,.lg-orb{position:absolute;display:block;will-change:transform;transform-origin:center}
-.lg-ring{width:clamp(150px,23vw,310px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.48);background:linear-gradient(140deg,rgba(255,255,255,.09),transparent 42%,rgba(222,194,131,.06));box-shadow:inset 1px 1px 15px rgba(255,255,255,.17),0 0 0 1px rgba(231,211,160,.11),0 0 34px rgba(255,255,255,.05)}
-.lg-ring::before,.lg-ring::after{content:"";position:absolute;inset:10px;border-radius:inherit;border:1px solid rgba(255,255,255,.24)}
-.lg-ring::after{inset:22px;border-color:rgba(231,211,160,.26)}
-.lg-ring--one{left:-5%;top:38%;animation:lg-ring-float 23s ease-in-out infinite}
-.lg-ring--two{right:-8%;bottom:-15%;width:clamp(190px,29vw,380px);opacity:.72;animation:lg-ring-float 28s ease-in-out -8s infinite}
-.lg-frame{width:clamp(190px,27vw,360px);height:clamp(62px,9vw,118px);border-radius:30px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(130deg,rgba(255,255,255,.11),rgba(255,255,255,.015) 48%,rgba(231,211,160,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 24px rgba(255,255,255,.035);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
-.lg-frame::after{content:"";position:absolute;left:9%;top:1px;width:36%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),rgba(231,211,160,.8),transparent);filter:drop-shadow(0 0 4px rgba(255,255,255,.5));animation:lg-glint 8s ease-in-out infinite}
-.lg-frame--one{right:-8%;top:17%;transform:rotate(-19deg);animation:lg-frame-float 22s ease-in-out infinite}
-.lg-frame--two{left:-9%;bottom:12%;width:clamp(145px,20vw,260px);height:clamp(52px,7vw,88px);transform:rotate(14deg);opacity:.72;animation:lg-frame-float 25s ease-in-out -9s infinite}
-.lg-orb{right:18%;top:35%;width:clamp(32px,5vw,64px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.9),rgba(255,255,255,.15) 22%,rgba(168,216,230,.12) 58%,rgba(255,255,255,.1));box-shadow:inset 3px 3px 8px rgba(255,255,255,.45),inset -4px -6px 10px rgba(123,163,191,.1),0 0 24px rgba(255,255,255,.1);animation:lg-orb-float 12s ease-in-out infinite}
-.lg-dust{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
-.living-glass-atmosphere--sangam .lg-atmosphere-glow{background:radial-gradient(ellipse at 70% 12%,rgba(255,222,159,.24),transparent 38%),radial-gradient(ellipse at 15% 70%,rgba(124,190,164,.13),transparent 42%)}
-.living-glass-atmosphere--founder .lg-atmosphere-glow{background:radial-gradient(ellipse at 72% 14%,rgba(255,190,125,.34),transparent 39%),radial-gradient(ellipse at 10% 78%,rgba(232,120,34,.13),transparent 42%)}
-.living-glass-atmosphere--founder .lg-ring{border-color:rgba(255,255,255,.68);box-shadow:inset 1px 1px 16px rgba(255,255,255,.35),0 0 0 1px rgba(185,83,29,.1),0 0 32px rgba(232,120,34,.07)}
-.living-glass-atmosphere--founder .lg-ring::after{border-color:rgba(185,83,29,.23)}
-.living-glass-atmosphere--founder .lg-frame{border-color:rgba(255,255,255,.65);background:linear-gradient(130deg,rgba(255,255,255,.2),rgba(255,255,255,.035) 48%,rgba(232,120,34,.08))}
-@keyframes lg-ambient-drift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
-@keyframes lg-beam-drift{from{transform:translateX(-2%) rotate(-5deg);opacity:.45}to{transform:translateX(2%) rotate(-2deg);opacity:.85}}
-@keyframes lg-ring-float{0%,100%{translate:0 0;rotate:-4deg}50%{translate:16px -12px;rotate:4deg}}
-@keyframes lg-frame-float{0%,100%{translate:0 0}50%{translate:-12px -15px}}
-@keyframes lg-orb-float{0%,100%{translate:0 0}50%{translate:-10px 15px}}
-@keyframes lg-glint{0%,100%{transform:translateX(0);opacity:.25}50%{transform:translateX(145%);opacity:.9}}
-.hero .living-glass-atmosphere{z-index:0}
-.hero .hero-inner,.hero .hero-grid{position:relative;z-index:1}
-@media(max-width:700px){.lg-ring--one{left:-18%;top:42%}.lg-ring--two{right:-23%;bottom:-8%}.lg-frame--one{right:-24%;top:18%}.lg-frame--two{left:-20%;bottom:8%}.lg-orb{right:12%;top:32%}.lg-atmosphere-glow{filter:blur(12px)}}
-@media(prefers-reduced-motion:reduce){.lg-atmosphere-glow,.lg-atmosphere-beam,.lg-ring,.lg-frame,.lg-orb,.lg-frame::after{animation:none!important}.lg-dust{display:none}}
+/* =====================================================================
+   DEVGANGA AMRIT — Living Light × Liquid Glass atmosphere
+   public/living-glass-atmosphere.css   (complete replacement)
 
-/* Founder page: keep the glass atmosphere fixed behind every section. */
-body:has(.living-glass-atmosphere--founder) > .living-glass-atmosphere--founder{position:fixed;inset:0;z-index:0;opacity:1}
-body:has(.living-glass-atmosphere--founder) > header,body:has(.living-glass-atmosphere--founder) > main,body:has(.living-glass-atmosphere--founder) > footer{position:relative;z-index:1}
-body:has(.living-glass-atmosphere--founder) > header{position:fixed;z-index:100}
-body:has(.living-glass-atmosphere--founder) .brand-section{background:linear-gradient(180deg,rgba(255,241,227,.74),rgba(255,228,204,.68))}
-body:has(.living-glass-atmosphere--founder) .contact{background:radial-gradient(46% 52% at 50% 52%,rgba(243,166,91,.15),rgba(255,217,181,0) 100%),rgba(255,228,204,.68)}
-body:has(.living-glass-atmosphere--founder) .footer{background:rgba(255,241,227,.66)}
-/* Make the fine glass shapes easier to see without overpowering the content. */
-.living-glass-atmosphere--founder .lg-ring{border-color:rgba(255,255,255,.82);box-shadow:inset 1px 1px 18px rgba(255,255,255,.42),0 0 0 1px rgba(185,83,29,.14),0 0 42px rgba(232,120,34,.12)}
-.living-glass-atmosphere--founder .lg-frame{border-color:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 32px rgba(232,120,34,.07)}
-.living-glass-atmosphere--founder .lg-orb{box-shadow:inset 3px 3px 8px rgba(255,255,255,.55),inset -4px -6px 10px rgba(123,163,191,.13),0 0 30px rgba(255,255,255,.18)}
-/* ==========================================
-   DEVGANGA AMRIT
-   LIVING LIGHT × LIQUID GLASS — ENHANCEMENT
-   Preserve original shapes and motion
-   ========================================== */
+   A fixed, viewport-sized scene that sits behind the whole website
+   (main site and Founder page). The markup is created by
+   living-glass-atmosphere.js, so every selector here is prefixed "dga-"
+   and cannot clash with the site's own CSS.
 
-/* Fixed atmosphere: stay behind the page content */
-.living-glass-atmosphere {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 0;
-  pointer-events: none !important;
-  overflow: hidden;
+   Geometry, materials and timings follow the supplied reference file.
+   Performance changes vs. the reference: no animated blur filters, no
+   backdrop-filter on frames, no per-object will-change.
+===================================================================== */
+
+/* ---------- 1. Stacking: scene is behind everything, never above ---------- */
+
+/* body becomes its own stacking context, so the scene (z-index:-1) paints
+   above the page background but below every piece of page content. */
+body {
   isolation: isolate;
 }
 
-/* Keep the content above the decorative atmosphere */
-body:has(.living-glass-atmosphere) > header,
-body:has(.living-glass-atmosphere) > main,
-body:has(.living-glass-atmosphere) > footer,
-body:has(.living-glass-atmosphere) > .site-content {
-  position: relative;
-  z-index: 1;
+.dga-atmo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 232, 184, 0.64), transparent 44%),
+    radial-gradient(ellipse at 8% 28%, rgba(170, 216, 238, 0.36), transparent 46%),
+    radial-gradient(ellipse at 91% 57%, rgba(206, 192, 236, 0.25), transparent 42%),
+    linear-gradient(180deg, #fbfaf5 0%, #edf5f8 48%, #f8f8f3 100%);
 }
 
-/* Richer ambient light */
-.lg-atmosphere-glow {
-  opacity: 0.85;
-  will-change: transform;
-  animation: lg-ambient-drift 30s ease-in-out infinite alternate;
-}
-
-/* Additional floating glass ring */
-.lg-atmosphere-glow::before {
+/* slowly drifting conic light */
+.dga-atmo::before {
   content: "";
   position: absolute;
-  width: clamp(125px, 19vw, 245px);
-  aspect-ratio: 1;
-  left: 13%;
-  top: 24%;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.66);
-  box-shadow:
-    inset 0 0 18px rgba(255, 255, 255, 0.28),
-    0 0 0 1px rgba(169, 215, 232, 0.18),
-    0 0 34px rgba(169, 215, 232, 0.14);
-  animation: lg-ring-float 26s ease-in-out -7s infinite;
+  inset: -15%;
+  background: conic-gradient(from 230deg at 50% 36%, transparent 0 18%, rgba(255, 255, 255, 0.36) 24%, transparent 33% 55%, rgba(255, 255, 255, 0.28) 62%, transparent 70%);
+  filter: blur(45px);
+  opacity: 0.5;
+  animation: dgaAmbient 36s ease-in-out infinite alternate;
+}
+
+/* scroll-response layers: JS only sets their transform */
+.dga-g {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 
-/* Additional translucent glass frame */
-.lg-atmosphere-glow::after {
-  content: "";
-  position: absolute;
-  width: clamp(160px, 24vw, 310px);
-  height: clamp(58px, 8vw, 105px);
-  right: 9%;
-  top: 58%;
-  border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.12),
-    rgba(255, 255, 255, 0.015) 48%,
-    rgba(216, 184, 120, 0.08)
-  );
-  box-shadow:
-    inset 0 1px rgba(255, 255, 255, 0.7),
-    0 0 28px rgba(169, 215, 232, 0.08);
-  animation: lg-frame-float 24s ease-in-out -11s infinite;
-  pointer-events: none;
-}
+/* ---------- 2. Living Light ---------- */
 
-/* Original light beam: retain its slow movement */
-.lg-atmosphere-beam {
-  opacity: 0.9;
-  will-change: transform;
-}
-
-/* Extra soft glass highlight */
-.lg-atmosphere-beam::before {
-  content: "";
+.dga-sun {
   position: absolute;
-  width: clamp(60px, 9vw, 115px);
+  width: clamp(130px, 23vw, 300px);
   aspect-ratio: 1;
-  left: 27%;
-  top: -100%;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.62);
-  box-shadow:
-    inset 0 0 16px rgba(255, 255, 255, 0.3),
-    0 0 26px rgba(255, 255, 255, 0.12);
-  animation: lg-orb-float 17s ease-in-out -4s infinite;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 255, 249, 0.96) 0 8%, rgba(255, 232, 190, 0.66) 25%, rgba(255, 222, 167, 0.18) 52%, transparent 72%);
+  filter: blur(4px);
+  animation: dgaSunPulse 13s ease-in-out infinite alternate;
 }
 
-/* Improve visibility of existing glass objects */
-.lg-ring {
-  border-color: rgba(255, 255, 255, 0.76);
-  box-shadow:
-    inset 1px 1px 18px rgba(255, 255, 255, 0.32),
-    0 0 0 1px rgba(169, 215, 232, 0.16),
-    0 0 30px rgba(169, 215, 232, 0.1);
+.dga-halo {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  width: clamp(72px, 10vw, 132px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -2%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08), 0 0 55px rgba(255, 225, 173, 0.23), inset 0 0 28px rgba(255, 255, 255, 0.85);
+  animation: dgaHaloDrift 22s ease-in-out infinite;
 }
 
-.lg-ring::before {
-  border-color: rgba(255, 255, 255, 0.42);
+.dga-halo::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(205, 174, 115, 0.24);
 }
 
-.lg-ring::after {
-  border-color: rgba(231, 211, 160, 0.34);
+.dga-beam {
+  position: absolute;
+  left: -20%;
+  top: 27%;
+  width: 140%;
+  height: 25vh;
+  background: linear-gradient(180deg, transparent, rgba(255, 250, 229, 0.34), rgba(255, 255, 255, 0.22), transparent);
+  filter: blur(20px);
+  transform: rotate(-5deg);
+  animation: dgaBeam 28s ease-in-out infinite alternate;
 }
 
-.lg-frame {
-  border-color: rgba(255, 255, 255, 0.7);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 0 26px rgba(255, 255, 255, 0.08);
+.dga-loop {
+  position: absolute;
+  width: clamp(170px, 26vw, 360px);
+  aspect-ratio: 1;
+  left: -7%;
+  top: 43%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 45%, rgba(164, 207, 229, 0.07));
+  box-shadow: inset 1px 1px 18px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(143, 181, 202, 0.12), 0 24px 55px rgba(77, 122, 151, 0.05);
+  animation: dgaLoopFloat 25s ease-in-out infinite;
 }
 
-.lg-orb {
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 3px 3px 10px rgba(255, 255, 255, 0.58),
-    inset -5px -7px 12px rgba(123, 163, 191, 0.12),
-    0 0 28px rgba(169, 215, 232, 0.14);
+.dga-loop::before,
+.dga-loop::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
 }
 
-/* Preserve original motion and keep objects behind interactive content */
-.lg-ring,
-.lg-frame,
-.lg-orb,
-.lg-dust {
-  pointer-events: none !important;
+.dga-loop::after {
+  inset: 22px;
+  border-color: rgba(211, 180, 123, 0.24);
 }
 
-/* Mobile adjustments */
-@media (max-width: 700px) {
-  .lg-atmosphere-glow::before {
-    left: 5%;
-    top: 29%;
-    width: 145px;
-  }
-
-  .lg-atmosphere-glow::after {
-    right: -12%;
-    top: 62%;
-    width: 190px;
-    height: 68px;
-  }
-
-  .lg-atmosphere-beam::before {
-    left: 18%;
-  }
+.dga-orb {
+  position: absolute;
+  right: 10%;
+  top: 34%;
+  width: clamp(48px, 7vw, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.3) 17%, rgba(154, 209, 231, 0.12) 52%, rgba(255, 255, 255, 0.18));
+  box-shadow: inset -8px -12px 20px rgba(102, 155, 190, 0.08), inset 5px 5px 13px #fff, 0 16px 34px rgba(76, 117, 146, 0.12);
+  animation: dgaOrb 19s ease-in-out infinite;
 }
 
-/* Respect reduced-motion accessibility settings */
+.dga-orb::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  top: 14%;
+  width: 26%;
+  height: 10%;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(2px);
+  transform: rotate(-35deg);
+}
+
+.dga-horizon {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 17%;
+  height: 24vh;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.48), rgba(220, 239, 245, 0.18), transparent);
+  filter: blur(16px);
+  animation: dgaHorizon 20s ease-in-out infinite alternate;
+}
+
+/* ---------- 3. Mountains, river, reflection ---------- */
+
+.dga-landscape {
+  position: absolute;
+  bottom: -2%;
+  left: -3%;
+  width: 106%;
+  height: 48%;
+  opacity: 0.72;
+}
+
+.dga-river {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -7%;
+  height: 34%;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+  background: linear-gradient(180deg, rgba(188, 225, 237, 0.12), rgba(159, 209, 226, 0.25) 28%, rgba(255, 255, 255, 0.3) 47%, rgba(166, 211, 229, 0.15) 67%, rgba(255, 255, 255, 0.4));
+  filter: blur(2px);
+  transform: rotate(-2deg);
+}
+
+.dga-river::before {
+  content: "";
+  position: absolute;
+  inset: 8% 0 0;
+  background: repeating-linear-gradient(174deg, transparent 0 17px, rgba(255, 255, 255, 0.52) 18px, transparent 20px 35px);
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 30%, transparent);
+}
+
+.dga-river-light {
+  position: absolute;
+  left: 34%;
+  bottom: 8%;
+  width: 32%;
+  height: 23%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 248, 222, 0.58), rgba(255, 255, 255, 0.14) 38%, transparent 72%);
+  filter: blur(13px);
+  animation: dgaRiverGlow 12s ease-in-out infinite alternate;
+}
+
+/* ---------- 4. Dust and foreground light ---------- */
+
+.dga-dust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.95;
+}
+
+.dga-fg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.35), transparent 52%);
+  opacity: 0.65;
+}
+
+/* ---------- 5. Liquid-glass geometry ---------- */
+
+.dga-ambient {
+  position: absolute;
+  width: 42vw;
+  height: 42vw;
+  min-width: 220px;
+  min-height: 220px;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.25;
+  animation: dgaLgAmbient 24s ease-in-out infinite alternate;
+}
+
+.dga-ambient.a {
+  left: -17vw;
+  top: 9vh;
+  background: radial-gradient(circle, rgba(151, 213, 235, 0.45), transparent 68%);
+}
+
+.dga-ambient.b {
+  right: -18vw;
+  bottom: -9vh;
+  background: radial-gradient(circle, rgba(220, 190, 131, 0.32), transparent 68%);
+  animation-delay: -11s;
+}
+
+.dga-shape {
+  position: absolute;
+  display: block;
+  transform-origin: center;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(169, 215, 232, 0.22), 0 0 16px rgba(169, 215, 232, 0.17), 0 0 26px rgba(216, 184, 120, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.98), inset 1px 0 9px rgba(169, 215, 232, 0.13), 0 18px 38px rgba(70, 112, 139, 0.055);
+}
+
+.dga-ring {
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, rgba(169, 215, 232, 0.28), rgba(255, 255, 255, 0.94) 15%, rgba(216, 184, 120, 0.24) 32%, rgba(255, 255, 255, 0.94) 48%, rgba(177, 211, 225, 0.22) 66%, rgba(255, 255, 255, 0.96) 83%, rgba(169, 215, 232, 0.28));
+  padding: 2px;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 10px), #000 calc(100% - 9px));
+  opacity: 0.7;
+  animation: dgaRingFloat 19s ease-in-out infinite;
+}
+
+.dga-ring::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 7px rgba(169, 215, 232, 0.18);
+}
+
+.dga-frame {
+  border-radius: 32px;
+  background: linear-gradient(130deg, rgba(169, 215, 232, 0.1), rgba(255, 255, 255, 0.035) 40%, rgba(216, 184, 120, 0.09) 74%, rgba(255, 255, 255, 0.08));
+  animation: dgaFrameFloat 21s ease-in-out infinite;
+}
+
+.dga-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 0 12px rgba(169, 215, 232, 0.08);
+}
+
+.dga-frame::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: 2px;
+  width: 34%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, rgba(216, 184, 120, 0.75), transparent);
+  animation: dgaGlint 8s ease-in-out infinite;
+}
+
+.dga-bubble {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 23%, rgba(255, 255, 255, 0.98) 0 7%, rgba(169, 215, 232, 0.4) 22%, rgba(169, 215, 232, 0.16) 48%, rgba(216, 184, 120, 0.15) 70%, rgba(255, 255, 255, 0.28) 100%);
+  box-shadow: inset -4px -5px 10px rgba(100, 155, 183, 0.1), inset 3px 3px 8px rgba(255, 255, 255, 0.98), 0 0 18px rgba(169, 215, 232, 0.2), 0 12px 22px rgba(105, 126, 150, 0.08);
+  animation: dgaBubbleFloat 11s ease-in-out infinite;
+}
+
+/* --- reference objects (unchanged geometry) --- */
+.dga-ring.r1 { width: 245px; height: 245px; top: -82px; left: 7%; }
+.dga-ring.r2 { width: 330px; height: 330px; right: -135px; bottom: -95px; animation-delay: -8s; }
+.dga-ring.r3 { width: 118px; height: 118px; right: 18%; top: 20%; animation-delay: -5s; opacity: 0.52; }
+
+.dga-frame.f1 { width: 355px; height: 118px; right: -112px; top: 14%; transform: rotate(-22deg); }
+.dga-frame.f2 { width: 270px; height: 92px; left: -100px; bottom: 11%; transform: rotate(17deg); animation-delay: -7s; }
+.dga-frame.f3 { width: 150px; height: 150px; left: -93px; top: 43%; border-radius: 32px; transform: rotate(12deg); animation-delay: -11s; opacity: 0.58; }
+.dga-frame.f4 { width: 190px; height: 76px; right: 15%; bottom: 17%; border-radius: 26px; transform: rotate(-16deg); animation-delay: -4s; opacity: 0.55; }
+
+.dga-bubble.b1 { width: 23px; height: 23px; top: 24%; left: 29%; }
+.dga-bubble.b2 { width: 32px; height: 32px; top: 51%; right: 11%; animation-delay: -3s; }
+.dga-bubble.b3 { width: 17px; height: 17px; bottom: 24%; left: 57%; animation-delay: -6s; }
+.dga-bubble.b4 { width: 13px; height: 13px; top: 68%; left: 19%; animation-delay: -4s; }
+
+/* --- additional objects, same materials --- */
+.dga-ring.r4 { width: 180px; height: 180px; left: 41%; bottom: -78px; animation-delay: -13s; opacity: 0.5; }
+.dga-ring.r5 { width: 96px; height: 96px; left: 3%; top: 63%; animation-delay: -9s; opacity: 0.45; }
+.dga-ring.r6 { width: 210px; height: 210px; right: -78px; top: 55%; animation-delay: -15s; opacity: 0.4; }
+
+.dga-frame.f5 { width: 220px; height: 84px; left: 33%; top: 7%; transform: rotate(9deg); animation-delay: -9s; opacity: 0.45; }
+.dga-frame.f6 { width: 260px; height: 90px; left: 24%; bottom: -46px; transform: rotate(-8deg); animation-delay: -14s; opacity: 0.5; }
+.dga-frame.f7 { width: 120px; height: 120px; right: 36%; top: -34px; border-radius: 28px; transform: rotate(20deg); animation-delay: -5s; opacity: 0.5; }
+
+.dga-bubble.b5 { width: 38px; height: 38px; top: 11%; right: 28%; animation-delay: -7s; }
+.dga-bubble.b6 { width: 15px; height: 15px; top: 38%; left: 8%; animation-delay: -2s; }
+.dga-bubble.b7 { width: 27px; height: 27px; bottom: 12%; right: 33%; animation-delay: -8s; }
+.dga-bubble.b8 { width: 11px; height: 11px; top: 76%; right: 22%; animation-delay: -5s; }
+.dga-bubble.b9 { width: 20px; height: 20px; top: 58%; left: 44%; animation-delay: -9s; }
+
+/* ---------- 6. Animation (reference timings) ---------- */
+
+@keyframes dgaAmbient { 0% { transform: translate3d(-2%, -1%, 0) rotate(-4deg) scale(1); } 100% { transform: translate3d(2%, 2%, 0) rotate(4deg) scale(1.08); } }
+@keyframes dgaSunPulse { 0% { opacity: 0.66; transform: translateX(-50%) scale(0.94); } 100% { opacity: 1; transform: translateX(-50%) scale(1.08); } }
+@keyframes dgaHaloDrift { 0%, 100% { transform: translate(-50%, -2%) scale(1); } 50% { transform: translate(-48%, 8%) scale(1.05); } }
+@keyframes dgaBeam { 0% { transform: translateX(-2%) rotate(-5deg); opacity: 0.5; } 100% { transform: translateX(2%) rotate(-2deg); opacity: 1; } }
+@keyframes dgaLoopFloat { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); } 50% { transform: translate3d(22px, -15px, 0) rotate(4deg); } }
+@keyframes dgaOrb { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-14px, 18px, 0); } }
+@keyframes dgaHorizon { 0% { transform: translateX(-1%) scaleX(0.97); opacity: 0.55; } 100% { transform: translateX(1%) scaleX(1.04); opacity: 1; } }
+@keyframes dgaRiverGlow { 0% { transform: translateX(-5%) scale(0.9); opacity: 0.4; } 100% { transform: translateX(5%) scale(1.1); opacity: 0.9; } }
+@keyframes dgaRingFloat { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 18px 14px; rotate: 8deg; } }
+@keyframes dgaFrameFloat { 0%, 100% { translate: 0 0; } 50% { translate: -15px -19px; } }
+@keyframes dgaBubbleFloat { 0%, 100% { translate: 0 0; } 50% { translate: 13px -20px; } }
+@keyframes dgaLgAmbient { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(4vw, -2vh, 0) scale(1.1); } }
+@keyframes dgaGlint { 0%, 100% { transform: translateX(0); opacity: 0.35; } 50% { transform: translateX(150%); opacity: 0.85; } }
+
+/* ---------- 7. Mobile: same identity, lighter density ---------- */
+
+@media (max-width: 600px) {
+  .dga-atmo::before { filter: blur(28px); }
+  .dga-beam { filter: blur(14px); }
+  .dga-ambient { filter: blur(28px); }
+  .dga-sun, .dga-halo { top: 19%; }
+  .dga-loop { left: -22%; top: 48%; width: 230px; }
+  .dga-orb { right: 9%; top: 37%; width: 54px; }
+  .dga-landscape { height: 40%; width: 125%; left: -12%; }
+  .dga-river { height: 31%; }
+
+  .dga-ring.r1 { width: 175px; height: 175px; left: -55px; top: -45px; }
+  .dga-ring.r2 { width: 230px; height: 230px; right: -110px; bottom: -60px; }
+  .dga-ring.r3 { width: 84px; height: 84px; right: 13%; top: 16%; }
+  .dga-ring.r4 { width: 120px; height: 120px; left: 38%; bottom: -52px; }
+  .dga-frame.f1 { width: 235px; height: 78px; right: -105px; top: 16%; }
+  .dga-frame.f2 { width: 200px; height: 70px; left: -82px; bottom: 12%; }
+  .dga-frame.f3 { width: 105px; height: 105px; left: -69px; top: 43%; }
+  .dga-frame.f4 { width: 140px; height: 60px; right: 6%; bottom: 21%; }
+  .dga-frame.f6 { width: 170px; height: 64px; left: 14%; bottom: -34px; }
+
+  /* lighter composition on small screens */
+  .dga-ring.r5, .dga-ring.r6,
+  .dga-frame.f5, .dga-frame.f7,
+  .dga-bubble.b6, .dga-bubble.b8, .dga-bubble.b9 { display: none; }
+}
+
+/* ---------- 8. Reduced motion: a calm, still frame ---------- */
+
 @media (prefers-reduced-motion: reduce) {
-  .lg-atmosphere-glow::before,
-  .lg-atmosphere-glow::after,
-  .lg-atmosphere-beam::before {
-    animation: none !important;
-  }
+  .dga-atmo *,
+  .dga-atmo::before { animation: none !important; }
+  .dga-dust { display: none; }
+}
+
+/* ---------- 9. Site integration: let the atmosphere show through ---------- */
+/* Only the few sections that were fully opaque are made translucent, so the
+   light stays visible while text keeps a calm, readable surface. Glass cards,
+   header and buttons are untouched. Active only while the scene is mounted. */
+
+/* Main site */
+html.dga-on .section-tint {
+  background: linear-gradient(180deg, rgba(220, 235, 250, 0.34), rgba(234, 244, 255, 0.26));
+}
+
+html.dga-on .closing {
+  background-color: rgba(244, 249, 255, 0.24);
+}
+
+html.dga-on .site-footer {
+  background-color: rgba(244, 249, 255, 0.52);
+}
+
+/* Founder page */
+html.dga-on .brand-section {
+  background: linear-gradient(180deg, rgba(255, 241, 227, 0.38), rgba(255, 228, 204, 0.4));
+}
+
+html.dga-on .contact {
+  background-color: rgba(255, 228, 204, 0.28);
+}
+
+html.dga-on .footer {
+  background: rgba(255, 241, 227, 0.55);
 }
