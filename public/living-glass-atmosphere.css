@@ -1,0 +1,31 @@
+/* Shared Living Light × Liquid Glass atmosphere. Decorative only. */
+.living-glass-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;contain:paint}
+.lg-atmosphere-glow{position:absolute;inset:-12%;background:radial-gradient(ellipse at 72% 13%,rgba(255,226,170,.26),transparent 37%),radial-gradient(ellipse at 10% 72%,rgba(154,208,229,.17),transparent 40%);filter:blur(18px);animation:lg-ambient-drift 30s ease-in-out infinite alternate}
+.lg-atmosphere-beam{position:absolute;left:-18%;top:22%;width:136%;height:28%;background:linear-gradient(180deg,transparent,rgba(255,248,220,.10),rgba(255,255,255,.08),transparent);filter:blur(22px);transform:rotate(-5deg);animation:lg-beam-drift 25s ease-in-out infinite alternate}
+.lg-ring,.lg-frame,.lg-orb{position:absolute;display:block;will-change:transform;transform-origin:center}
+.lg-ring{width:clamp(150px,23vw,310px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.48);background:linear-gradient(140deg,rgba(255,255,255,.09),transparent 42%,rgba(222,194,131,.06));box-shadow:inset 1px 1px 15px rgba(255,255,255,.17),0 0 0 1px rgba(231,211,160,.11),0 0 34px rgba(255,255,255,.05)}
+.lg-ring::before,.lg-ring::after{content:"";position:absolute;inset:10px;border-radius:inherit;border:1px solid rgba(255,255,255,.24)}
+.lg-ring::after{inset:22px;border-color:rgba(231,211,160,.26)}
+.lg-ring--one{left:-5%;top:38%;animation:lg-ring-float 23s ease-in-out infinite}
+.lg-ring--two{right:-8%;bottom:-15%;width:clamp(190px,29vw,380px);opacity:.72;animation:lg-ring-float 28s ease-in-out -8s infinite}
+.lg-frame{width:clamp(190px,27vw,360px);height:clamp(62px,9vw,118px);border-radius:30px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(130deg,rgba(255,255,255,.11),rgba(255,255,255,.015) 48%,rgba(231,211,160,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 24px rgba(255,255,255,.035);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+.lg-frame::after{content:"";position:absolute;left:9%;top:1px;width:36%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),rgba(231,211,160,.8),transparent);filter:drop-shadow(0 0 4px rgba(255,255,255,.5));animation:lg-glint 8s ease-in-out infinite}
+.lg-frame--one{right:-8%;top:17%;transform:rotate(-19deg);animation:lg-frame-float 22s ease-in-out infinite}
+.lg-frame--two{left:-9%;bottom:12%;width:clamp(145px,20vw,260px);height:clamp(52px,7vw,88px);transform:rotate(14deg);opacity:.72;animation:lg-frame-float 25s ease-in-out -9s infinite}
+.lg-orb{right:18%;top:35%;width:clamp(32px,5vw,64px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.9),rgba(255,255,255,.15) 22%,rgba(168,216,230,.12) 58%,rgba(255,255,255,.1));box-shadow:inset 3px 3px 8px rgba(255,255,255,.45),inset -4px -6px 10px rgba(123,163,191,.1),0 0 24px rgba(255,255,255,.1);animation:lg-orb-float 12s ease-in-out infinite}
+.lg-dust{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.living-glass-atmosphere--sangam .lg-atmosphere-glow{background:radial-gradient(ellipse at 70% 12%,rgba(255,222,159,.24),transparent 38%),radial-gradient(ellipse at 15% 70%,rgba(124,190,164,.13),transparent 42%)}
+.living-glass-atmosphere--founder .lg-atmosphere-glow{background:radial-gradient(ellipse at 72% 14%,rgba(255,190,125,.34),transparent 39%),radial-gradient(ellipse at 10% 78%,rgba(232,120,34,.13),transparent 42%)}
+.living-glass-atmosphere--founder .lg-ring{border-color:rgba(255,255,255,.68);box-shadow:inset 1px 1px 16px rgba(255,255,255,.35),0 0 0 1px rgba(185,83,29,.1),0 0 32px rgba(232,120,34,.07)}
+.living-glass-atmosphere--founder .lg-ring::after{border-color:rgba(185,83,29,.23)}
+.living-glass-atmosphere--founder .lg-frame{border-color:rgba(255,255,255,.65);background:linear-gradient(130deg,rgba(255,255,255,.2),rgba(255,255,255,.035) 48%,rgba(232,120,34,.08))}
+@keyframes lg-ambient-drift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+@keyframes lg-beam-drift{from{transform:translateX(-2%) rotate(-5deg);opacity:.45}to{transform:translateX(2%) rotate(-2deg);opacity:.85}}
+@keyframes lg-ring-float{0%,100%{translate:0 0;rotate:-4deg}50%{translate:16px -12px;rotate:4deg}}
+@keyframes lg-frame-float{0%,100%{translate:0 0}50%{translate:-12px -15px}}
+@keyframes lg-orb-float{0%,100%{translate:0 0}50%{translate:-10px 15px}}
+@keyframes lg-glint{0%,100%{transform:translateX(0);opacity:.25}50%{transform:translateX(145%);opacity:.9}}
+.hero .living-glass-atmosphere{z-index:0}
+.hero .hero-inner,.hero .hero-grid{position:relative;z-index:1}
+@media(max-width:700px){.lg-ring--one{left:-18%;top:42%}.lg-ring--two{right:-23%;bottom:-8%}.lg-frame--one{right:-24%;top:18%}.lg-frame--two{left:-20%;bottom:8%}.lg-orb{right:12%;top:32%}.lg-atmosphere-glow{filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){.lg-atmosphere-glow,.lg-atmosphere-beam,.lg-ring,.lg-frame,.lg-orb,.lg-frame::after{animation:none!important}.lg-dust{display:none}}
