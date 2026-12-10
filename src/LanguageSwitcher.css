@@ -1,143 +1,216 @@
-/* Header language selector. Styled to match .menu-toggle. */
+/* Header language selector and shopping cart — matching glass-pill design */
 
-/* Keep the nav at the right edge; the selector sits after it. */
 .site-header > .navigation {
-  margin-left: auto;
+margin-left: auto;
 }
 
 .lang-switch {
-  position: relative;
-  flex: none;
-  margin-left: -6px;
+position: relative;
+flex: none;
+margin-left: -6px;
 }
 
 .lang-switch__button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 var(--button-glass-highlight),
-    0 0 0 1px var(--button-glass-border),
-    0 3px 9px -6px rgba(41, 75, 109, 0.28);
-  transition: background 0.25s var(--ease);
+display: inline-flex;
+align-items: center;
+gap: 6px;
+min-height: 44px;
+padding: 0 12px;
+border: 0;
+border-radius: var(--r-pill);
+background: rgba(255, 255, 255, 0.14);
+color: var(--ink);
+font: inherit;
+font-size: 0.8125rem;
+font-weight: 600;
+letter-spacing: 0.04em;
+line-height: 1;
+cursor: pointer;
+box-shadow:
+inset 0 1px 0 var(--button-glass-highlight),
+0 0 0 1px var(--button-glass-border),
+0 3px 9px -6px rgba(41, 75, 109, 0.28);
+transition: background 0.25s var(--ease);
 }
 
 .lang-switch__button:hover {
-  background: rgba(255, 255, 255, 0.4);
+background: rgba(255, 255, 255, 0.4);
 }
 
 .lang-switch__button:focus-visible,
 .lang-switch__item:focus-visible {
-  outline: 2px solid var(--blue-action, #26527a);
-  outline-offset: 2px;
+outline: 2px solid var(--blue-action, #26527a);
+outline-offset: 2px;
 }
 
 .lang-switch__menu {
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 10px);
-  right: 0;
-  display: grid;
-  gap: 2px;
-  min-width: 184px;
-  padding: 6px;
-  border: 1px solid rgba(71, 127, 181, 0.2);
-  border-radius: 20px;
-  /* Opaque on purpose: nested backdrop-filter does not work inside the header. */
-  background: rgba(244, 249, 255, 0.98);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6),
-    0 24px 54px -24px rgba(41, 75, 109, 0.38);
+position: absolute;
+z-index: 5;
+top: calc(100% + 10px);
+right: 0;
+display: grid;
+gap: 2px;
+min-width: 184px;
+padding: 6px;
+border: 1px solid rgba(71, 127, 181, 0.2);
+border-radius: 20px;
+background: rgba(244, 249, 255, 0.98);
+box-shadow:
+0 0 0 1px rgba(255, 255, 255, 0.6),
+0 24px 54px -24px rgba(41, 75, 109, 0.38);
 }
 
 .lang-switch__item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.9375rem;
-  letter-spacing: normal;
-  text-align: left;
-  cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+width: 100%;
+min-height: 44px;
+padding: 0 14px;
+border: 0;
+border-radius: 14px;
+background: transparent;
+color: var(--ink-2);
+font: inherit;
+font-size: 0.9375rem;
+letter-spacing: normal;
+text-align: left;
+cursor: pointer;
 }
 
 .lang-switch__item:hover,
 .lang-switch__item:focus-visible {
-  background: rgba(71, 127, 181, 0.1);
-  color: var(--ink);
+background: rgba(71, 127, 181, 0.1);
+color: var(--ink);
 }
 
 .lang-switch__item[aria-checked='true'] {
-  background: rgba(71, 127, 181, 0.14);
-  color: var(--ink);
-  font-weight: 600;
+background: rgba(71, 127, 181, 0.14);
+color: var(--ink);
+font-weight: 600;
 }
 
-/* Visually hidden live region. */
 .lang-switch__status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+position: absolute;
+width: 1px;
+height: 1px;
+margin: -1px;
+padding: 0;
+overflow: hidden;
+clip: rect(0 0 0 0);
+white-space: nowrap;
+border: 0;
 }
+
+/* SHOPPING CART — visually matches the language selector */
+
+.site-header .header-shop-button {
+display: inline-flex !important;
+align-items: center !important;
+justify-content: center !important;
+gap: 6px !important;
+
+width: auto !important;
+height: 44px !important;
+min-width: 0 !important;
+min-height: 44px !important;
+flex: 0 0 auto !important;
+
+margin-left: 4px !important;
+margin-inline-start: 4px !important;
+padding: 0 12px !important;
+
+border: 0 !important;
+border-radius: var(--r-pill) !important;
+background: rgba(255, 255, 255, 0.14) !important;
+color: var(--ink) !important;
+
+font: inherit !important;
+font-size: 0.8125rem !important;
+font-weight: 600 !important;
+letter-spacing: 0.04em !important;
+line-height: 1 !important;
+
+box-shadow:
+inset 0 1px 0 var(--button-glass-highlight),
+0 0 0 1px var(--button-glass-border),
+0 3px 9px -6px rgba(41, 75, 109, 0.28) !important;
+
+backdrop-filter: blur(14px) !important;
+-webkit-backdrop-filter: blur(14px) !important;
+
+cursor: pointer;
+transform: none !important;
+transition: background 0.25s var(--ease) !important;
+}
+
+/* Add the Shop label without changing App.tsx */
+
+.site-header .header-shop-button::after {
+content: 'Shop';
+display: inline-block;
+white-space: nowrap;
+}
+
+/* Matching glass hover effect */
+
+.site-header .header-shop-button:hover {
+background: rgba(255, 255, 255, 0.4) !important;
+border-color: var(--button-glass-border) !important;
+transform: none !important;
+}
+
+.site-header .header-shop-button:focus-visible {
+outline: 2px solid var(--blue-action, #26527a);
+outline-offset: 2px;
+}
+
+/* Tablet and mobile header layout */
 
 @media (max-width: 960px) {
-  .site-header > .navigation {
-    margin-left: 0;
-  }
-
-  .site-header > .lang-switch {
-    margin-left: auto;
-    margin-right: -6px;
-  }
+.site-header > .navigation {
+margin-left: 0;
 }
 
-/* Just above the mobile breakpoint the header is tight: trim nav padding so
-   the extra selector does not push the nav onto a second row. */
+.site-header > .lang-switch {
+margin-left: auto;
+margin-right: -6px;
+}
+}
+
+/* Prevent header wrapping at intermediate desktop widths */
+
 @media (min-width: 961px) and (max-width: 1060px) {
-  .site-header .navigation a:not(.nav-cta) {
-    padding-inline: 9px;
-  }
-
-  .site-header .navigation .nav-cta {
-    padding-inline: 14px;
-  }
-
-  .lang-switch__chevron {
-    display: none;
-  }
+.site-header .navigation a:not(.nav-cta) {
+padding-inline: 9px;
 }
+
+.site-header .navigation .nav-cta {
+padding-inline: 14px;
+}
+
+.lang-switch__chevron {
+display: none;
+}
+}
+
+/* Compact controls on narrow phones */
 
 @media (max-width: 400px) {
-  .lang-switch__button {
-    padding: 0 10px;
-    gap: 4px;
-  }
+.lang-switch__button {
+padding: 0 10px;
+gap: 4px;
+}
 
-  .lang-switch__chevron {
-    display: none;
-  }
+.lang-switch__chevron {
+display: none;
+}
+
+.site-header .header-shop-button {
+gap: 4px !important;
+margin-left: 3px !important;
+margin-inline-start: 3px !important;
+padding: 0 10px !important;
+}
 }
