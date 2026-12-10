@@ -2714,3 +2714,136 @@ main:not(#main) p {
     background: rgba(235, 244, 252, 0.99);
   }
 }
+/* =========================================================
+   DEVGANGA AMRIT — LIQUID GLASS / SHINE OVERRIDE
+   Paste this AFTER the previous premium-header patch.
+   Header only: no layout, sizing, or positioning changes.
+   ========================================================= */
+
+.site-header {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(224, 239, 252, 0.30) 24%,
+      rgba(176, 207, 232, 0.22) 52%,
+      rgba(255, 255, 255, 0.48) 76%,
+      rgba(213, 232, 247, 0.34) 100%
+    ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(30px) saturate(190%) contrast(106%);
+  backdrop-filter: blur(30px) saturate(190%) contrast(106%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 1px 0 0 rgba(255, 255, 255, 0.52),
+    inset -1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(70, 111, 148, 0.16),
+    0 0 0 1px rgba(67, 110, 150, 0.14),
+    0 8px 18px -8px rgba(25, 54, 81, 0.22),
+    0 22px 42px -16px rgba(25, 54, 81, 0.28),
+    0 34px 64px -34px rgba(25, 54, 81, 0.34);
+  isolation: isolate;
+}
+
+/* Fine reflective streak along the glass surface */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(255, 255, 255, 0.22) 18%,
+      transparent 39%,
+      transparent 70%,
+      rgba(255, 255, 255, 0.24) 88%,
+      rgba(255, 255, 255, 0.44) 100%
+    );
+  opacity: 0.9;
+}
+
+/* Keep header contents above the subtle reflection */
+.site-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.site-header.is-scrolled {
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.70) 0%,
+      rgba(224, 239, 252, 0.42) 28%,
+      rgba(176, 207, 232, 0.34) 54%,
+      rgba(255, 255, 255, 0.62) 78%,
+      rgba(213, 232, 247, 0.46) 100%
+    ) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(200%) contrast(106%);
+  backdrop-filter: blur(34px) saturate(200%) contrast(106%);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset -1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(70, 111, 148, 0.18),
+    0 0 0 1px rgba(67, 110, 150, 0.16),
+    0 10px 22px -8px rgba(25, 54, 81, 0.24),
+    0 24px 48px -14px rgba(25, 54, 81, 0.30),
+    0 36px 70px -32px rgba(25, 54, 81, 0.36);
+}
+
+/* Smaller controls should look like separate polished glass pieces */
+.site-header .lang-switch__button,
+.site-header .header-shop-button,
+.site-header .menu-toggle {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.72),
+      rgba(225, 240, 252, 0.28) 52%,
+      rgba(185, 215, 239, 0.34)
+    ) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(66, 105, 140, 0.12),
+    0 0 0 1px rgba(70, 113, 151, 0.12),
+    0 4px 8px -3px rgba(25, 54, 81, 0.16),
+    0 8px 16px -8px rgba(25, 54, 81, 0.22);
+}
+
+.site-header .lang-switch__button:hover,
+.site-header .header-shop-button:hover,
+.site-header .menu-toggle:hover {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(225, 240, 252, 0.52) 52%,
+      rgba(185, 215, 239, 0.48)
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(255, 255, 255, 0.76),
+    0 6px 12px -4px rgba(25, 54, 81, 0.22),
+    0 10px 20px -8px rgba(25, 54, 81, 0.28);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: rgba(238, 247, 255, 0.94) !important;
+  }
+
+  .site-header .lang-switch__button,
+  .site-header .header-shop-button,
+  .site-header .menu-toggle {
+    background: rgba(233, 244, 253, 0.98) !important;
+  }
+}
+
