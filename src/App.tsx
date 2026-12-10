@@ -29,14 +29,13 @@ import {
   useScrollEffects,
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
-import LivingGlassAtmosphere from './LivingGlassAtmosphere'
 import LanguageSwitcher from './LanguageSwitcher'
 import './StoryFigure.css'
-import './living-glass-atmosphere.css'
 import { useI18n } from './i18n/I18nProvider'
 import type { MessageKey } from './i18n/messages'
 
 const base = import.meta.env.BASE_URL
+
 const navItems: { labelKey: MessageKey; href: string; id: string }[] = [
   { labelKey: 'nav.home', href: '#home', id: 'home' },
   { labelKey: 'nav.story', href: '#story', id: 'story' },
@@ -44,6 +43,7 @@ const navItems: { labelKey: MessageKey; href: string; id: string }[] = [
   { labelKey: 'nav.product', href: '#product', id: 'product' },
   { labelKey: 'nav.founder', href: `${base}founder/`, id: '' },
 ]
+
 const sectionIds = navItems.filter((item) => item.id).map((item) => item.id)
 
 const whatsappLink = (message: string) =>
@@ -74,8 +74,7 @@ const occasions: { labelKey: MessageKey; Icon: typeof Flower2 }[] = [
 
 type Marketplace = 'amazon' | 'flipkart' | 'meesho'
 
-// Marketplace names and the existing CTA copy. Official Flipkart / Meesho
-// logo files live in public/images/marketplaces/.
+// Marketplace names and the existing CTA copy.
 const marketplaces: { id: Marketplace; name: string; logoSrc?: string }[] = [
   { id: 'amazon', name: 'Amazon' },
   {
@@ -90,7 +89,7 @@ const marketplaces: { id: Marketplace; name: string; logoSrc?: string }[] = [
   },
 ]
 
-// Amazon "a" glyph — Font Awesome Free (CC BY 4.0), fontawesome.com
+// Amazon "a" glyph — Font Awesome Free (CC BY 4.0)
 function AmazonLogo() {
   return (
     <svg
@@ -355,8 +354,6 @@ function App() {
         {/* HERO */}
 
         <section className="hero" id="home" ref={heroRef} data-parallax>
-          <LivingGlassAtmosphere theme="sangam" />
-
           <div className="hero-glow" aria-hidden="true" />
 
           <div className="wrap hero-inner">
@@ -660,6 +657,7 @@ function App() {
                 <p className="availability-note">
                   {t('product.availability')}
                 </p>
+
                 <div className="marketplace-launch">
                   <p className="eyebrow">{t('market.eyebrow')}</p>
                   <p className="marketplace-note">{t('market.note')}</p>
