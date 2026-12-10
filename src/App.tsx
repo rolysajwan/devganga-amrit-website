@@ -380,18 +380,18 @@ function App() {
         {/* SHOPPING CART — scrolls to Amazon, Flipkart and Meesho */}
 
         <button
-          type="button"
-          className="header-shop-button"
-          onClick={goToMarketplace}
-          aria-label={t('market.groupLabel')}
-          title={t('market.eyebrow')}
-        >
-          <ShoppingCart
-            size={19}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
-        </button>
+  type="button"
+  className="header-shop-button"
+  onClick={goToMarketplace}
+  aria-label={t('market.groupLabel')}
+  title={t('market.eyebrow')}
+>
+  <ShoppingCart
+    size={19}
+    strokeWidth={1.8}
+    aria-hidden="true"
+  />
+</button>
 
         <button
           className="menu-toggle"
