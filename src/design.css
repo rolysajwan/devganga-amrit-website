@@ -2587,3 +2587,130 @@ main:not(#main) p {
     background: rgba(245, 211, 176, 0.96);
   }
 }
+
+/* =========================================================
+   DEVGANGA AMRIT — PREMIUM HEADER VISIBILITY REFINEMENT
+   Header and header controls only. Existing layout and sizing
+   are intentionally preserved.
+   ========================================================= */
+
+.site-header {
+  background:
+    linear-gradient(135deg,
+      rgba(250, 253, 255, 0.94) 0%,
+      rgba(228, 240, 251, 0.86) 52%,
+      rgba(245, 250, 255, 0.92) 100%);
+  border-color: rgba(83, 116, 148, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(83, 106, 128, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.52),
+    0 12px 28px -12px rgba(28, 57, 83, 0.28),
+    0 24px 48px -30px rgba(28, 57, 83, 0.28);
+}
+
+.site-header.is-scrolled {
+  background:
+    linear-gradient(135deg,
+      rgba(250, 253, 255, 0.98) 0%,
+      rgba(232, 242, 251, 0.96) 52%,
+      rgba(248, 251, 255, 0.98) 100%);
+  border-color: rgba(65, 101, 136, 0.38);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(83, 106, 128, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 16px 34px -12px rgba(28, 57, 83, 0.3),
+    0 28px 54px -30px rgba(28, 57, 83, 0.32);
+}
+
+.site-header .brand-copy strong {
+  color: #142f49;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.site-header .brand-copy small {
+  color: #48647d;
+}
+
+.site-header .navigation a:not(.nav-cta) {
+  color: #36546f;
+}
+
+.site-header .navigation a:not(.nav-cta):hover,
+.site-header .navigation a.is-active {
+  color: #17324d;
+  background: rgba(91, 139, 180, 0.17);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.site-header .lang-switch__button,
+.site-header .header-shop-button,
+.site-header .menu-toggle {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(220, 235, 248, 0.78)
+  );
+  border: 1px solid rgba(82, 116, 148, 0.28);
+  color: #17324d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(54, 84, 111, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.52),
+    0 4px 12px -5px rgba(28, 57, 83, 0.32);
+  transition:
+    background 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease-out);
+}
+
+.site-header .lang-switch__button:hover,
+.site-header .header-shop-button:hover,
+.site-header .menu-toggle:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 1),
+    rgba(207, 228, 246, 0.96)
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(71, 127, 181, 0.22),
+    0 7px 16px -6px rgba(28, 57, 83, 0.34);
+  transform: translateY(-1px);
+}
+
+.site-header .header-shop-button {
+  border-color: rgba(71, 111, 149, 0.38);
+}
+
+.site-header .header-shop-button svg,
+.site-header .menu-toggle svg,
+.site-header .lang-switch__button svg {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.78));
+}
+
+@media (max-width: 960px) {
+  .site-header .navigation {
+    border-color: rgba(65, 101, 136, 0.3);
+    background:
+      linear-gradient(145deg,
+        rgba(250, 253, 255, 0.98),
+        rgba(224, 238, 250, 0.96));
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 18px 42px -16px rgba(28, 57, 83, 0.34);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: rgba(244, 249, 255, 0.98);
+  }
+
+  .site-header .lang-switch__button,
+  .site-header .header-shop-button,
+  .site-header .menu-toggle {
+    background: rgba(235, 244, 252, 0.99);
+  }
+}
