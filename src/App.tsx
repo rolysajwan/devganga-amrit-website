@@ -18,6 +18,7 @@ import {
   MessageCircle,
   Mountain,
   ShieldCheck,
+  ShoppingCart,
   Sparkles,
   X,
 } from 'lucide-react'
@@ -289,6 +290,19 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false)
 
+  // Smoothly take customers to the marketplace buttons.
+  const goToMarketplace = () => {
+    closeMenu()
+
+    // Wait for the mobile navigation to close before scrolling.
+    window.requestAnimationFrame(() => {
+      document.getElementById('marketplace-launch')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      })
+    })
+  }
+
   return (
     <>
       <div className="scroll-progress" aria-hidden="true">
@@ -337,6 +351,56 @@ function App() {
         </nav>
 
         <LanguageSwitcher onOpen={closeMenu} />
+
+        {/* SHOPPING CART — scrolls to Amazon, Flipkart and Meesho */}
+        <button
+          type="button"
+          className="header-shop-button"
+          onClick={goToMarketplace}
+          aria-label={t('market.groupLabel')}
+          title={t('market.eyebrow')}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 42,
+            height: 42,
+            minWidth: 42,
+            flex: '0 0 42px',
+            marginInlineStart: 10,
+            padding: 0,
+            borderRadius: 14,
+            border: '1px solid rgba(255, 255, 255, 0.42)',
+            background: 'rgba(255, 255, 255, 0.12)',
+            color: 'inherit',
+            boxShadow: '0 4px 18px rgba(31, 38, 52, 0.08)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+            cursor: 'pointer',
+            transition:
+              'background 220ms ease, border-color 220ms ease, transform 220ms ease',
+          }}
+          onMouseEnter={(event) => {
+            event.currentTarget.style.background =
+              'rgba(255, 255, 255, 0.24)'
+            event.currentTarget.style.borderColor =
+              'rgba(255, 255, 255, 0.72)'
+            event.currentTarget.style.transform = 'translateY(-1px)'
+          }}
+          onMouseLeave={(event) => {
+            event.currentTarget.style.background =
+              'rgba(255, 255, 255, 0.12)'
+            event.currentTarget.style.borderColor =
+              'rgba(255, 255, 255, 0.42)'
+            event.currentTarget.style.transform = 'translateY(0)'
+          }}
+        >
+          <ShoppingCart
+            size={19}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </button>
 
         <button
           className="menu-toggle"
@@ -658,7 +722,12 @@ function App() {
                   {t('product.availability')}
                 </p>
 
-                <div className="marketplace-launch">
+                {/* MARKETPLACE SECTION — TARGET FOR HEADER CART */}
+                <div
+                  className="marketplace-launch"
+                  id="marketplace-launch"
+                  style={{ scrollMarginTop: '110px' }}
+                >
                   <p className="eyebrow">{t('market.eyebrow')}</p>
                   <p className="marketplace-note">{t('market.note')}</p>
                   <MarketplaceButtons
