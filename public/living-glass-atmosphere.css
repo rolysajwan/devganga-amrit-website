@@ -41,3 +41,169 @@ body:has(.living-glass-atmosphere--founder) .footer{background:rgba(255,241,227,
 .living-glass-atmosphere--founder .lg-ring{border-color:rgba(255,255,255,.82);box-shadow:inset 1px 1px 18px rgba(255,255,255,.42),0 0 0 1px rgba(185,83,29,.14),0 0 42px rgba(232,120,34,.12)}
 .living-glass-atmosphere--founder .lg-frame{border-color:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 32px rgba(232,120,34,.07)}
 .living-glass-atmosphere--founder .lg-orb{box-shadow:inset 3px 3px 8px rgba(255,255,255,.55),inset -4px -6px 10px rgba(123,163,191,.13),0 0 30px rgba(255,255,255,.18)}
+/* ==========================================
+   DEVGANGA AMRIT
+   LIVING LIGHT × LIQUID GLASS — ENHANCEMENT
+   Preserve original shapes and motion
+   ========================================== */
+
+/* Fixed atmosphere: stay behind the page content */
+.living-glass-atmosphere {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Keep the content above the decorative atmosphere */
+body:has(.living-glass-atmosphere) > header,
+body:has(.living-glass-atmosphere) > main,
+body:has(.living-glass-atmosphere) > footer,
+body:has(.living-glass-atmosphere) > .site-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Richer ambient light */
+.lg-atmosphere-glow {
+  opacity: 0.85;
+  will-change: transform;
+  animation: lg-ambient-drift 30s ease-in-out infinite alternate;
+}
+
+/* Additional floating glass ring */
+.lg-atmosphere-glow::before {
+  content: "";
+  position: absolute;
+  width: clamp(125px, 19vw, 245px);
+  aspect-ratio: 1;
+  left: 13%;
+  top: 24%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.28),
+    0 0 0 1px rgba(169, 215, 232, 0.18),
+    0 0 34px rgba(169, 215, 232, 0.14);
+  animation: lg-ring-float 26s ease-in-out -7s infinite;
+  pointer-events: none;
+}
+
+/* Additional translucent glass frame */
+.lg-atmosphere-glow::after {
+  content: "";
+  position: absolute;
+  width: clamp(160px, 24vw, 310px);
+  height: clamp(58px, 8vw, 105px);
+  right: 9%;
+  top: 58%;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.015) 48%,
+    rgba(216, 184, 120, 0.08)
+  );
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.7),
+    0 0 28px rgba(169, 215, 232, 0.08);
+  animation: lg-frame-float 24s ease-in-out -11s infinite;
+  pointer-events: none;
+}
+
+/* Original light beam: retain its slow movement */
+.lg-atmosphere-beam {
+  opacity: 0.9;
+  will-change: transform;
+}
+
+/* Extra soft glass highlight */
+.lg-atmosphere-beam::before {
+  content: "";
+  position: absolute;
+  width: clamp(60px, 9vw, 115px);
+  aspect-ratio: 1;
+  left: 27%;
+  top: -100%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 0 16px rgba(255, 255, 255, 0.3),
+    0 0 26px rgba(255, 255, 255, 0.12);
+  animation: lg-orb-float 17s ease-in-out -4s infinite;
+}
+
+/* Improve visibility of existing glass objects */
+.lg-ring {
+  border-color: rgba(255, 255, 255, 0.76);
+  box-shadow:
+    inset 1px 1px 18px rgba(255, 255, 255, 0.32),
+    0 0 0 1px rgba(169, 215, 232, 0.16),
+    0 0 30px rgba(169, 215, 232, 0.1);
+}
+
+.lg-ring::before {
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.lg-ring::after {
+  border-color: rgba(231, 211, 160, 0.34);
+}
+
+.lg-frame {
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 0 26px rgba(255, 255, 255, 0.08);
+}
+
+.lg-orb {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 3px 3px 10px rgba(255, 255, 255, 0.58),
+    inset -5px -7px 12px rgba(123, 163, 191, 0.12),
+    0 0 28px rgba(169, 215, 232, 0.14);
+}
+
+/* Preserve original motion and keep objects behind interactive content */
+.lg-ring,
+.lg-frame,
+.lg-orb,
+.lg-dust {
+  pointer-events: none !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  .lg-atmosphere-glow::before {
+    left: 5%;
+    top: 29%;
+    width: 145px;
+  }
+
+  .lg-atmosphere-glow::after {
+    right: -12%;
+    top: 62%;
+    width: 190px;
+    height: 68px;
+  }
+
+  .lg-atmosphere-beam::before {
+    left: 18%;
+  }
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .lg-atmosphere-glow::before,
+  .lg-atmosphere-glow::after,
+  .lg-atmosphere-beam::before {
+    animation: none !important;
+  }
+}
