@@ -1,7 +1,7 @@
 /* =========================================================
    DEVGANGA AMRIT
    Language Switcher + Shop Button
-   Shared Glassmorphism Design
+   Original Language Glass + Matching Shop Glass
    ========================================================= */
 
 /* HEADER NAVIGATION */
@@ -11,12 +11,17 @@
 }
 
 /* =========================================================
-   SHARED GLASS BUTTON STYLE
-   Both buttons use the same glass surface, border and shadow.
+   LANGUAGE SWITCHER
+   ORIGINAL GLASS EFFECT — PRESERVED
    ========================================================= */
 
-.lang-switch__button,
-.site-header .header-shop-button {
+.lang-switch {
+  position: relative;
+  flex: none;
+  margin-left: -6px;
+}
+
+.lang-switch__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -44,40 +49,86 @@
     0 0 0 1px var(--button-glass-border),
     0 3px 9px -6px rgba(41, 75, 109, 0.28);
 
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-
-  transition:
-    background 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
+  transition: background 0.25s var(--ease);
 }
 
-/* LANGUAGE SWITCHER */
-
-.lang-switch {
-  position: relative;
-  flex: none;
-  margin-left: -6px;
-}
-
-.lang-switch__button {
-  flex: none;
-}
-
-.lang-switch__button:hover,
-.site-header .header-shop-button:hover {
+.lang-switch__button:hover {
   background: rgba(255, 255, 255, 0.4);
 }
 
-.lang-switch__button:focus-visible,
-.lang-switch__item:focus-visible,
+.lang-switch__button:focus-visible {
+  outline: 2px solid var(--blue-action, #26527a);
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   SHOP BUTTON
+   ORIGINAL DIMENSIONS + SUBTLE GLASS EFFECT
+   ========================================================= */
+
+.site-header .header-shop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  /* Preserve original icon-button dimensions */
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+
+  margin-left: 10px;
+  margin-inline-start: 10px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+
+  /* Subtle transparent glass */
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 18px rgba(31, 38, 52, 0.08);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  cursor: pointer;
+
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease;
+}
+
+.site-header .header-shop-button:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+
 .site-header .header-shop-button:focus-visible {
   outline: 2px solid var(--blue-action, #26527a);
   outline-offset: 2px;
 }
 
+/* Keep the cart icon at its original size */
+
+.site-header .header-shop-button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+
 /* =========================================================
    LANGUAGE DROPDOWN
+   ORIGINAL STYLING — PRESERVED
    ========================================================= */
 
 .lang-switch__menu {
@@ -142,7 +193,10 @@
   font-weight: 600;
 }
 
-/* SCREEN READER STATUS */
+
+/* =========================================================
+   SCREEN READER STATUS
+   ========================================================= */
 
 .lang-switch__status {
   position: absolute;
@@ -158,31 +212,6 @@
   border: 0;
 }
 
-/* =========================================================
-   SHOP BUTTON LAYOUT
-   Glass appearance is inherited from the shared button rule.
-   ========================================================= */
-
-.site-header .header-shop-button {
-  width: auto;
-  height: 44px;
-  min-width: 44px;
-
-  flex: 0 0 auto;
-
-  margin-left: 4px;
-  margin-inline-start: 4px;
-
-  padding: 0 12px;
-}
-
-/* Show Shop beside the cart icon */
-
-.site-header .header-shop-button::after {
-  content: 'Shop';
-  display: inline-block;
-  white-space: nowrap;
-}
 
 /* =========================================================
    TABLET AND MOBILE HEADER
@@ -198,6 +227,7 @@
     margin-right: -6px;
   }
 }
+
 
 /* Prevent header wrapping at intermediate desktop widths */
 
@@ -215,6 +245,7 @@
   }
 }
 
+
 /* =========================================================
    SMALL PHONES
    ========================================================= */
@@ -230,9 +261,15 @@
   }
 
   .site-header .header-shop-button {
-    gap: 4px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+
+    flex: 0 0 42px;
+
     margin-left: 3px;
     margin-inline-start: 3px;
-    padding: 0 10px;
+    padding: 0;
   }
 }
