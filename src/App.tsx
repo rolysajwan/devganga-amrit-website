@@ -353,54 +353,52 @@ function App() {
         <LanguageSwitcher onOpen={closeMenu} />
 
         {/* SHOPPING CART — scrolls to Amazon, Flipkart and Meesho */}
-        <button
-          type="button"
-          className="header-shop-button"
-          onClick={goToMarketplace}
-          aria-label={t('market.groupLabel')}
-          title={t('market.eyebrow')}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 42,
-            height: 42,
-            minWidth: 42,
-            flex: '0 0 42px',
-            marginInlineStart: 10,
-            padding: 0,
-            borderRadius: 14,
-            border: '1px solid rgba(255, 255, 255, 0.42)',
-            background: 'rgba(255, 255, 255, 0.12)',
-            color: 'inherit',
-            boxShadow: '0 4px 18px rgba(31, 38, 52, 0.08)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
-            cursor: 'pointer',
-            transition:
-              'background 220ms ease, border-color 220ms ease, transform 220ms ease',
-          }}
-          onMouseEnter={(event) => {
-            event.currentTarget.style.background =
-              'rgba(255, 255, 255, 0.24)'
-            event.currentTarget.style.borderColor =
-              'rgba(255, 255, 255, 0.72)'
-            event.currentTarget.style.transform = 'translateY(-1px)'
-          }}
-          onMouseLeave={(event) => {
-            event.currentTarget.style.background =
-              'rgba(255, 255, 255, 0.12)'
-            event.currentTarget.style.borderColor =
-              'rgba(255, 255, 255, 0.42)'
-            event.currentTarget.style.transform = 'translateY(0)'
-          }}
-        >
-          <ShoppingCart
-            size={19}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
-        </button>
+        .site-header .header-shop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+
+  margin-inline-start: 10px;
+  padding: 0;
+
+  border: 1px solid var(--button-glass-border);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+
+  box-shadow:
+    inset 0 1px 0 var(--button-glass-highlight),
+    0 0 0 1px var(--button-glass-border),
+    0 3px 9px -6px rgba(41, 75, 109, 0.28);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 220ms ease;
+}
+
+.site-header .header-shop-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.site-header .header-shop-button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
 
         <button
           className="menu-toggle"
