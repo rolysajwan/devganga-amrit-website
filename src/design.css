@@ -1106,7 +1106,7 @@ p {
 
 .product-caption small {
   display: block;
-  color: var(--ink-3);
+  color: #DCE9F8;
   font-size: 0.625rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1114,7 +1114,7 @@ p {
 
 .product-caption strong {
   display: block;
-  font-family: var(--serif);
+  font-family: #FFFFFF;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
