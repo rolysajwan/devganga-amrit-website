@@ -29,3 +29,15 @@
 .hero .hero-inner,.hero .hero-grid{position:relative;z-index:1}
 @media(max-width:700px){.lg-ring--one{left:-18%;top:42%}.lg-ring--two{right:-23%;bottom:-8%}.lg-frame--one{right:-24%;top:18%}.lg-frame--two{left:-20%;bottom:8%}.lg-orb{right:12%;top:32%}.lg-atmosphere-glow{filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){.lg-atmosphere-glow,.lg-atmosphere-beam,.lg-ring,.lg-frame,.lg-orb,.lg-frame::after{animation:none!important}.lg-dust{display:none}}
+
+/* Founder page: keep the glass atmosphere fixed behind every section. */
+body:has(.living-glass-atmosphere--founder) > .living-glass-atmosphere--founder{position:fixed;inset:0;z-index:0;opacity:1}
+body:has(.living-glass-atmosphere--founder) > header,body:has(.living-glass-atmosphere--founder) > main,body:has(.living-glass-atmosphere--founder) > footer{position:relative;z-index:1}
+body:has(.living-glass-atmosphere--founder) > header{position:fixed;z-index:100}
+body:has(.living-glass-atmosphere--founder) .brand-section{background:linear-gradient(180deg,rgba(255,241,227,.74),rgba(255,228,204,.68))}
+body:has(.living-glass-atmosphere--founder) .contact{background:radial-gradient(46% 52% at 50% 52%,rgba(243,166,91,.15),rgba(255,217,181,0) 100%),rgba(255,228,204,.68)}
+body:has(.living-glass-atmosphere--founder) .footer{background:rgba(255,241,227,.66)}
+/* Make the fine glass shapes easier to see without overpowering the content. */
+.living-glass-atmosphere--founder .lg-ring{border-color:rgba(255,255,255,.82);box-shadow:inset 1px 1px 18px rgba(255,255,255,.42),0 0 0 1px rgba(185,83,29,.14),0 0 42px rgba(232,120,34,.12)}
+.living-glass-atmosphere--founder .lg-frame{border-color:rgba(255,255,255,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 32px rgba(232,120,34,.07)}
+.living-glass-atmosphere--founder .lg-orb{box-shadow:inset 3px 3px 8px rgba(255,255,255,.55),inset -4px -6px 10px rgba(123,163,191,.13),0 0 30px rgba(255,255,255,.18)}
