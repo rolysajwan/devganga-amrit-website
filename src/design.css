@@ -2360,3 +2360,7 @@ main:not(#main) p {
     will-change: auto !important;
   }
 }
+/* Hero image: only the three highlight descriptions */
+.stage-panel .stage-row small {
+  color: #2457A6;
+}
