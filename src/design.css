@@ -2588,7 +2588,7 @@ main:not(#main) p {
   }
 }
 
-/* =========================================================
+*/ =========================================================
    DEVGANGA AMRIT — PREMIUM HEADER VISIBILITY REFINEMENT
    Header and header controls only. Existing layout and sizing
    are intentionally preserved.
@@ -2731,119 +2731,130 @@ main:not(#main) p {
       rgba(213, 232, 247, 0.34) 100%
     ) !important;
   border: 1px solid rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(30px) saturate(190%) contrast(106%);
-  backdrop-filter: blur(30px) saturate(190%) contrast(106%);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 1px 0 0 rgba(255, 255, 255, 0.52),
-    inset -1px 0 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(70, 111, 148, 0.16),
-    0 0 0 1px rgba(67, 110, 150, 0.14),
-    0 8px 18px -8px rgba(25, 54, 81, 0.22),
-    0 22px 42px -16px rgba(25, 54, 81, 0.28),
-    0 34px 64px -34px rgba(25, 54, 81, 0.34);
-  isolation: isolate;
-}
+/* DEVGANGA AMRIT — FIX GIANT HEADER + KEEP LIQUID GLASS
+   Paste this at the VERY END of src/design.css.
+   This override forces the header back to a slim navigation bar. */
 
-/* Fine reflective streak along the glass surface */
-.site-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
+.site-header {
+  box-sizing: border-box !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  max-height: 62px !important;
+  width: min(1180px, calc(100% - 28px)) !important;
+  padding: 8px 8px 8px 14px !important;
+  top: 14px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  border-radius: 999px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  overflow: visible !important;
+  transform: translateX(-50%) !important;
+
   background:
-    linear-gradient(
-      112deg,
-      rgba(255, 255, 255, 0.68) 0%,
-      rgba(255, 255, 255, 0.22) 18%,
-      transparent 39%,
-      transparent 70%,
-      rgba(255, 255, 255, 0.24) 88%,
-      rgba(255, 255, 255, 0.44) 100%
-    );
-  opacity: 0.9;
+    linear-gradient(118deg,
+      rgba(255,255,255,.58) 0%,
+      rgba(224,239,252,.30) 24%,
+      rgba(176,207,232,.22) 52%,
+      rgba(255,255,255,.48) 76%,
+      rgba(213,232,247,.34) 100%) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(70,111,148,.14),
+    0 0 0 1px rgba(67,110,150,.12),
+    0 8px 20px -10px rgba(25,54,81,.26),
+    0 14px 30px -18px rgba(25,54,81,.24) !important;
 }
 
-/* Keep header contents above the subtle reflection */
+/* Keep the shine inside the slim bar; never let it create a giant panel. */
+.site-header::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  background: linear-gradient(112deg,
+    rgba(255,255,255,.62) 0%,
+    rgba(255,255,255,.18) 20%,
+    transparent 42%,
+    transparent 72%,
+    rgba(255,255,255,.22) 90%,
+    rgba(255,255,255,.42) 100%) !important;
+  opacity: .82 !important;
+}
+
 .site-header > * {
   position: relative;
   z-index: 1;
 }
 
 .site-header.is-scrolled {
+  height: 62px !important;
+  min-height: 62px !important;
+  max-height: 62px !important;
   background:
-    linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0.70) 0%,
-      rgba(224, 239, 252, 0.42) 28%,
-      rgba(176, 207, 232, 0.34) 54%,
-      rgba(255, 255, 255, 0.62) 78%,
-      rgba(213, 232, 247, 0.46) 100%
-    ) !important;
-  -webkit-backdrop-filter: blur(34px) saturate(200%) contrast(106%);
-  backdrop-filter: blur(34px) saturate(200%) contrast(106%);
-  border-color: rgba(255, 255, 255, 0.88);
+    linear-gradient(118deg,
+      rgba(255,255,255,.68) 0%,
+      rgba(224,239,252,.40) 28%,
+      rgba(176,207,232,.32) 54%,
+      rgba(255,255,255,.58) 78%,
+      rgba(213,232,247,.42) 100%) !important;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 1px 0 0 rgba(255, 255, 255, 0.6),
-    inset -1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(70, 111, 148, 0.18),
-    0 0 0 1px rgba(67, 110, 150, 0.16),
-    0 10px 22px -8px rgba(25, 54, 81, 0.24),
-    0 24px 48px -14px rgba(25, 54, 81, 0.30),
-    0 36px 70px -32px rgba(25, 54, 81, 0.36);
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(70,111,148,.16),
+    0 0 0 1px rgba(67,110,150,.14),
+    0 10px 22px -10px rgba(25,54,81,.28),
+    0 16px 34px -20px rgba(25,54,81,.26) !important;
 }
 
-/* Smaller controls should look like separate polished glass pieces */
 .site-header .lang-switch__button,
 .site-header .header-shop-button,
 .site-header .menu-toggle {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.72),
-      rgba(225, 240, 252, 0.28) 52%,
-      rgba(185, 215, 239, 0.34)
-    ) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(185%);
-  backdrop-filter: blur(18px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: linear-gradient(145deg,
+    rgba(255,255,255,.76),
+    rgba(225,240,252,.34) 52%,
+    rgba(185,215,239,.36)) !important;
+  border: 1px solid rgba(255,255,255,.84) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(66, 105, 140, 0.12),
-    0 0 0 1px rgba(70, 113, 151, 0.12),
-    0 4px 8px -3px rgba(25, 54, 81, 0.16),
-    0 8px 16px -8px rgba(25, 54, 81, 0.22);
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(66,105,140,.10),
+    0 0 0 1px rgba(70,113,151,.10),
+    0 4px 9px -4px rgba(25,54,81,.18),
+    0 7px 13px -8px rgba(25,54,81,.22) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
 }
 
-.site-header .lang-switch__button:hover,
-.site-header .header-shop-button:hover,
-.site-header .menu-toggle:hover {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.92),
-      rgba(225, 240, 252, 0.52) 52%,
-      rgba(185, 215, 239, 0.48)
-    ) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 0 0 1px rgba(255, 255, 255, 0.76),
-    0 6px 12px -4px rgba(25, 54, 81, 0.22),
-    0 10px 20px -8px rgba(25, 54, 81, 0.28);
+/* Mobile: preserve the original compact navigation proportions. */
+@media (max-width: 960px) {
+  .site-header {
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
+    padding: 8px 8px 8px 14px !important;
+    border-radius: 999px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header {
+    width: calc(100% - 20px) !important;
+    padding-left: 9px !important;
+    padding-right: 6px !important;
+    gap: 8px !important;
+  }
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
-    background: rgba(238, 247, 255, 0.94) !important;
-  }
-
-  .site-header .lang-switch__button,
-  .site-header .header-shop-button,
-  .site-header .menu-toggle {
-    background: rgba(233, 244, 253, 0.98) !important;
+    background: rgba(238,247,255,.94) !important;
   }
 }
-
