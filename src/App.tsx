@@ -75,8 +75,11 @@ const occasions: { labelKey: MessageKey; Icon: typeof Flower2 }[] = [
 
 type Marketplace = 'amazon' | 'flipkart' | 'meesho'
 
-// Marketplace names and the existing CTA copy.
-const marketplaces: { id: Marketplace; name: string; logoSrc?: string }[] = [
+const marketplaces: {
+  id: Marketplace
+  name: string
+  logoSrc?: string
+}[] = [
   { id: 'amazon', name: 'Amazon' },
   {
     id: 'flipkart',
@@ -109,9 +112,21 @@ const highlights: {
   titleKey: MessageKey
   textKey: MessageKey
 }[] = [
-  { Icon: Droplets, titleKey: 'highlight.1.title', textKey: 'highlight.1.text' },
-  { Icon: Flower2, titleKey: 'highlight.2.title', textKey: 'highlight.2.text' },
-  { Icon: Mountain, titleKey: 'highlight.3.title', textKey: 'highlight.3.text' },
+  {
+    Icon: Droplets,
+    titleKey: 'highlight.1.title',
+    textKey: 'highlight.1.text',
+  },
+  {
+    Icon: Flower2,
+    titleKey: 'highlight.2.title',
+    textKey: 'highlight.2.text',
+  },
+  {
+    Icon: Mountain,
+    titleKey: 'highlight.3.title',
+    textKey: 'highlight.3.text',
+  },
 ]
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
@@ -133,6 +148,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
           alt={t('brand.logoAlt')}
         />
       </span>
+
       <span className="brand-copy">
         <strong>DEVGANGA AMRIT</strong>
         <small>{t('brand.tagline')}</small>
@@ -171,10 +187,13 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
               />
             )}
           </span>
+
           <span className="mp-btn__divider" aria-hidden="true" />
+
           <span className="mp-btn__label">
             {t('market.buy', { name })}
           </span>
+
           <span className="mp-btn__arrow" aria-hidden="true">
             <ArrowRight size={15} strokeWidth={2} />
           </span>
@@ -234,14 +253,18 @@ function ComingSoonDialog({
         >
           <X size={19} aria-hidden="true" />
         </button>
+
         <span className="coming-soon-badge">{t('dialog.badge')}</span>
         <p className="coming-soon-eyebrow">{t('dialog.eyebrow')}</p>
         <h2 id="coming-soon-title">{t('dialog.title')}</h2>
+
         <div className="coming-soon-copy">
           <p>{t('dialog.p1')}</p>
           <p>{t('dialog.p2')}</p>
         </div>
+
         <p className="coming-soon-closing">{t('dialog.closing')}</p>
+
         <p className="coming-soon-signature">
           {t('dialog.signature')}
           <strong>{t('dialog.team')}</strong>
@@ -253,10 +276,12 @@ function ComingSoonDialog({
 
 function App() {
   const { t } = useI18n()
+
   const [menuOpen, setMenuOpen] = useState(false)
   const [marketplaceDialogOpen, setMarketplaceDialogOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('home')
+
   const heroRef = useRef<HTMLElement>(null)
   const productRef = useRef<HTMLElement>(null)
 
@@ -353,52 +378,20 @@ function App() {
         <LanguageSwitcher onOpen={closeMenu} />
 
         {/* SHOPPING CART — scrolls to Amazon, Flipkart and Meesho */}
-        .site-header .header-shop-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  min-height: 42px;
-  flex: 0 0 42px;
-
-  margin-inline-start: 10px;
-  padding: 0;
-
-  border: 1px solid var(--button-glass-border);
-  border-radius: 14px;
-
-  background: rgba(255, 255, 255, 0.14);
-  color: inherit;
-
-  box-shadow:
-    inset 0 1px 0 var(--button-glass-highlight),
-    0 0 0 1px var(--button-glass-border),
-    0 3px 9px -6px rgba(41, 75, 109, 0.28);
-
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-
-  cursor: pointer;
-
-  transition:
-    background 0.25s var(--ease),
-    box-shadow 0.25s var(--ease),
-    transform 220ms ease;
-}
-
-.site-header .header-shop-button:hover {
-  background: rgba(255, 255, 255, 0.4);
-  transform: translateY(-1px);
-}
-
-.site-header .header-shop-button svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
+        <button
+          type="button"
+          className="header-shop-button"
+          onClick={goToMarketplace}
+          aria-label={t('market.groupLabel')}
+          title={t('market.eyebrow')}
+        >
+          <ShoppingCart
+            size={19}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+        </button>
 
         <button
           className="menu-toggle"
@@ -436,6 +429,7 @@ function App() {
               <p className="hero-subtitle rise" style={delay(380)}>
                 {t('hero.subtitle')}
               </p>
+
               <p className="hero-description rise" style={delay(450)}>
                 {t('hero.description')}
               </p>
@@ -444,6 +438,7 @@ function App() {
                 <a href="#devprayag" className="btn btn-primary">
                   {t('hero.cta.origin')} <ArrowRight size={17} />
                 </a>
+
                 <a href="#story" className="btn btn-glass">
                   {t('hero.cta.story')}
                 </a>
@@ -469,6 +464,7 @@ function App() {
                     decoding="async"
                     fetchPriority="high"
                   />
+
                   <div className="stage-wash" aria-hidden="true" />
 
                   <div
@@ -480,6 +476,7 @@ function App() {
                         <span className="stage-icon" aria-hidden="true">
                           <Icon size={19} strokeWidth={1.5} />
                         </span>
+
                         <span>
                           <strong>{t(titleKey)}</strong>
                           <small>{t(textKey)}</small>
@@ -523,6 +520,7 @@ function App() {
             <div className="story-grid">
               <div data-reveal style={delay(60)}>
                 <p className="eyebrow">{t('story.eyebrow')}</p>
+
                 <h2>
                   {t('story.title.a')}
                   <br />
@@ -533,6 +531,7 @@ function App() {
               <div className="story-copy" data-reveal style={delay(160)}>
                 <p>{t('story.p1')}</p>
                 <p>{t('story.p2')}</p>
+
                 <a className="link-arrow" href="#devprayag">
                   {t('story.link')} <ArrowRight size={16} />
                 </a>
@@ -558,11 +557,13 @@ function App() {
                 <h3>{t('value.1.title')}</h3>
                 <p>{t('value.1.text')}</p>
               </li>
+
               <li data-reveal style={delay(100)}>
                 <Sparkles size={26} strokeWidth={1.25} aria-hidden="true" />
                 <h3>{t('value.2.title')}</h3>
                 <p>{t('value.2.text')}</p>
               </li>
+
               <li data-reveal style={delay(200)}>
                 <ShieldCheck size={26} strokeWidth={1.25} aria-hidden="true" />
                 <h3>{t('value.3.title')}</h3>
@@ -578,11 +579,13 @@ function App() {
           <div className="wrap about-grid">
             <div data-reveal>
               <span className="section-index">{t('about.index')}</span>
+
               <h2>
                 {t('about.title.a')}
                 <br />
                 <em>{t('about.title.b')}</em>
               </h2>
+
               <p className="lede">{t('about.lede')}</p>
             </div>
 
@@ -596,9 +599,11 @@ function App() {
                 loading="lazy"
                 decoding="async"
               />
+
               <span className="eyebrow">{t('founder.eyebrow')}</span>
               <h3>{t('founder.name')}</h3>
               <p>{t('founder.role')}</p>
+
               <a
                 href={`${base}founder/`}
                 className="btn btn-primary"
@@ -632,12 +637,15 @@ function App() {
             <div className="origin-copy" data-reveal style={delay(120)}>
               <span className="section-index">{t('origin.index')}</span>
               <p className="eyebrow">{t('origin.eyebrow')}</p>
+
               <h2>
                 {t('origin.title.a')}
                 <br />
                 <em>{t('origin.title.b')}</em>
               </h2>
+
               <p className="lede">{t('origin.lede')}</p>
+
               <a href="#product" className="btn btn-glass">
                 {t('origin.cta')} <ArrowRight size={16} />
               </a>
@@ -656,11 +664,13 @@ function App() {
             <div className="product-heading" data-reveal>
               <span className="section-index">{t('product.index')}</span>
               <p className="eyebrow">{t('product.eyebrow')}</p>
+
               <h2>
                 {t('product.title.a')}
                 <br />
                 <em>{t('product.title.b')}</em>
               </h2>
+
               <p className="lede">{t('product.lede')}</p>
             </div>
 
@@ -676,6 +686,7 @@ function App() {
                   loading="lazy"
                   decoding="async"
                 />
+
                 <figcaption className="glass product-caption">
                   <small>{t('product.caption.label')}</small>
                   <strong>{t('product.caption.title')}</strong>
@@ -700,10 +711,12 @@ function App() {
                     <dt>{t('spec.product.label')}</dt>
                     <dd>{t('spec.product.value')}</dd>
                   </div>
+
                   <div>
                     <dt>{t('spec.size.label')}</dt>
                     <dd>250 ml</dd>
                   </div>
+
                   <div>
                     <dt>{t('spec.use.label')}</dt>
                     <dd>{t('spec.use.value')}</dd>
@@ -721,6 +734,7 @@ function App() {
                 </p>
 
                 {/* MARKETPLACE SECTION — TARGET FOR HEADER CART */}
+
                 <div
                   className="marketplace-launch"
                   id="marketplace-launch"
@@ -728,6 +742,7 @@ function App() {
                 >
                   <p className="eyebrow">{t('market.eyebrow')}</p>
                   <p className="marketplace-note">{t('market.note')}</p>
+
                   <MarketplaceButtons
                     onSelect={() => setMarketplaceDialogOpen(true)}
                   />
@@ -766,12 +781,15 @@ function App() {
         <section className="closing section">
           <div className="wrap closing-inner" data-reveal>
             <p className="eyebrow">{t('closing.eyebrow')}</p>
+
             <h2>
               {t('closing.title.a')}
               <br />
               <em>{t('closing.title.b')}</em>
             </h2>
+
             <p className="lede">{t('closing.lede')}</p>
+
             <a href="#contact" className="btn btn-primary">
               {t('closing.cta')} <ArrowRight size={16} />
             </a>
@@ -791,6 +809,7 @@ function App() {
 
             <nav className="footer-col" aria-label={t('footer.navLabel')}>
               <span className="eyebrow">{t('footer.explore')}</span>
+
               {navItems.slice(1, 5).map((item) => (
                 <a key={item.href} href={item.href}>
                   {t(item.labelKey)}
@@ -800,10 +819,13 @@ function App() {
 
             <div className="footer-col">
               <span className="eyebrow">{t('footer.touch')}</span>
+
               <a href="mailto:devgangaamrit@gmail.com">
                 devgangaamrit@gmail.com
               </a>
+
               <a href="tel:+919643345474">+91 96433 45474</a>
+
               <a
                 href={whatsappLink(t('whatsapp.message'))}
                 target="_blank"
@@ -818,6 +840,7 @@ function App() {
               aria-label={t('footer.socialLabel')}
             >
               <span className="eyebrow">{t('footer.follow')}</span>
+
               <a
                 href="https://www.instagram.com/devgangaamrit/"
                 target="_blank"
@@ -827,6 +850,7 @@ function App() {
                 <Instagram size={18} strokeWidth={1.7} aria-hidden="true" />
                 <span>@devgangaamrit</span>
               </a>
+
               <a
                 href="https://www.facebook.com/devgangaamrit/"
                 target="_blank"
@@ -842,10 +866,14 @@ function App() {
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} DEVGANGA AMRIT</span>
             <span>{t('footer.inspired')}</span>
+
             <div className="footer-legal-links">
-              <a href={`${base}?page=privacy-policy`}>{t('footer.privacy')}</a>
+              <a href={`${base}?page=privacy-policy`}>
+                {t('footer.privacy')}
+              </a>
               <a href={`${base}?page=terms`}>{t('footer.terms')}</a>
             </div>
+
             <a href="#home">{t('footer.top')}</a>
           </div>
         </div>
