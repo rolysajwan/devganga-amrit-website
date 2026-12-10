@@ -2858,3 +2858,55 @@ main:not(#main) p {
     background: rgba(238,247,255,.94) !important;
   }
 }
+
+
+/* Remove ONLY the white text-shadow behind the DevGanga Amrit brand text.
+   Keep the logo image and its shadow untouched. */
+.site-header .brand-copy strong,
+.site-header .brand-copy small {
+  text-shadow: none !important;
+}
+
+.site-header .lang-switch__button,
+.site-header .header-shop-button,
+.site-header .menu-toggle {
+  background: linear-gradient(145deg,
+    rgba(255,255,255,.76),
+    rgba(225,240,252,.34) 52%,
+    rgba(185,215,239,.36)) !important;
+  border: 1px solid rgba(255,255,255,.84) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(66,105,140,.10),
+    0 0 0 1px rgba(70,113,151,.10),
+    0 4px 9px -4px rgba(25,54,81,.18),
+    0 7px 13px -8px rgba(25,54,81,.22) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+
+/* Mobile: preserve the original compact navigation proportions. */
+@media (max-width: 960px) {
+  .site-header {
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
+    padding: 8px 8px 8px 14px !important;
+    border-radius: 999px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header {
+    width: calc(100% - 20px) !important;
+    padding-left: 9px !important;
+    padding-right: 6px !important;
+    gap: 8px !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: rgba(238,247,255,.94) !important;
+  }
+}
