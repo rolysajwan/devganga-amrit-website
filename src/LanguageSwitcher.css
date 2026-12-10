@@ -1,6 +1,7 @@
 /* =========================================================
    DEVGANGA AMRIT
-   Language Selector + Shopping Cart Glassmorphism
+   Language Switcher + Shop Button
+   Shared Glassmorphism Design
    ========================================================= */
 
 /* HEADER NAVIGATION */
@@ -10,18 +11,15 @@
 }
 
 /* =========================================================
-   LANGUAGE SWITCHER
+   SHARED GLASS BUTTON STYLE
+   Both buttons use the same glass surface, border and shadow.
    ========================================================= */
 
-.lang-switch {
-  position: relative;
-  flex: none;
-  margin-left: -6px;
-}
-
-.lang-switch__button {
+.lang-switch__button,
+.site-header .header-shop-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
 
   min-height: 44px;
@@ -46,25 +44,41 @@
     0 0 0 1px var(--button-glass-border),
     0 3px 9px -6px rgba(41, 75, 109, 0.28);
 
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
   transition:
     background 0.25s var(--ease),
     box-shadow 0.25s var(--ease);
 }
 
-.lang-switch__button:hover {
+/* LANGUAGE SWITCHER */
+
+.lang-switch {
+  position: relative;
+  flex: none;
+  margin-left: -6px;
+}
+
+.lang-switch__button {
+  flex: none;
+}
+
+.lang-switch__button:hover,
+.site-header .header-shop-button:hover {
   background: rgba(255, 255, 255, 0.4);
 }
 
 .lang-switch__button:focus-visible,
-.lang-switch__item:focus-visible {
+.lang-switch__item:focus-visible,
+.site-header .header-shop-button:focus-visible {
   outline: 2px solid var(--blue-action, #26527a);
   outline-offset: 2px;
 }
 
-/* LANGUAGE DROPDOWN */
+/* =========================================================
+   LANGUAGE DROPDOWN
+   ========================================================= */
 
 .lang-switch__menu {
   position: absolute;
@@ -128,11 +142,10 @@
   font-weight: 600;
 }
 
-/* ACCESSIBILITY STATUS */
+/* SCREEN READER STATUS */
 
 .lang-switch__status {
   position: absolute;
-
   width: 1px;
   height: 1px;
   margin: -1px;
@@ -146,87 +159,29 @@
 }
 
 /* =========================================================
-   SHOPPING CART
-   Match the language button's glass surface and shadows.
+   SHOP BUTTON LAYOUT
+   Glass appearance is inherited from the shared button rule.
    ========================================================= */
 
 .site-header .header-shop-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
+  width: auto;
+  height: 44px;
+  min-width: 44px;
 
-  width: auto !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
+  flex: 0 0 auto;
 
-  flex: 0 0 auto !important;
+  margin-left: 4px;
+  margin-inline-start: 4px;
 
-  margin-left: 4px !important;
-  margin-inline-start: 4px !important;
-
-  padding: 0 12px !important;
-
-  border: 0 !important;
-  border-radius: var(--r-pill) !important;
-
-  /* Translucent glass surface */
-  background: rgba(255, 255, 255, 0.14) !important;
-  color: var(--ink) !important;
-
-  font: inherit !important;
-  font-size: 0.8125rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.04em !important;
-  line-height: 1 !important;
-
-  /* Same glass highlights and shadows as language button */
-  box-shadow:
-    inset 0 1px 0 var(--button-glass-highlight),
-    0 0 0 1px var(--button-glass-border),
-    0 3px 9px -6px rgba(41, 75, 109, 0.28) !important;
-
-  /* Frosted glass */
-  backdrop-filter: blur(14px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
-
-  cursor: pointer;
-
-  transform: none !important;
-
-  transition:
-    background 0.25s var(--ease),
-    box-shadow 0.25s var(--ease) !important;
+  padding: 0 12px;
 }
 
-/* SHOP LABEL */
+/* Show Shop beside the cart icon */
 
 .site-header .header-shop-button::after {
   content: 'Shop';
-
   display: inline-block;
   white-space: nowrap;
-}
-
-/* SHOP HOVER — preserve the glass effect */
-
-.site-header .header-shop-button:hover {
-  background: rgba(255, 255, 255, 0.4) !important;
-
-  box-shadow:
-    inset 0 1px 0 var(--button-glass-highlight),
-    0 0 0 1px var(--button-glass-border),
-    0 5px 14px -7px rgba(41, 75, 109, 0.32) !important;
-
-  transform: none !important;
-}
-
-/* SHOP KEYBOARD FOCUS */
-
-.site-header .header-shop-button:focus-visible {
-  outline: 2px solid var(--blue-action, #26527a);
-  outline-offset: 2px;
 }
 
 /* =========================================================
@@ -275,11 +230,9 @@
   }
 
   .site-header .header-shop-button {
-    gap: 4px !important;
-
-    margin-left: 3px !important;
-    margin-inline-start: 3px !important;
-
-    padding: 0 10px !important;
+    gap: 4px;
+    margin-left: 3px;
+    margin-inline-start: 3px;
+    padding: 0 10px;
   }
 }
