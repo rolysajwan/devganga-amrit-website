@@ -2364,3 +2364,11 @@ main:not(#main) p {
 .stage-panel .stage-row small {
   color: #FFFFFF;
 }
+/* Product image glass panel — improve text visibility */
+.product-caption small {
+  color: #DCE9F8;
+}
+
+.product-caption strong {
+  color: #FFFFFF;
+}
