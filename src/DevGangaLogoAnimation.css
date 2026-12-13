@@ -1,0 +1,44 @@
+.dga-logo-animation {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(1rem, 2.5vw, 2rem) 1rem clamp(0.5rem, 1.5vw, 1rem);
+  background: var(--color-ivory, #f7f4ec);
+}
+
+.dga-logo-animation__stage {
+  display: grid;
+  place-items: center;
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+}
+
+.dga-logo-animation__art {
+  width: 100%;
+  line-height: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.dga-logo-animation__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .dga-logo-animation__stage {
+    width: min(38vw, 21rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-logo-animation__art {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
