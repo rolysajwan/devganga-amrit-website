@@ -333,10 +333,10 @@ function App() {
               </p>
 
               <h1
-                className="dga-hero-logo-reveal"
-                aria-label="DevGanga Amrit — Sacred Gangajal"
+                className="dga-hero-text-reveal"
+                aria-label="DEVGANGA AMRIT"
               >
-                <span className="dga-logo-stage">
+                <span className="dga-title-stage">
                   <span className="dga-geo-layer" aria-hidden="true">
                     <span className="dga-geo-ring" />
                     <span className="dga-geo-line dga-geo-line--h" />
@@ -345,15 +345,9 @@ function App() {
                     <span className="dga-geo-mark dga-geo-mark--br" />
                     <span className="dga-geo-point" />
                   </span>
-                  <span className="dga-green-sweep" aria-hidden="true" />
-                  <img
-                    src={img.logo512}
-                    alt="DevGanga Amrit – Sacred Gangajal"
-                    className="dga-logo-mark"
-                    width={512}
-                    height={512}
-                    decoding="async"
-                  />
+                  <span className="dga-title-sweep" aria-hidden="true" />
+                  <span className="dga-title-line dga-title-line--first" aria-hidden="true">DEVGANGA</span>
+                  <span className="dga-title-line dga-title-line--second" aria-hidden="true">AMRIT</span>
                 </span>
               </h1>
 
