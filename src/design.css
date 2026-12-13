@@ -2469,223 +2469,129 @@ main:not(#main) p {
 }
 
 /* =========================================================
-   DEVGANGA AMRIT — ONE-TIME HERO LOGO REVEAL
-   Complete animation styles for the hero's original logo asset.
+   DEVGANGA AMRIT — ONE-TIME GEOMETRIC TEXT REVEAL
+   CSS-only title animation. No logo image is used in the hero.
    ========================================================= */
-
-.hero h1.dga-hero-logo-reveal {
-  box-sizing: border-box;
+.hero h1.dga-hero-text-reveal {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
   margin: 0 0 26px;
-  padding: 8px 0;
-  font-size: initial;
-  line-height: normal;
-  letter-spacing: normal;
-  text-align: center;
+  padding: clamp(20px, 3vw, 34px) 0;
+  font-size: var(--fs-display);
+  line-height: .9;
+  letter-spacing: -.035em;
+  text-align: left;
   background: transparent;
-}
-
-.hero h1.dga-hero-logo-reveal .dga-logo-stage {
-  position: relative;
   isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: min(100%, 310px);
-  padding: clamp(14px, 2.4vw, 24px);
-  background: transparent;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-logo-mark {
+.hero h1.dga-hero-text-reveal .dga-title-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  isolation: isolate;
+}
+.hero h1.dga-hero-text-reveal .dga-title-line {
   position: relative;
   z-index: 2;
   display: block;
-  width: clamp(170px, 24vw, 258px);
   max-width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: transparent;
+  color: var(--ink, #183b2b);
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
   opacity: 0;
-  transform: scale(0.88);
-  transform-origin: center;
-  animation: dgaHeroLogoIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(12px);
+  animation: dgaTextConstruct .95s cubic-bezier(.2,.75,.2,1) forwards;
+  text-shadow: 0 1px 0 rgba(255,255,255,.25);
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-layer {
+.hero h1.dga-hero-text-reveal .dga-title-line--first { animation-delay: .22s; }
+.hero h1.dga-hero-text-reveal .dga-title-line--second { animation-delay: .48s; }
+.hero h1.dga-hero-text-reveal .dga-geo-layer {
   position: absolute;
   z-index: 0;
-  inset: 0;
-  overflow: visible;
+  inset: -12% -5%;
   pointer-events: none;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-ring {
+.hero h1.dga-hero-text-reveal .dga-geo-ring {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(100% - 8px);
-  aspect-ratio: 1 / 1;
-  border: 1px solid rgba(27, 94, 52, 0.32);
+  top: 50%; left: 50%;
+  width: min(100%, 390px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(27,94,52,.22);
   border-radius: 50%;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.72);
-  animation: dgaHeroRing 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  transform: translate(-50%,-50%) scale(.82);
+  animation: dgaGeoRing 2.25s cubic-bezier(.22,1,.36,1) .1s forwards;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-line {
+.hero h1.dga-hero-text-reveal .dga-geo-line {
   position: absolute;
   display: block;
-  background: rgba(27, 94, 52, 0.28);
   opacity: 0;
+  background: rgba(27,94,52,.3);
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-line--h {
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  transform: scaleX(0.08);
-  animation: dgaHeroLineH 1.45s ease-out 0.25s both;
+.hero h1.dga-hero-text-reveal .dga-geo-line--h {
+  top: 50%; left: -4%; width: 108%; height: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: dgaGeoHorizontal 1.15s ease-out .12s forwards;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-line--v {
-  top: 0;
-  left: 50%;
-  width: 1px;
-  height: 100%;
-  transform: scaleY(0.08);
-  animation: dgaHeroLineV 1.45s ease-out 0.32s both;
+.hero h1.dga-hero-text-reveal .dga-geo-line--v {
+  top: -8%; left: 50%; width: 1px; height: 116%;
+  transform: scaleY(0);
+  transform-origin: center top;
+  animation: dgaGeoVertical 1.1s ease-out .18s forwards;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-mark {
-  position: absolute;
-  display: block;
-  width: 10px;
-  height: 10px;
-  opacity: 0;
+.hero h1.dga-hero-text-reveal .dga-geo-mark {
+  position: absolute; display: block; width: 11px; height: 11px; opacity: 0;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-mark--tl {
-  top: 8%;
-  left: 8%;
-  border-top: 1px solid rgba(27, 94, 52, 0.48);
-  border-left: 1px solid rgba(27, 94, 52, 0.48);
-  animation: dgaHeroTick 1.35s ease-out 0.35s both;
+.hero h1.dga-hero-text-reveal .dga-geo-mark--tl {
+  top: 0; left: 0; border-top: 1px solid rgba(27,94,52,.52); border-left: 1px solid rgba(27,94,52,.52);
+  animation: dgaGeoTick .8s ease-out .32s forwards;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-mark--br {
-  right: 8%;
-  bottom: 8%;
-  border-right: 1px solid rgba(27, 94, 52, 0.48);
-  border-bottom: 1px solid rgba(27, 94, 52, 0.48);
-  animation: dgaHeroTick 1.35s ease-out 0.42s both;
+.hero h1.dga-hero-text-reveal .dga-geo-mark--br {
+  right: 0; bottom: 0; border-right: 1px solid rgba(27,94,52,.52); border-bottom: 1px solid rgba(27,94,52,.52);
+  animation: dgaGeoTick .8s ease-out .42s forwards;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-geo-point {
-  position: absolute;
-  top: 14%;
-  right: 15%;
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #1b5e34;
-  opacity: 0;
-  transform: scale(0.4);
-  animation: dgaHeroPoint 1.25s ease-out 0.48s both;
+.hero h1.dga-hero-text-reveal .dga-geo-point {
+  position: absolute; top: 12%; right: 12%; width: 5px; height: 5px;
+  border-radius: 50%; background: #1b5e34; opacity: 0;
+  animation: dgaGeoPoint .7s ease-out .55s forwards;
 }
-
-.hero h1.dga-hero-logo-reveal .dga-green-sweep {
-  position: absolute;
-  z-index: 1;
-  top: 12%;
-  bottom: 12%;
-  left: -8%;
-  right: -8%;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(-55%);
-  background: linear-gradient(
-    112deg,
-    transparent 28%,
-    rgba(27, 94, 52, 0.08) 43%,
-    rgba(27, 94, 52, 0.28) 50%,
-    rgba(27, 94, 52, 0.08) 57%,
-    transparent 72%
-  );
-  animation: dgaHeroGreenSweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+.hero h1.dga-hero-text-reveal .dga-title-sweep {
+  position: absolute; z-index: 3; inset: -5% -12%; pointer-events: none;
+  opacity: 0; transform: translateX(-65%);
+  background: linear-gradient(110deg, transparent 34%, rgba(27,94,52,.04) 43%, rgba(43,128,74,.28) 50%, rgba(27,94,52,.05) 57%, transparent 66%);
+  animation: dgaTextSweep 1.5s cubic-bezier(.22,1,.36,1) .78s forwards;
 }
-
-@keyframes dgaHeroLogoIn {
-  0% { opacity: 0; transform: scale(0.88); }
-  70% { opacity: 1; transform: scale(1.025); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes dgaTextConstruct {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(12px); letter-spacing: .025em; }
+  55% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); letter-spacing: -.035em; }
 }
-
-@keyframes dgaHeroRing {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
-  45% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0.22; transform: translate(-50%, -50%) scale(1.015); }
+@keyframes dgaGeoRing {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.82); }
+  45% { opacity: .7; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: .18; transform: translate(-50%,-50%) scale(1.03); }
 }
-
-@keyframes dgaHeroLineH {
-  0% { opacity: 0; transform: scaleX(0.08); }
-  48% { opacity: 0.7; transform: scaleX(1); }
-  100% { opacity: 0.16; transform: scaleX(1); }
-}
-
-@keyframes dgaHeroLineV {
-  0% { opacity: 0; transform: scaleY(0.08); }
-  48% { opacity: 0.58; transform: scaleY(1); }
-  100% { opacity: 0.12; transform: scaleY(1); }
-}
-
-@keyframes dgaHeroTick {
-  0% { opacity: 0; transform: scale(0.65); }
-  50% { opacity: 0.9; transform: scale(1); }
-  100% { opacity: 0.28; transform: scale(1); }
-}
-
-@keyframes dgaHeroPoint {
-  0% { opacity: 0; transform: scale(0.4); }
-  50% { opacity: 0.95; transform: scale(1.2); }
-  100% { opacity: 0.3; transform: scale(1); }
-}
-
-@keyframes dgaHeroGreenSweep {
-  0% { opacity: 0; transform: translateX(-55%); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(55%); }
-}
-
+@keyframes dgaGeoHorizontal { 0% { opacity: 0; transform: scaleX(0); } 55% { opacity: .7; transform: scaleX(1); } 100% { opacity: .13; transform: scaleX(1); } }
+@keyframes dgaGeoVertical { 0% { opacity: 0; transform: scaleY(0); } 55% { opacity: .55; transform: scaleY(1); } 100% { opacity: .1; transform: scaleY(1); } }
+@keyframes dgaGeoTick { 0% { opacity: 0; transform: scale(.7); } 55% { opacity: .85; transform: scale(1); } 100% { opacity: .3; transform: scale(1); } }
+@keyframes dgaGeoPoint { 0% { opacity: 0; transform: scale(.3); } 55% { opacity: .9; transform: scale(1.2); } 100% { opacity: .35; transform: scale(1); } }
+@keyframes dgaTextSweep { 0% { opacity: 0; transform: translateX(-65%); } 28% { opacity: 1; } 100% { opacity: 0; transform: translateX(65%); } }
 @media (max-width: 640px) {
-  .hero h1.dga-hero-logo-reveal .dga-logo-stage {
-    width: min(100%, 250px);
-    padding: 12px;
-  }
-
-  .hero h1.dga-hero-logo-reveal .dga-logo-mark {
-    width: clamp(150px, 44vw, 196px);
-  }
+  .hero h1.dga-hero-text-reveal { padding: 18px 0; font-size: clamp(2.5rem, 11vw, 4.2rem); }
+  .hero h1.dga-hero-text-reveal .dga-title-stage { max-width: 100%; }
+  .hero h1.dga-hero-text-reveal .dga-title-line { white-space: nowrap; }
+  .hero h1.dga-hero-text-reveal .dga-geo-ring { width: min(100%, 300px); }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .hero h1.dga-hero-logo-reveal .dga-logo-mark {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
-  .hero h1.dga-hero-logo-reveal .dga-geo-layer,
-  .hero h1.dga-hero-logo-reveal .dga-green-sweep {
-    display: none;
-    animation: none;
-  }
+  .hero h1.dga-hero-text-reveal .dga-title-line { opacity: 1; clip-path: none; transform: none; animation: none; }
+  .hero h1.dga-hero-text-reveal .dga-geo-layer,
+  .hero h1.dga-hero-text-reveal .dga-title-sweep { display: none; animation: none; }
 }
