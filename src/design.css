@@ -2468,474 +2468,15 @@ main:not(#main) p {
   }
 }
 
-/* DevGanga Amrit — smoky Liquid Glass button refinement
-   Paste at the VERY END of src/design.css. Does not change fonts, layout, images or copy. */
-:root {
-  --button-glass-blur: blur(22px) saturate(155%);
-  --button-glass-border: rgba(255, 255, 255, 0.72);
-  --button-glass-highlight: rgba(255, 255, 255, 0.88);
-}
-
-/* Main glass buttons: visible frosted/smoky body instead of a clear window */
-.btn-glass {
-  background: linear-gradient(140deg,
-    rgba(224, 235, 245, 0.58) 0%,
-    rgba(193, 211, 228, 0.42) 52%,
-    rgba(230, 239, 247, 0.52) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  -webkit-backdrop-filter: var(--button-glass-blur);
-  backdrop-filter: var(--button-glass-blur);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(56, 83, 108, 0.12),
-    inset 0 0 18px rgba(255, 255, 255, 0.16),
-    0 0 0 1px rgba(89, 122, 153, 0.12),
-    0 6px 16px -7px rgba(24, 49, 73, 0.28),
-    0 14px 30px -20px rgba(24, 49, 73, 0.30);
-}
-
-.btn-glass:hover {
-  background: linear-gradient(140deg,
-    rgba(237, 245, 251, 0.70) 0%,
-    rgba(204, 222, 237, 0.54) 52%,
-    rgba(241, 247, 252, 0.64) 100%);
-  border-color: rgba(255, 255, 255, 0.92);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(56, 83, 108, 0.10),
-    0 0 0 1px rgba(89, 122, 153, 0.16),
-    0 9px 20px -8px rgba(24, 49, 73, 0.30),
-    0 18px 34px -20px rgba(24, 49, 73, 0.32);
-}
-
-/* Primary action stays distinct, with a richer icy-blue glass tint */
-.btn-primary {
-  background: linear-gradient(140deg,
-    rgba(206, 229, 246, 0.72) 0%,
-    rgba(162, 199, 226, 0.52) 55%,
-    rgba(222, 238, 249, 0.66) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.74);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1px 0 rgba(28, 64, 94, 0.14),
-    0 0 0 1px rgba(77, 119, 153, 0.14),
-    0 7px 18px -8px rgba(23, 50, 77, 0.34),
-    0 16px 32px -22px rgba(23, 50, 77, 0.32);
-}
-
-.btn-primary:hover {
-  background: linear-gradient(140deg,
-    rgba(220, 238, 250, 0.82) 0%,
-    rgba(177, 209, 232, 0.64) 55%,
-    rgba(233, 245, 253, 0.76) 100%);
-}
-
-/* Header CTA: soft champagne smoke, still consistent with the existing palette */
-.nav-cta {
-  background: linear-gradient(140deg,
-    rgba(255, 232, 204, 0.62) 0%,
-    rgba(235, 190, 143, 0.40) 55%,
-    rgba(255, 242, 224, 0.54) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(105, 70, 39, 0.10),
-    0 0 0 1px rgba(151, 106, 63, 0.10),
-    0 6px 16px -8px rgba(78, 54, 32, 0.24);
-}
-
-.nav-cta:hover {
-  background: linear-gradient(140deg,
-    rgba(255, 239, 220, 0.76) 0%,
-    rgba(242, 203, 163, 0.56) 55%,
-    rgba(255, 247, 235, 0.68) 100%);
-}
-
-/* Mobile menu and floating contact button */
-.menu-toggle {
-  background: linear-gradient(140deg,
-    rgba(224, 235, 245, 0.64),
-    rgba(193, 211, 228, 0.48));
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: var(--button-glass-blur);
-  backdrop-filter: var(--button-glass-blur);
-}
-
-.floating-whatsapp {
-  background: linear-gradient(140deg,
-    rgba(224, 235, 245, 0.66) 0%,
-    rgba(193, 211, 228, 0.48) 58%,
-    rgba(230, 239, 247, 0.60) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: var(--button-glass-blur);
-  backdrop-filter: var(--button-glass-blur);
-}
-
-/* Browsers without backdrop-filter still show a visible frosted tint */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .btn-glass, .menu-toggle, .floating-whatsapp {
-    background: rgba(218, 230, 241, 0.94);
-  }
-  .btn-primary {
-    background: rgba(190, 218, 239, 0.96);
-  }
-  .nav-cta {
-    background: rgba(245, 211, 176, 0.96);
-  }
-}
-
-*/ =========================================================
-   DEVGANGA AMRIT — PREMIUM HEADER VISIBILITY REFINEMENT
-   Header and header controls only. Existing layout and sizing
-   are intentionally preserved.
-   ========================================================= */
-
-.site-header {
-  background:
-    linear-gradient(135deg,
-      rgba(250, 253, 255, 0.94) 0%,
-      rgba(228, 240, 251, 0.86) 52%,
-      rgba(245, 250, 255, 0.92) 100%);
-  border-color: rgba(83, 116, 148, 0.34);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(83, 106, 128, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.52),
-    0 12px 28px -12px rgba(28, 57, 83, 0.28),
-    0 24px 48px -30px rgba(28, 57, 83, 0.28);
-}
-
-.site-header.is-scrolled {
-  background:
-    linear-gradient(135deg,
-      rgba(250, 253, 255, 0.98) 0%,
-      rgba(232, 242, 251, 0.96) 52%,
-      rgba(248, 251, 255, 0.98) 100%);
-  border-color: rgba(65, 101, 136, 0.38);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgba(83, 106, 128, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 16px 34px -12px rgba(28, 57, 83, 0.3),
-    0 28px 54px -30px rgba(28, 57, 83, 0.32);
-}
-
-.site-header .brand-copy strong {
-  color: #142f49;
-    text-shadow: none !important;2
-}
-
-.site-header .brand-copy small {
-  color: #48647d;
-}
-
-.site-header .navigation a:not(.nav-cta) {
-  color: #36546f;
-}
-
-.site-header .navigation a:not(.nav-cta):hover,
-.site-header .navigation a.is-active {
-  color: #17324d;
-  background: rgba(91, 139, 180, 0.17);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.site-header .lang-switch__button,
-.site-header .header-shop-button,
-.site-header .menu-toggle {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.94),
-    rgba(220, 235, 248, 0.78)
-  );
-  border: 1px solid rgba(82, 116, 148, 0.28);
-  color: #17324d;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(54, 84, 111, 0.08),
-    0 0 0 1px rgba(255, 255, 255, 0.52),
-    0 4px 12px -5px rgba(28, 57, 83, 0.32);
-  transition:
-    background 0.25s var(--ease),
-    box-shadow 0.25s var(--ease),
-    transform 0.25s var(--ease-out);
-}
-
-.site-header .lang-switch__button:hover,
-.site-header .header-shop-button:hover,
-.site-header .menu-toggle:hover {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 1),
-    rgba(207, 228, 246, 0.96)
-  );
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 0 0 1px rgba(71, 127, 181, 0.22),
-    0 7px 16px -6px rgba(28, 57, 83, 0.34);
-  transform: translateY(-1px);
-}
-
-.site-header .header-shop-button {
-  border-color: rgba(71, 111, 149, 0.38);
-}
-
-.site-header .header-shop-button svg,
-.site-header .menu-toggle svg,
-.site-header .lang-switch__button svg {
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.78));
-}
-
-@media (max-width: 960px) {
-  .site-header .navigation {
-    border-color: rgba(65, 101, 136, 0.3);
-    background:
-      linear-gradient(145deg,
-        rgba(250, 253, 255, 0.98),
-        rgba(224, 238, 250, 0.96));
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 18px 42px -16px rgba(28, 57, 83, 0.34);
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header {
-    background: rgba(244, 249, 255, 0.98);
-  }
-
-  .site-header .lang-switch__button,
-  .site-header .header-shop-button,
-  .site-header .menu-toggle {
-    background: rgba(235, 244, 252, 0.99);
-  }
-}
-/* =========================================================
-   DEVGANGA AMRIT — LIQUID GLASS / SHINE OVERRIDE
-   Paste this AFTER the previous premium-header patch.
-   Header only: no layout, sizing, or positioning changes.
-   ========================================================= */
-
-.site-header {
-  background:
-    linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0.58) 0%,
-      rgba(224, 239, 252, 0.30) 24%,
-      rgba(176, 207, 232, 0.22) 52%,
-      rgba(255, 255, 255, 0.48) 76%,
-      rgba(213, 232, 247, 0.34) 100%
-    ) !important;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-/* DEVGANGA AMRIT — FIX GIANT HEADER + KEEP LIQUID GLASS
-   Paste this at the VERY END of src/design.css.
-   This override forces the header back to a slim navigation bar. */
-
-.site-header {
-  box-sizing: border-box !important;
-  height: 62px !important;
-  min-height: 62px !important;
-  max-height: 62px !important;
-  width: min(1180px, calc(100% - 28px)) !important;
-  padding: 8px 8px 8px 14px !important;
-  top: 14px !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: auto !important;
-  border-radius: 999px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  overflow: visible !important;
-  transform: translateX(-50%) !important;
-
-  background:
-    linear-gradient(118deg,
-      rgba(255,255,255,.58) 0%,
-      rgba(224,239,252,.30) 24%,
-      rgba(176,207,232,.22) 52%,
-      rgba(255,255,255,.48) 76%,
-      rgba(213,232,247,.34) 100%) !important;
-  border: 1px solid rgba(255,255,255,.82) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.98),
-    inset 0 -1px 0 rgba(70,111,148,.14),
-    0 0 0 1px rgba(67,110,150,.12),
-    0 8px 20px -10px rgba(25,54,81,.26),
-    0 14px 30px -18px rgba(25,54,81,.24) !important;
-}
-
-/* Keep the shine inside the slim bar; never let it create a giant panel. */
-.site-header::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  width: auto !important;
-  height: auto !important;
-  border-radius: inherit !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-  background: linear-gradient(112deg,
-    rgba(255,255,255,.62) 0%,
-    rgba(255,255,255,.18) 20%,
-    transparent 42%,
-    transparent 72%,
-    rgba(255,255,255,.22) 90%,
-    rgba(255,255,255,.42) 100%) !important;
-  opacity: .82 !important;
-}
-
-.site-header > * {
-  position: relative;
-  z-index: 1;
-}
-
-.site-header.is-scrolled {
-  height: 62px !important;
-  min-height: 62px !important;
-  max-height: 62px !important;
-  background:
-    linear-gradient(118deg,
-      rgba(255,255,255,.68) 0%,
-      rgba(224,239,252,.40) 28%,
-      rgba(176,207,232,.32) 54%,
-      rgba(255,255,255,.58) 78%,
-      rgba(213,232,247,.42) 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,1),
-    inset 0 -1px 0 rgba(70,111,148,.16),
-    0 0 0 1px rgba(67,110,150,.14),
-    0 10px 22px -10px rgba(25,54,81,.28),
-    0 16px 34px -20px rgba(25,54,81,.26) !important;
-}
-
-.site-header .lang-switch__button,
-.site-header .header-shop-button,
-.site-header .menu-toggle {
-  background: linear-gradient(145deg,
-    rgba(255,255,255,.76),
-    rgba(225,240,252,.34) 52%,
-    rgba(185,215,239,.36)) !important;
-  border: 1px solid rgba(255,255,255,.84) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,1),
-    inset 0 -1px 0 rgba(66,105,140,.10),
-    0 0 0 1px rgba(70,113,151,.10),
-    0 4px 9px -4px rgba(25,54,81,.18),
-    0 7px 13px -8px rgba(25,54,81,.22) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-}
-
-/* Mobile: preserve the original compact navigation proportions. */
-@media (max-width: 960px) {
-  .site-header {
-    height: 62px !important;
-    min-height: 62px !important;
-    max-height: 62px !important;
-    padding: 8px 8px 8px 14px !important;
-    border-radius: 999px !important;
-  }
-}
-
-@media (max-width: 380px) {
-  .site-header {
-    width: calc(100% - 20px) !important;
-    padding-left: 9px !important;
-    padding-right: 6px !important;
-    gap: 8px !important;
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header {
-    background: rgba(238,247,255,.94) !important;
-  }
-}
-
-
-/* Remove ONLY the white text-shadow behind the DevGanga Amrit brand text.
-   Keep the logo image and its shadow untouched. */
-.site-header .brand-copy strong,
-.site-header .brand-copy small {
-  text-shadow: none !important;
-}
-
-.site-header .lang-switch__button,
-.site-header .header-shop-button,
-.site-header .menu-toggle {
-  background: linear-gradient(145deg,
-    rgba(255,255,255,.76),
-    rgba(225,240,252,.34) 52%,
-    rgba(185,215,239,.36)) !important;
-  border: 1px solid rgba(255,255,255,.84) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,1),
-    inset 0 -1px 0 rgba(66,105,140,.10),
-    0 0 0 1px rgba(70,113,151,.10),
-    0 4px 9px -4px rgba(25,54,81,.18),
-    0 7px 13px -8px rgba(25,54,81,.22) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-}
-
-/* Mobile: preserve the original compact navigation proportions. */
-@media (max-width: 960px) {
-  .site-header {
-    height: 62px !important;
-    min-height: 62px !important;
-    max-height: 62px !important;
-    padding: 8px 8px 8px 14px !important;
-    border-radius: 999px !important;
-  }
-}
-
-@media (max-width: 380px) {
-  .site-header {
-    width: calc(100% - 20px) !important;
-    padding-left: 9px !important;
-    padding-right: 6px !important;
-    gap: 8px !important;
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header {
-    background: rgba(238,247,255,.94) !important;
-  }
-}
-
-/* DevGanga Amrit — hero heading reset */
-.hero h1.dga-hero-logo-reveal {
-  font-size: initial;
-  line-height: normal;
-  letter-spacing: normal;
-  margin: 0 auto 26px;
-  width: 100%;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-}
-
 /* =========================================================
    DEVGANGA AMRIT — ONE-TIME HERO LOGO REVEAL
-   Scoped to the hero logo only.
+   Complete animation styles for the hero's original logo asset.
    ========================================================= */
 
 .hero h1.dga-hero-logo-reveal {
   box-sizing: border-box;
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -2972,13 +2513,10 @@ main:not(#main) p {
   object-fit: contain;
   background: transparent;
   opacity: 0;
-  transform: scale(0.965);
+  transform: scale(0.88);
   transform-origin: center;
-  animation: dgaHeroLogoIn 1.05s
-    cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  animation: dgaHeroLogoIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
-
-/* Geometric construction graphics */
 
 .hero h1.dga-hero-logo-reveal .dga-geo-layer {
   position: absolute;
@@ -2994,18 +2532,17 @@ main:not(#main) p {
   left: 50%;
   width: calc(100% - 8px);
   aspect-ratio: 1 / 1;
-  border: 1px solid rgba(27, 94, 52, 0.25);
+  border: 1px solid rgba(27, 94, 52, 0.32);
   border-radius: 50%;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.92);
-  animation: dgaHeroRing 1.65s
-    cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  transform: translate(-50%, -50%) scale(0.72);
+  animation: dgaHeroRing 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .hero h1.dga-hero-logo-reveal .dga-geo-line {
   position: absolute;
   display: block;
-  background: rgba(27, 94, 52, 0.22);
+  background: rgba(27, 94, 52, 0.28);
   opacity: 0;
 }
 
@@ -3014,8 +2551,8 @@ main:not(#main) p {
   left: 0;
   width: 100%;
   height: 1px;
-  transform: scaleX(0.35);
-  animation: dgaHeroLineH 1.35s ease-out 0.32s forwards;
+  transform: scaleX(0.08);
+  animation: dgaHeroLineH 1.45s ease-out 0.25s both;
 }
 
 .hero h1.dga-hero-logo-reveal .dga-geo-line--v {
@@ -3023,32 +2560,32 @@ main:not(#main) p {
   left: 50%;
   width: 1px;
   height: 100%;
-  transform: scaleY(0.35);
-  animation: dgaHeroLineV 1.35s ease-out 0.38s forwards;
+  transform: scaleY(0.08);
+  animation: dgaHeroLineV 1.45s ease-out 0.32s both;
 }
 
 .hero h1.dga-hero-logo-reveal .dga-geo-mark {
   position: absolute;
   display: block;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   opacity: 0;
 }
 
 .hero h1.dga-hero-logo-reveal .dga-geo-mark--tl {
   top: 8%;
   left: 8%;
-  border-top: 1px solid rgba(27, 94, 52, 0.4);
-  border-left: 1px solid rgba(27, 94, 52, 0.4);
-  animation: dgaHeroTick 1.3s ease-out 0.4s forwards;
+  border-top: 1px solid rgba(27, 94, 52, 0.48);
+  border-left: 1px solid rgba(27, 94, 52, 0.48);
+  animation: dgaHeroTick 1.35s ease-out 0.35s both;
 }
 
 .hero h1.dga-hero-logo-reveal .dga-geo-mark--br {
   right: 8%;
   bottom: 8%;
-  border-right: 1px solid rgba(27, 94, 52, 0.4);
-  border-bottom: 1px solid rgba(27, 94, 52, 0.4);
-  animation: dgaHeroTick 1.3s ease-out 0.48s forwards;
+  border-right: 1px solid rgba(27, 94, 52, 0.48);
+  border-bottom: 1px solid rgba(27, 94, 52, 0.48);
+  animation: dgaHeroTick 1.35s ease-out 0.42s both;
 }
 
 .hero h1.dga-hero-logo-reveal .dga-geo-point {
@@ -3061,11 +2598,9 @@ main:not(#main) p {
   border-radius: 50%;
   background: #1b5e34;
   opacity: 0;
-  transform: scale(0.5);
-  animation: dgaHeroPoint 1.25s ease-out 0.52s forwards;
+  transform: scale(0.4);
+  animation: dgaHeroPoint 1.25s ease-out 0.48s both;
 }
-
-/* Forest-green light sweep: remains behind the original logo */
 
 .hero h1.dga-hero-logo-reveal .dga-green-sweep {
   position: absolute;
@@ -3076,104 +2611,81 @@ main:not(#main) p {
   right: -8%;
   pointer-events: none;
   opacity: 0;
-  transform: translateX(-38%);
+  transform: translateX(-55%);
   background: linear-gradient(
     112deg,
     transparent 28%,
-    rgba(27, 94, 52, 0.06) 43%,
-    rgba(27, 94, 52, 0.18) 50%,
-    rgba(27, 94, 52, 0.06) 57%,
+    rgba(27, 94, 52, 0.08) 43%,
+    rgba(27, 94, 52, 0.28) 50%,
+    rgba(27, 94, 52, 0.08) 57%,
     transparent 72%
   );
-  animation: dgaHeroGreenSweep 1.25s
-    cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+  animation: dgaHeroGreenSweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
 }
 
-/* Animation keyframes */
-
 @keyframes dgaHeroLogoIn {
-  from {
-    opacity: 0;
-    transform: scale(0.965);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  0% { opacity: 0; transform: scale(0.88); }
+  70% { opacity: 1; transform: scale(1.025); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes dgaHeroRing {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.92);
-  }
-  48% {
-    opacity: 0.65;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  100% {
-    opacity: 0.22;
-    transform: translate(-50%, -50%) scale(1.015);
-  }
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
+  45% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0.22; transform: translate(-50%, -50%) scale(1.015); }
 }
 
 @keyframes dgaHeroLineH {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.35);
-  }
-  45% {
-    opacity: 0.58;
-    transform: scaleX(1);
-  }
-  100% {
-    opacity: 0.14;
-    transform: scaleX(1);
-  }
+  0% { opacity: 0; transform: scaleX(0.08); }
+  48% { opacity: 0.7; transform: scaleX(1); }
+  100% { opacity: 0.16; transform: scaleX(1); }
 }
 
 @keyframes dgaHeroLineV {
-  0% {
-    opacity: 0;
-    transform: scaleY(0.35);
-  }
-  45% {
-    opacity: 0.48;
-    transform: scaleY(1);
-  }
-  100% {
-    opacity: 0.1;
-    transform: scaleY(1);
-  }
+  0% { opacity: 0; transform: scaleY(0.08); }
+  48% { opacity: 0.58; transform: scaleY(1); }
+  100% { opacity: 0.12; transform: scaleY(1); }
 }
 
 @keyframes dgaHeroTick {
-  0% {
-    opacity: 0;
-  }
-  48% {
-    opacity: 0.72;
-  }
-  100% {
-    opacity: 0.22;
-  }
+  0% { opacity: 0; transform: scale(0.65); }
+  50% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0.28; transform: scale(1); }
 }
 
 @keyframes dgaHeroPoint {
-  0% {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  45% {
-    opacity: 0.78;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0.28;
-    transform: scale(1);
-  }
+  0% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+  100% { opacity: 0.3; transform: scale(1); }
 }
 
 @keyframes dgaHeroGreenSweep {
-  0% {
-    opacity
+  0% { opacity: 0; transform: translateX(-55%); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(55%); }
+}
+
+@media (max-width: 640px) {
+  .hero h1.dga-hero-logo-reveal .dga-logo-stage {
+    width: min(100%, 250px);
+    padding: 12px;
+  }
+
+  .hero h1.dga-hero-logo-reveal .dga-logo-mark {
+    width: clamp(150px, 44vw, 196px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1.dga-hero-logo-reveal .dga-logo-mark {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero h1.dga-hero-logo-reveal .dga-geo-layer,
+  .hero h1.dga-hero-logo-reveal .dga-green-sweep {
+    display: none;
+    animation: none;
+  }
+}
