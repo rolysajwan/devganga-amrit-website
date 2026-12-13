@@ -417,15 +417,30 @@ function App() {
                 {t('hero.eyebrow')}
               </p>
 
-              <h1>
-                <span className="rise" style={delay(160)}>
-                  DEVGANGA
-                </span>
-                <span className="rise" style={delay(260)}>
-                  AMRIT
-                </span>
-              </h1>
+              <h1
+  className="dga-hero-logo-reveal"
+  aria-label="DevGanga Amrit — Sacred Gangajal"
+>
+  <span className="dga-logo-stage">
+    <span className="dga-geo-layer" aria-hidden="true">
+      <span className="dga-geo-ring" />
+      <span className="dga-geo-line dga-geo-line--h" />
+      <span className="dga-geo-line dga-geo-line--v" />
+      <span className="dga-geo-mark dga-geo-mark--tl" />
+      <span className="dga-geo-mark dga-geo-mark--br" />
+      <span className="dga-geo-point" />
+    </span>
 
+    <span className="dga-green-sweep" aria-hidden="true" />
+
+    <img
+      src="/images/logo-512-transparent.png"
+      alt="DevGanga Amrit — Sacred Gangajal"
+      className="dga-logo-mark"
+      decoding="async"
+    />
+  </span>
+</h1>
               <p className="hero-subtitle rise" style={delay(380)}>
                 {t('hero.subtitle')}
               </p>
