@@ -2595,3 +2595,46 @@ main:not(#main) p {
   .hero h1.dga-hero-text-reveal .dga-geo-layer,
   .hero h1.dga-hero-text-reveal .dga-title-sweep { display: none; animation: none; }
 }
+
+
+/* =========================================================
+   DEVGANGA AMRIT — minimal official logo reveal
+   Placed after the site header and before the hero.
+   ========================================================= */
+.dga-logo-reveal {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(88px, 10vw, 124px);
+  padding: 14px 24px 10px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.dga-logo-reveal__image {
+  display: block;
+  width: clamp(54px, 6.2vw, 76px);
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(7px) scale(.975);
+  animation: dga-logo-settle 900ms cubic-bezier(.2, .7, .2, 1) 120ms forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes dga-logo-settle {
+  from { opacity: 0; transform: translateY(7px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-logo-reveal__image {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    will-change: auto;
+  }
+}
