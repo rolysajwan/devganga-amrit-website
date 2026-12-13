@@ -434,7 +434,7 @@ function App() {
     <span className="dga-green-sweep" aria-hidden="true" />
 
     <img
-      src="/images/logo-512-transparent.png"
+      src={`${import.meta.env.BASE_URL}images/logo-512-transparent.png`}"
       alt="DevGanga Amrit — Sacred Gangajal"
       className="dga-logo-mark"
       decoding="async"
