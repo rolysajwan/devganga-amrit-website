@@ -2910,3 +2910,18 @@ main:not(#main) p {
     background: rgba(238,247,255,.94) !important;
   }
 }
+
+/* DevGanga Amrit — hero heading reset */
+.hero h1.dga-hero-logo-reveal {
+  font-size: initial;
+  line-height: normal;
+  letter-spacing: normal;
+  margin: 0 auto 26px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
