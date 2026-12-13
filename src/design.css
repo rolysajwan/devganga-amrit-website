@@ -2674,8 +2674,52 @@ main:not(#main) p {
   }
 }
 
-/* The transparent monogram is the opening element, above the navigation header. */
+/* The transparent monogram is the first, clearly visible element on the page. */
 .dga-logo-reveal {
-  z-index: 2;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(22px, 3vw, 38px) 20px clamp(12px, 1.8vw, 22px);
+  margin: 0 auto;
   overflow: visible;
+}
+
+.dga-logo-reveal__image {
+  display: block;
+  width: clamp(132px, 15vw, 190px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Keep the navigation in normal document flow, directly BELOW the logo. */
+.site-header {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin: 0 auto clamp(20px, 3vw, 36px);
+  animation: none;
+}
+
+.site-header.is-scrolled {
+  /* Scrolling must not pull the header over the opening logo. */
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .dga-logo-reveal {
+    padding: 20px 16px 12px;
+  }
+  .dga-logo-reveal__image {
+    width: clamp(116px, 32vw, 150px);
+  }
+  .site-header {
+    width: calc(100% - 24px);
+    margin-bottom: 22px;
+  }
 }
