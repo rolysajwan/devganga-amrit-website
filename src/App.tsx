@@ -29,6 +29,7 @@ import {
   useScrollEffects,
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
+import DevGangaLogoAnimation from './DevGangaLogoAnimation'
 
 const base = import.meta.env.BASE_URL
 const navItems = [
@@ -320,6 +321,8 @@ function App() {
         </button>
       </header>
 
+      <DevGangaLogoAnimation />
+
       <main id="main">
         {/* HERO */}
 
@@ -337,15 +340,6 @@ function App() {
                 aria-label="DEVGANGA AMRIT"
               >
                 <span className="dga-title-stage">
-                  <span className="dga-geo-layer" aria-hidden="true">
-                    <span className="dga-geo-ring" />
-                    <span className="dga-geo-line dga-geo-line--h" />
-                    <span className="dga-geo-line dga-geo-line--v" />
-                    <span className="dga-geo-mark dga-geo-mark--tl" />
-                    <span className="dga-geo-mark dga-geo-mark--br" />
-                    <span className="dga-geo-point" />
-                  </span>
-                  <span className="dga-title-sweep" aria-hidden="true" />
                   <span className="dga-title-line dga-title-line--first" aria-hidden="true">DEVGANGA</span>
                   <span className="dga-title-line dga-title-line--second" aria-hidden="true">AMRIT</span>
                 </span>
