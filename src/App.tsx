@@ -49,8 +49,10 @@ const img = {
   logo512: `${base}images/logo-512.png`,
   product: `${base}images/product-bottle.webp`,
   product768: `${base}images/product-bottle-768.webp`,
-  poster: `${base}images/devganga-amrit-poster.png`,
-  aerial: `${base}images/devprayag-aerial.webp`,
+  confluence1088: `${base}images/devprayag-confluence-1088.webp`,
+  confluence720: `${base}images/devprayag-confluence-720.webp`,
+  riverside1088: `${base}images/riverside-ghat-1088.webp`,
+  riverside720: `${base}images/riverside-ghat-720.webp`,
   founder: `${base}images/founder-thumb.webp`,
 }
 
@@ -375,10 +377,12 @@ function App() {
                 <div className="stage-frame">
                   <img
                     className="stage-img"
-                    src={img.aerial}
-                    width={864}
-                    height={1536}
-                    alt="Aerial view of Devprayag, where the Bhagirathi and Alaknanda rivers meet to form the Ganga"
+                    src={img.confluence1088}
+                    srcSet={`${img.confluence720} 720w, ${img.confluence1088} 1088w`}
+                    sizes="(max-width: 900px) 86vw, 520px"
+                    width={1088}
+                    height={1445}
+                    alt="The turquoise meeting point of the Alaknanda and Bhagirathi rivers at Devprayag"
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
@@ -528,9 +532,10 @@ function App() {
           <div className="wrap origin-grid">
             <div className="origin-figure" data-reveal>
               <DevprayagDepthScene
-                aerialSrc={img.aerial}
-                aerialAlt="Aerial view of Devprayag, where the Bhagirathi and Alaknanda rivers meet to form the Ganga"
-                productSrc={img.product768}
+                imageSrc={img.riverside1088}
+                imageSrcSet={`${img.riverside720} 720w, ${img.riverside1088} 1088w`}
+                imageSizes="(max-width: 900px) 90vw, 560px"
+                imageAlt="The riverside ghats and flowing Ganga at Devprayag"
               >
                 <div className="glass origin-chip">
                   <small>The confluence</small>
@@ -655,16 +660,7 @@ function App() {
               </div>
             </div>
 
-            <figure className="brand-poster" data-reveal>
-              <img
-                src={img.poster}
-                width={1024}
-                height={1536}
-                alt="DEVGANGA AMRIT brand poster"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+
 
             <ul className="occasions" data-reveal aria-label="Observances">
               {occasions.map(({ label, Icon }) => (
