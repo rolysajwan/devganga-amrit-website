@@ -532,10 +532,11 @@ function App() {
           <div className="wrap origin-grid">
             <div className="origin-figure" data-reveal>
               <DevprayagDepthScene
-                imageSrc={img.riverside1088}
-                imageSrcSet={`${img.riverside720} 720w, ${img.riverside1088} 1088w`}
-                imageSizes="(max-width: 900px) 90vw, 560px"
-                imageAlt="The riverside ghats and flowing Ganga at Devprayag"
+                aerialSrc={img.riverside1088}
+                aerialSrcSet={`${img.riverside720} 720w, ${img.riverside1088} 1088w`}
+                aerialSizes="(max-width: 900px) 90vw, 560px"
+                aerialAlt="The riverside ghats and flowing Ganga at Devprayag"
+                productSrc={img.product768}
               >
                 <div className="glass origin-chip">
                   <small>The confluence</small>
