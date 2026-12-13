@@ -2925,3 +2925,255 @@ main:not(#main) p {
   justify-content: center;
   background: transparent;
 }
+
+/* =========================================================
+   DEVGANGA AMRIT — ONE-TIME HERO LOGO REVEAL
+   Scoped to the hero logo only.
+   ========================================================= */
+
+.hero h1.dga-hero-logo-reveal {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 26px;
+  padding: 8px 0;
+  font-size: initial;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  background: transparent;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-logo-stage {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 310px);
+  padding: clamp(14px, 2.4vw, 24px);
+  background: transparent;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-logo-mark {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: clamp(170px, 24vw, 258px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: transparent;
+  opacity: 0;
+  transform: scale(0.965);
+  transform-origin: center;
+  animation: dgaHeroLogoIn 1.05s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+/* Geometric construction graphics */
+
+.hero h1.dga-hero-logo-reveal .dga-geo-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% - 8px);
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(27, 94, 52, 0.25);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  animation: dgaHeroRing 1.65s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-line {
+  position: absolute;
+  display: block;
+  background: rgba(27, 94, 52, 0.22);
+  opacity: 0;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-line--h {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: scaleX(0.35);
+  animation: dgaHeroLineH 1.35s ease-out 0.32s forwards;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-line--v {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  transform: scaleY(0.35);
+  animation: dgaHeroLineV 1.35s ease-out 0.38s forwards;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-mark {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-mark--tl {
+  top: 8%;
+  left: 8%;
+  border-top: 1px solid rgba(27, 94, 52, 0.4);
+  border-left: 1px solid rgba(27, 94, 52, 0.4);
+  animation: dgaHeroTick 1.3s ease-out 0.4s forwards;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-mark--br {
+  right: 8%;
+  bottom: 8%;
+  border-right: 1px solid rgba(27, 94, 52, 0.4);
+  border-bottom: 1px solid rgba(27, 94, 52, 0.4);
+  animation: dgaHeroTick 1.3s ease-out 0.48s forwards;
+}
+
+.hero h1.dga-hero-logo-reveal .dga-geo-point {
+  position: absolute;
+  top: 14%;
+  right: 15%;
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1b5e34;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: dgaHeroPoint 1.25s ease-out 0.52s forwards;
+}
+
+/* Forest-green light sweep: remains behind the original logo */
+
+.hero h1.dga-hero-logo-reveal .dga-green-sweep {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  bottom: 12%;
+  left: -8%;
+  right: -8%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-38%);
+  background: linear-gradient(
+    112deg,
+    transparent 28%,
+    rgba(27, 94, 52, 0.06) 43%,
+    rgba(27, 94, 52, 0.18) 50%,
+    rgba(27, 94, 52, 0.06) 57%,
+    transparent 72%
+  );
+  animation: dgaHeroGreenSweep 1.25s
+    cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+/* Animation keyframes */
+
+@keyframes dgaHeroLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dgaHeroRing {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  48% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.015);
+  }
+}
+
+@keyframes dgaHeroLineH {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  45% {
+    opacity: 0.58;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.14;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dgaHeroLineV {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.35);
+  }
+  45% {
+    opacity: 0.48;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0.1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dgaHeroTick {
+  0% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes dgaHeroPoint {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  45% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+}
+
+@keyframes dgaHeroGreenSweep {
+  0% {
+    opacity
