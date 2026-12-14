@@ -7,6 +7,7 @@ import TermsAndConditions from './TermsAndConditions'
 
 import './glass-reflection.css'
 import './design.css'
+import './dga-font.css'
 import './i18n/i18n.css'
 
 import { I18nProvider } from './i18n/I18nProvider'
