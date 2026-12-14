@@ -1,0 +1,18 @@
+/* DevGanga Amrit — English font preview */
+
+@font-face {
+  font-family: "DGA Editorial";
+  src: url("./assets/fonts/DGA-Editorial.ttf")
+       format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* English headings only */
+html:lang(en) h1,
+html:lang(en) h2,
+html:lang(en) h3,
+html:lang(en) .hero-subtitle {
+  font-family: "DGA Editorial", var(--serif);
+}
