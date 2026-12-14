@@ -2759,12 +2759,13 @@ main:not(#main) p {
   line-height: 0;
   background: var(--paper-2, #eee9df);
 }
+
 .riverside-interlude img {
   display: block;
   width: 100%;
-  height: clamp(300px, 43vw, 620px);
-  object-fit: cover;
-  object-position: center 52%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
 }
 .stage-img--aerial {
   object-fit: cover;
