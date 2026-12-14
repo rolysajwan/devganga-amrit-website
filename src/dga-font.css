@@ -78,6 +78,24 @@ html:lang(en) body {
 }
 
 /* English text elements across all pages */
+/* Improve readability of small English text */
+html:lang(en) body :is(
+p,
+li,
+label,
+input,
+textarea,
+select,
+figcaption,
+td,
+th
+) {
+font-weight: 500;
+}
+
+html:lang(en) body small {
+font-weight: 500;
+}
 html:lang(en) body :is(
   p,
   span,
