@@ -67,3 +67,34 @@ html:lang(en) h2,
 html:lang(en) h3 {
   font-family: "Fredoka", sans-serif !important;
 }
+
+/* ---------------------------------------------------------
+   GLOBAL ENGLISH TYPOGRAPHY
+   Main website + Founder page
+   --------------------------------------------------------- */
+
+html:lang(en) body {
+  font-family: "Fredoka", sans-serif !important;
+}
+
+/* English text elements across all pages */
+html:lang(en) body :is(
+  p,
+  span,
+  a,
+  li,
+  button,
+  label,
+  input,
+  textarea,
+  select,
+  small,
+  strong,
+  em,
+  blockquote,
+  figcaption,
+  td,
+  th
+) {
+  font-family: "Fredoka", sans-serif !important;
+}
