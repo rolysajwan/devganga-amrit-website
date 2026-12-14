@@ -57,6 +57,8 @@ const img = {
   riverside1088: `${base}images/riverside-ghat-1088.webp`,
   riverside720: `${base}images/riverside-ghat-720.webp`,
   founder: `${base}images/founder-thumb.webp`,
+  aerial: `${base}images/devprayag-aerial.webp`,
+  poster: `${base}images/devganga-amrit-poster.png`,
 }
 
 const occasions = [
@@ -136,6 +138,7 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
   return (
     <div
       className="marketplace-buttons"
+      id="marketplace-buttons-target"
       role="group"
       aria-label={t('market.groupLabel')}
     >
@@ -315,11 +318,25 @@ function App() {
         <LanguageSwitcher onOpen={() => setMenuOpen(false)} />
 
         <a
-          href="#product"
+          href="#marketplace-buttons-target"
           className="header-shop-button"
           aria-label={t('nav.product')}
           title={t('nav.product')}
-          onClick={closeMenu}
+          onClick={(event) => {
+            // Use an explicit scroll so mobile browsers reliably land on the
+            // marketplace buttons rather than the top of the product section.
+            event.preventDefault()
+            closeMenu()
+            window.setTimeout(() => {
+              const target = document.getElementById('marketplace-buttons-target')
+              if (!target) return
+              const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              target.scrollIntoView({
+                behavior: reducedMotion ? 'auto' : 'smooth',
+                block: 'start',
+              })
+            }, 80)
+          }}
         >
           <ShoppingBag size={19} strokeWidth={1.8} aria-hidden="true" />
         </a>
@@ -388,13 +405,12 @@ function App() {
               <div className="stage-tilt">
                 <div className="stage-frame">
                   <img
-                    className="stage-img"
-                    src={img.confluence1088}
-                    srcSet={`${img.confluence720} 720w, ${img.confluence1088} 1088w`}
+                    className="stage-img stage-img--aerial"
+                    src={img.aerial}
                     sizes="(max-width: 900px) 86vw, 520px"
-                    width={1088}
-                    height={1445}
-                    alt={t('alt.confluence')}
+                    width={864}
+                    height={1536}
+                    alt="Aerial view of Devprayag, Uttarakhand"
                     loading="eager"
                     decoding="async"
                     fetchPriority="high"
@@ -486,6 +502,20 @@ function App() {
           </div>
         </section>
 
+        {/* RIVERSIDE IMAGE INTERLUDE — middle of homepage */}
+        <section className="riverside-interlude" aria-label="Riverside ghats at Devprayag">
+          <img
+            src={img.riverside1088}
+            srcSet={`${img.riverside720} 720w, ${img.riverside1088} 1088w`}
+            sizes="100vw"
+            width={1088}
+            height={1444}
+            alt="Riverside ghats and the flowing river at Devprayag"
+            loading="lazy"
+            decoding="async"
+          />
+        </section>
+
         {/* ABOUT */}
 
         <section className="about section section-tint" id="about">
@@ -530,10 +560,10 @@ function App() {
           <div className="wrap origin-grid">
             <div className="origin-figure" data-reveal>
               <DevprayagDepthScene
-                aerialSrc={img.riverside1088}
-                aerialSrcSet={`${img.riverside720} 720w, ${img.riverside1088} 1088w`}
+                aerialSrc={img.confluence1088}
+                aerialSrcSet={`${img.confluence720} 720w, ${img.confluence1088} 1088w`}
                 aerialSizes="(max-width: 900px) 90vw, 560px"
-                aerialAlt={t('alt.ghat')}
+                aerialAlt="Alaknanda and Bhagirathi rivers meeting at Devprayag, with the DevGanga Amrit bottle floating in the foreground"
                 productSrc={img.product768}
               >
                 <div className="glass origin-chip">
@@ -634,7 +664,7 @@ function App() {
                   Visual concept only. Product availability and pricing are not
                   confirmed.
                 </p>
-                <div className="marketplace-launch">
+                <div className="marketplace-launch" id="marketplace-launch">
                   <p className="eyebrow">{t('market.eyebrow')}</p>
                 <p className="marketplace-note">{t('market.note')}</p>
                   <MarketplaceButtons
@@ -654,6 +684,17 @@ function App() {
                 </li>
               ))}
             </ul>
+
+            <figure className="brand-poster" data-reveal>
+              <img
+                src={img.poster}
+                alt="DevGanga Amrit brand poster"
+                width={1024}
+                height={1536}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </div>
         </section>
 
