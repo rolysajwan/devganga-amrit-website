@@ -62,3 +62,8 @@ html:lang(en) .hero .hero-subtitle {
 /* ---------------------------------------------------------
    FONT LOADING FALLBACK
    --------------------------------------------------------- */
+html:lang(en) h1,
+html:lang(en) h2,
+html:lang(en) h3 {
+  font-family: "Fredoka", sans-serif !important;
+}
