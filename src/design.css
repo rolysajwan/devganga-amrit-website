@@ -2754,7 +2754,11 @@ main:not(#main) p {
 /* Final homepage image placement corrections */
 .riverside-interlude {
   position: relative;
-  width: 100%;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0;
   overflow: hidden;
   line-height: 0;
   background: var(--paper-2, #eee9df);
@@ -2763,9 +2767,22 @@ main:not(#main) p {
 .riverside-interlude img {
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
   object-fit: contain;
   object-position: center;
+}
+
+@media (max-width: 600px) {
+  .riverside-interlude {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .riverside-interlude img {
+    width: 100%;
+    height: auto;
+  }
 }
 .stage-img--aerial {
   object-fit: cover;
