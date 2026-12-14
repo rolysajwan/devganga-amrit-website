@@ -1,6 +1,6 @@
 /*
  * DevGanga Amrit — English Typography
- * Custom font: DGA Editorial
+ * Custom font: Fredoka Variable
  *
  * Scope:
  * - English headings
@@ -11,10 +11,12 @@
  */
 
 @font-face {
-  font-family: "DGA Editorial";
-src: url("./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf") format("truetype");
+  font-family: "Fredoka";
+  src: url("./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf")
+    format("truetype");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
+  font-stretch: 75% 125%;
   font-display: swap;
 }
 
@@ -25,24 +27,24 @@ src: url("./assets/fonts/Fredoka-VariableFont_wdth,wght.ttf") format("truetype")
 html:lang(en) h1,
 html:lang(en) h2,
 html:lang(en) h3 {
-  font-family: "DGA Editorial", var(--serif) !important;
+  font-family: "Fredoka", var(--serif) !important;
   font-weight: 400;
 }
 
 /* ---------------------------------------------------------
    HERO TITLE
-   Explicitly apply the font to the animated title and
-   its inner spans so the existing reveal animation remains.
+   Preserve the existing reveal animation.
    --------------------------------------------------------- */
 
 html:lang(en) .hero h1.dga-hero-text-reveal,
 html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-stage,
 html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-line {
-  font-family: "DGA Editorial", var(--serif) !important;
+  font-family: "Fredoka", var(--serif) !important;
   font-weight: 400;
 }
 
 /* Preserve the existing hero title animation properties. */
+
 html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-line {
   font-style: normal;
 }
@@ -53,11 +55,10 @@ html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-line {
    --------------------------------------------------------- */
 
 html:lang(en) .hero .hero-subtitle {
-  font-family: "DGA Editorial", var(--serif) !important;
+  font-family: "Fredoka", var(--serif) !important;
   font-weight: 400;
 }
 
 /* ---------------------------------------------------------
    FONT LOADING FALLBACK
-   The fallback remains available if the custom font fails.
    --------------------------------------------------------- */
