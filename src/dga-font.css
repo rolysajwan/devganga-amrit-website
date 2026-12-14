@@ -1,18 +1,63 @@
-/* DevGanga Amrit — English font preview */
+/*
+ * DevGanga Amrit — English Typography
+ * Custom font: DGA Editorial
+ *
+ * Scope:
+ * - English headings
+ * - Animated hero title
+ * - English hero subtitle
+ *
+ * Other languages retain the existing site typography.
+ */
 
 @font-face {
   font-family: "DGA Editorial";
-  src: url("./assets/fonts/DGA-Editorial.ttf")
-       format("truetype");
+  src: url("./assets/fonts/DGA-Editorial.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
-/* English headings only */
+/* ---------------------------------------------------------
+   ENGLISH HEADINGS
+   --------------------------------------------------------- */
+
 html:lang(en) h1,
 html:lang(en) h2,
-html:lang(en) h3,
-html:lang(en) .hero-subtitle {
-  font-family: "DGA Editorial", var(--serif);
+html:lang(en) h3 {
+  font-family: "DGA Editorial", var(--serif) !important;
+  font-weight: 400;
 }
+
+/* ---------------------------------------------------------
+   HERO TITLE
+   Explicitly apply the font to the animated title and
+   its inner spans so the existing reveal animation remains.
+   --------------------------------------------------------- */
+
+html:lang(en) .hero h1.dga-hero-text-reveal,
+html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-stage,
+html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-line {
+  font-family: "DGA Editorial", var(--serif) !important;
+  font-weight: 400;
+}
+
+/* Preserve the existing hero title animation properties. */
+html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-line {
+  font-style: normal;
+}
+
+/* ---------------------------------------------------------
+   ENGLISH HERO SUBTITLE
+   Preserve the existing subtitle's italic styling.
+   --------------------------------------------------------- */
+
+html:lang(en) .hero .hero-subtitle {
+  font-family: "DGA Editorial", var(--serif) !important;
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------
+   FONT LOADING FALLBACK
+   The fallback remains available if the custom font fails.
+   --------------------------------------------------------- */
