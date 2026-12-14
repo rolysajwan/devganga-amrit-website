@@ -28,7 +28,7 @@ html:lang(en) h1,
 html:lang(en) h2,
 html:lang(en) h3 {
   font-family: "Fredoka", var(--serif) !important;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------
@@ -40,7 +40,7 @@ html:lang(en) .hero h1.dga-hero-text-reveal,
 html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-stage,
 html:lang(en) .hero h1.dga-hero-text-reveal .dga-title-line {
   font-family: "Fredoka", var(--serif) !important;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 /* Preserve the existing hero title animation properties. */
