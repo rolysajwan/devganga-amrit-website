@@ -2791,11 +2791,6 @@ main:not(#main) p {
 #marketplace-buttons-target {
   scroll-margin-top: 125px;
 }
-@media (max-width: 600px) {
-  .riverside-interlude img {
-    height: clamp(280px, 72vw, 430px);
-    object-position: center center;
-  }
   #marketplace-buttons-target {
     scroll-margin-top: 105px;
   }
