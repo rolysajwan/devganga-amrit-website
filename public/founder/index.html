@@ -246,6 +246,12 @@
 .rh-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#F3EAD3;font-size:24px}
 @keyframes rh-pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @media(max-width:820px){.rahul-cover-hero{padding:84px 8px 0}.rh-shell{grid-template-columns:minmax(0,1fr);max-width:560px;padding:8px;gap:8px;border-radius:24px}.rh-art{border-radius:16px}.rh-panel{padding:14px}.rh-panel p{font-size:1.4rem;margin-bottom:2px}.rh-btn{min-height:52px}}
+:where(.living-glass-atmosphere,.glass-sphere-scene){position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.rh-shell{position:relative;display:block;max-width:clamp(520px,calc(100vh - 112px),760px);padding:8px;border-radius:28px}
+.rh-art{display:block}
+.rh-panel{position:absolute;left:4%;bottom:4%;width:36%;gap:10px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.rh-btn{min-height:52px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,138,42,.08));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media(max-width:820px){.rahul-cover-hero{padding:76px 8px 0}.rh-shell{padding:5px;border-radius:20px}.rh-panel{left:12px;bottom:12px;width:38%;gap:4px;padding:0}.rh-btn{min-height:38px;padding:0 10px;border-radius:12px;font-size:.8rem}.rh-btn span{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){.rh-btn:hover{transform:none}.rh-dialog[open]{animation:none}}
   </style>
 </head>
@@ -284,7 +290,6 @@
     <div class="rh-shell">
       <img class="rh-art" src="./rahul-sajwan-cover-square.jpg" alt="Rahul Sajwan in a red T-shirt, looking to the side, beside his name" width="1254" height="1254" fetchpriority="high">
       <div class="rh-panel">
-        <p>Get to know me</p>
         <button class="rh-btn" type="button" aria-haspopup="dialog" data-rh="rh-about">About Me<span aria-hidden="true">+</span></button>
         <button class="rh-btn" type="button" aria-haspopup="dialog" data-rh="rh-skills">Skills<span aria-hidden="true">+</span></button>
         <button class="rh-btn" type="button" aria-haspopup="dialog" data-rh="rh-approach">My Approach<span aria-hidden="true">+</span></button>
