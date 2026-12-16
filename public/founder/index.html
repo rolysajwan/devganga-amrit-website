@@ -252,23 +252,23 @@
       display:block;width:100%;height:auto;aspect-ratio:1536 / 865;object-fit:contain;
     }
     .rahul-cover-hero__options{
-      display:flex;justify-content:center;flex-wrap:wrap;gap:12px;
-      width:min(100%,780px);margin:clamp(18px,2.6vw,28px) auto 0;
+      position:absolute;z-index:2;left:clamp(14px,3.2vw,42px);bottom:clamp(14px,3vw,34px);
+      display:flex;flex-wrap:wrap;gap:10px;max-width:calc(100% - 28px);
     }
     .rahul-cover-hero__option{
       display:flex;align-items:center;gap:12px;min-width:min(260px,100%);
-      padding:12px 16px;border:1px solid rgba(255,255,255,.88);border-radius:20px;
-      text-align:left;color:var(--ink);
-      background:linear-gradient(140deg,rgba(255,255,255,.78),rgba(255,228,204,.44) 58%,rgba(255,255,255,.62));
+      padding:10px 13px;border:1px solid rgba(255,255,255,.44);border-radius:17px;
+      text-align:left;color:#fff8ef;
+      background:linear-gradient(140deg,rgba(255,255,255,.20),rgba(255,228,204,.12) 58%,rgba(255,255,255,.16));
       -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 0 0 1px rgba(185,83,29,.07),0 10px 24px -16px rgba(84,42,24,.28);
       transition:transform .25s var(--ease-out),background .25s var(--ease),box-shadow .25s var(--ease);
     }
-    .rahul-cover-hero__option:hover{transform:translateY(-2px);background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(255,228,204,.62) 58%,rgba(255,255,255,.78));box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(185,83,29,.13),0 14px 28px -16px rgba(84,42,24,.32)}
-    .rahul-cover-hero__option-mark{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:13px;background:rgba(232,120,34,.12);color:var(--gold-text);font-size:19px}
+    .rahul-cover-hero__option:hover{transform:translateY(-2px);background:linear-gradient(140deg,rgba(255,255,255,.30),rgba(255,184,115,.20) 58%,rgba(255,255,255,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px rgba(185,83,29,.18),0 14px 28px -16px rgba(84,42,24,.32)}
+    .rahul-cover-hero__option-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:12px;background:rgba(255,184,115,.18);color:#ffd0a4;font-size:13px;font-weight:700}
     .rahul-cover-hero__option strong{display:block;font-size:.9rem;line-height:1.25;font-weight:600}
-    .rahul-cover-hero__option small{display:block;margin-top:3px;color:var(--ink-3);font-size:.72rem;line-height:1.3}
-    .rahul-cover-hero__arrow{margin-left:auto;color:var(--gold-text);font-size:1rem}
+    .rahul-cover-hero__option small{display:block;margin-top:3px;color:rgba(255,248,239,.76);font-size:.72rem;line-height:1.3}
+    .rahul-cover-hero__arrow{margin-left:auto;color:#ffd0a4;font-size:1rem}
     .rahul-cover-dialog{
       width:min(540px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);
       margin:auto;padding:0;overflow:auto;border:1px solid rgba(255,255,255,.9);border-radius:28px;
@@ -284,11 +284,22 @@
     .rahul-cover-dialog h2{margin:0 42px 16px 0;font-family:var(--serif);font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.08}
     .rahul-cover-dialog p{margin:0;color:var(--ink-2);font-size:.96rem;line-height:1.8}
     .rahul-cover-dialog__link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 18px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:linear-gradient(140deg,rgba(255,231,207,.78),rgba(235,166,111,.48));box-shadow:inset 0 1px 0 #fff,0 5px 14px -9px rgba(109,55,25,.28);font-size:.9rem}
+    .rahul-cover-skills-list{display:grid;gap:10px;margin-top:22px}
+    .rahul-cover-skills-list>div{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:13px 14px;border:1px solid rgba(255,255,255,.88);border-radius:16px;background:linear-gradient(140deg,rgba(255,255,255,.72),rgba(255,228,204,.42));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 18px -15px rgba(84,42,24,.28)}
+    .rahul-cover-skills-list>div>span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(185,83,29,.09);color:var(--gold-text);font-size:.7rem;font-weight:700}
+    .rahul-cover-skills-list p{margin:0!important;color:var(--ink-2);font-size:.88rem;line-height:1.55}
+    .rahul-cover-skills-list strong{display:block;color:var(--ink);font-weight:650}
+    .rahul-cover-skills-list small{display:block;margin-top:3px;color:var(--ink-3);font-size:.8rem;line-height:1.55}
+    .rahul-cover-skills-note{margin-top:16px!important;font-size:.76rem!important;line-height:1.65!important;color:var(--ink-3)!important}
     @media(max-width:640px){
       .rahul-cover-hero{padding:98px 10px 32px}
       .rahul-cover-hero__frame{border-radius:14px}
-      .rahul-cover-hero__options{gap:9px}
-      .rahul-cover-hero__option{flex:1 1 100%;min-width:0;padding:11px 13px}
+      .rahul-cover-hero__options{left:8px;right:8px;bottom:8px;gap:6px;max-width:none}
+      .rahul-cover-hero__option{flex:1 1 0;min-width:0;gap:6px;padding:7px 8px;border-radius:12px}
+      .rahul-cover-hero__option-mark{width:25px;height:25px;border-radius:8px;font-size:10px}
+      .rahul-cover-hero__option strong{font-size:.72rem}
+      .rahul-cover-hero__option small{font-size:.58rem}
+      .rahul-cover-hero__arrow{display:none}
     }
     @media(prefers-reduced-motion:reduce){
       .rahul-cover-hero__option{transition:none}
@@ -340,41 +351,62 @@
         fetchpriority="high"
         decoding="async"
       >
-    </div>
-    <div class="rahul-cover-hero__options" role="group" aria-label="Portfolio information">
-      <button class="rahul-cover-hero__option" type="button" data-rahul-hero-open="rahul-cover-note">
-        <span class="rahul-cover-hero__option-mark" aria-hidden="true">✳</span>
-        <span><strong>About this cover</strong><small>A short note</small></span>
-        <span class="rahul-cover-hero__arrow" aria-hidden="true">↗</span>
-      </button>
-      <button class="rahul-cover-hero__option" type="button" data-rahul-hero-open="rahul-page-guide">
-        <span class="rahul-cover-hero__option-mark" aria-hidden="true">⌘</span>
-        <span><strong>Explore this page</strong><small>Find your way around</small></span>
-        <span class="rahul-cover-hero__arrow" aria-hidden="true">↗</span>
-      </button>
+      <div class="rahul-cover-hero__options" role="group" aria-label="About Rahul Sajwan">
+        <button class="rahul-cover-hero__option" type="button" data-rahul-hero-open="rahul-about-dialog">
+          <span class="rahul-cover-hero__option-mark" aria-hidden="true">RS</span>
+          <span><strong>About Rahul</strong><small>Founder &amp; project lead</small></span>
+          <span class="rahul-cover-hero__arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="rahul-cover-hero__option" type="button" data-rahul-hero-open="rahul-skills-dialog">
+          <span class="rahul-cover-hero__option-mark" aria-hidden="true">✦</span>
+          <span><strong>Skills</strong><small>Creative &amp; digital work</small></span>
+          <span class="rahul-cover-hero__arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="rahul-cover-hero__option" type="button" data-rahul-hero-open="rahul-approach-dialog">
+          <span class="rahul-cover-hero__option-mark" aria-hidden="true">✳</span>
+          <span><strong>My Approach</strong><small>How I think and build</small></span>
+          <span class="rahul-cover-hero__arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
     </div>
   </section>
 
-  <dialog class="rahul-cover-dialog" id="rahul-cover-note" aria-labelledby="rahul-cover-note-title">
+  <dialog class="rahul-cover-dialog" id="rahul-about-dialog" aria-labelledby="rahul-about-dialog-title">
     <div class="rahul-cover-dialog__content">
       <button class="rahul-cover-dialog__close" type="button" aria-label="Close dialog">×</button>
-      <span class="rahul-cover-dialog__eyebrow">THE COVER</span>
-      <h2 id="rahul-cover-note-title">A visual introduction.</h2>
-      <p>This cover is the visual opening to Rahul Sajwan’s Founder Page. The name and portrait are part of the supplied artwork, so no extra headline or duplicate name is placed over the image.</p>
+      <span class="rahul-cover-dialog__eyebrow">A LITTLE ABOUT ME</span>
+      <h2 id="rahul-about-dialog-title">I’m Rahul Sajwan.</h2>
+      <p>I’m the founder and project lead behind DEVGANGA AMRIT. I’m bringing together practical problem-solving, visual thinking, and digital tools to shape the project’s early foundations and its online experience.</p>
+      <p>This page shares the thinking behind the work, the brand direction, and the place that inspired it.</p>
     </div>
   </dialog>
 
-  <dialog class="rahul-cover-dialog" id="rahul-page-guide" aria-labelledby="rahul-page-guide-title">
+  <dialog class="rahul-cover-dialog" id="rahul-skills-dialog" aria-labelledby="rahul-skills-dialog-title">
     <div class="rahul-cover-dialog__content">
       <button class="rahul-cover-dialog__close" type="button" aria-label="Close dialog">×</button>
-      <span class="rahul-cover-dialog__eyebrow">PAGE GUIDE</span>
-      <h2 id="rahul-page-guide-title">Explore at your own pace.</h2>
-      <p>The original sections remain below this cover, in their existing order. Use the page navigation to move between the founder introduction, the brand, Devprayag, and contact information.</p>
-      <a class="rahul-cover-dialog__link" href="#about" data-rahul-hero-close>Continue to the page <span aria-hidden="true">↓</span></a>
+      <span class="rahul-cover-dialog__eyebrow">SKILLS &amp; WORKING AREAS</span>
+      <h2 id="rahul-skills-dialog-title">Creative thinking. Digital execution.</h2>
+      <div class="rahul-cover-skills-list">
+        <div><span aria-hidden="true">01</span><p><strong>Website design &amp; structure</strong><small>Page layout, responsive presentation, and content hierarchy.</small></p></div>
+        <div><span aria-hidden="true">02</span><p><strong>Brand identity &amp; visual direction</strong><small>Visual consistency, colour systems, and creative direction.</small></p></div>
+        <div><span aria-hidden="true">03</span><p><strong>AI-assisted creative workflows</strong><small>Writing detailed prompts and refining visual concepts.</small></p></div>
+        <div><span aria-hidden="true">04</span><p><strong>Digital content &amp; user experience</strong><small>Clear messaging, useful interactions, and detail-focused improvements.</small></p></div>
+      </div>
+      <p class="rahul-cover-skills-note">These are working areas reflected in the project work discussed here, not a claim of formal qualifications or certifications.</p>
     </div>
   </dialog>
 
-    <section class="hero" id="top">
+  <dialog class="rahul-cover-dialog" id="rahul-approach-dialog" aria-labelledby="rahul-approach-dialog-title">
+    <div class="rahul-cover-dialog__content">
+      <button class="rahul-cover-dialog__close" type="button" aria-label="Close dialog">×</button>
+      <span class="rahul-cover-dialog__eyebrow">MY APPROACH</span>
+      <h2 id="rahul-approach-dialog-title">Understand first. Build with intent.</h2>
+      <p>I like to start by getting clear on the goal, organise the details, explore a practical direction, and improve it through feedback.</p>
+      <p>For me, a good digital experience should be useful, easy to understand, and carefully considered—not complicated just for the sake of appearance.</p>
+    </div>
+  </dialog>
+
+  <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div data-reveal>
           <div class="eyebrow">THE PERSON BEHIND THE PROJECT</div>
