@@ -1,227 +1,266 @@
-```{=html}
-<!-- DevGanga Amrit — README -->
-```
-::: {align="center"}
-`<img src="public/images/devganga-logo-official.png" alt="DevGanga Amrit official logo" width="170" />`{=html}
+<div align="center"><img src="./public/images/devganga-logo-official.png" alt="DevGanga Amrit Official Logo" width="180" />DEVGANGA AMRIT
 
-```{=html}
-<h1>
-```
-DEVGANGA AMRIT
-```{=html}
-</h1>
-```
-```{=html}
-<p>
-```
-`<strong>`{=html}Sacred Ganga Jal · From Devprayag`</strong>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p>
-```
-A cinematic, responsive brand website inspired by Devprayag,
-Uttarakhand.
-```{=html}
-</p>
-```
-```{=html}
-<p>
-```
-`<img alt="React 18" src="https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white" />`{=html}
-`<img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />`{=html}
-`<img alt="Vite 6" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white" />`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p>
-```
-`<a href="https://rolysajwan.github.io/devganga-amrit-website/">`{=html}`<strong>`{=html}View
-Website`</strong>`{=html}`</a>`{=html} ·
-`<a href="https://github.com/rolysajwan/devganga-amrit-website">`{=html}`<strong>`{=html}Source
-Code`</strong>`{=html}`</a>`{=html}
-```{=html}
-</p>
-```
-:::
+SACRED GANGA JAL · FROM DEVPRA YAG
 
-------------------------------------------------------------------------
+Inspired by the sacred confluence of Devprayag, Uttarakhand.
 
-## ✨ About
+A premium digital brand experience combining Indian heritage, cinematic storytelling, and modern web design.
 
-**DevGanga Amrit** is a brand website concept built around the cultural
-significance and sense of place associated with Devprayag, Uttarakhand.
-It combines a river-inspired visual identity with a contemporary,
-premium interface.
+<br />""Live Website" (https://img.shields.io/badge/🌐_LIVE_WEBSITE-Visit_DevGanga_Amrit-174D38?style=for-the-badge)" (https://rolysajwan.github.io/devganga-amrit-website/)
 
-The design direction uses forest and river greens, warm ivory,
-restrained gold accents, cinematic imagery, and a **Liquid Glass**
-interface.
+""React" (https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)" (https://react.dev/)
+""TypeScript" (https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)" (https://www.typescriptlang.org/)
+""Vite" (https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)" (https://vite.dev/)
+""GitHub Pages" (https://img.shields.io/badge/Deployment-GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)" (https://pages.github.com/)
 
-> **Project note:** The current bottle artwork is a concept visual---not
-> confirmation of commercial availability, final packaging, or certified
-> product claims.
+</div>---
 
-## 🎨 Design Highlights
+✨ About DevGanga Amrit
 
--   **Devprayag-inspired hero** with cinematic visual storytelling.
--   **Liquid Glass interface** using translucent surfaces, layered
-    gradients, backdrop blur, subtle edge highlights, and depth.
--   **Responsive layout** designed for desktop and mobile.
--   **Animated brand presentation** with a dedicated logo-animation
-    component and layered visual effects.
--   **Product showcase** using existing artwork and CSS perspective
-    effects.
--   **Founder page** with a separate, dark, glass-forward visual
-    language.
--   **Consistent palette** of forest green, river tones, warm ivory, and
-    subtle gold.
+DevGanga Amrit is a brand and website project inspired by the cultural significance of Gangajal and the identity of Devprayag, Uttarakhand.
 
-The Liquid Glass treatment is implemented with web technologies and CSS.
-It is an original visual treatment inspired by translucent interface
-design, not Apple's proprietary rendering system.
+The project brings together a premium visual identity and a modern digital experience. Its design direction draws inspiration from the natural greens of the Himalayan landscape, warm ivory surfaces, restrained gold accents, and cinematic product presentation.
 
-## 🧰 Tech Stack
+The goal is to create a memorable online experience that feels authentic, refined, and rooted in its place of inspiration.
 
-  -----------------------------------------------------------------------------------
-  Technology                                      Role
-  ----------------------------------------------- -----------------------------------
-  [React](https://react.dev/)                     UI components
+«Brand identity: Sacred Ganga Jal · From Devprayag»
 
-  [TypeScript](https://www.typescriptlang.org/)   Typed application code
+🎨 Design Philosophy
 
-  [Vite](https://vite.dev/)                       Development server and production
-                                                  build
+The website combines traditional inspiration with contemporary digital design.
 
-  [React Router](https://reactrouter.com/)        Client-side routing
+- Forest Green: A deep, elegant colour central to the brand identity.
+- Warm Ivory: Clean backgrounds that create visual balance.
+- Subtle Gold: Restrained accents for a premium finish.
+- Cinematic Visuals: Atmospheric imagery, depth, and carefully controlled lighting.
+- Liquid Glass: Translucent surfaces, layered backgrounds, blur, and subtle highlights.
+- Minimal Presentation: Clear visual hierarchy without unnecessary decoration.
 
-  [GSAP](https://gsap.com/)                       Animation
+The result is intended to feel premium and modern while respecting the cultural significance of the brand.
 
-  [Three.js](https://threejs.org/)                3D/web graphics dependency
+🚀 Website Features
 
-  [Lucide React](https://lucide.dev/)             Interface icons
+🟢 Brand Experience
 
-  GitHub Pages + GitHub Actions                   Hosting and deployment workflow
-  -----------------------------------------------------------------------------------
+A dedicated digital identity for DevGanga Amrit, built around its name, visual language, and connection to Devprayag.
 
-## 🚀 Run Locally
+💎 Liquid Glass Design
 
-**Requirements:** Node.js, npm, and Git.
+A glass-inspired interface using translucent surfaces, backdrop blur, layered gradients, and subtle visual depth.
 
-### 1. Clone the repository
+🎬 Animated Visual Elements
 
-``` bash
+CSS effects and dedicated animation components create movement and visual interest throughout the experience.
+
+🧴 Product Showcase
+
+A stylised presentation of the existing product artwork, using visual effects and CSS perspective techniques.
+
+👤 Founder Page
+
+A separate founder-page experience with its own layout and visual presentation.
+
+📱 Responsive Interface
+
+Layouts and styling intended to adapt to desktop and mobile screens.
+
+⚡ Modern Frontend
+
+A React and TypeScript application built with Vite for development and production builds.
+
+---
+
+🛠️ Technology Stack
+
+Technology| Purpose
+"React" (https://react.dev/)| Building the user interface
+"TypeScript" (https://www.typescriptlang.org/)| Typed application development
+"Vite" (https://vite.dev/)| Development server and production build
+"React Router" (https://reactrouter.com/)| Client-side navigation
+"GSAP" (https://gsap.com/)| Animation capabilities
+"Three.js" (https://threejs.org/)| Web graphics dependency
+"Lucide React" (https://lucide.dev/)| Interface icons
+CSS| Layout, styling, visual effects, and perspective
+GitHub Actions| Automated deployment workflow
+GitHub Pages| Website hosting
+
+---
+
+💻 Run the Project Locally
+
+Want to run the website on your own computer? Follow these steps.
+
+Prerequisites
+
+Install the following first:
+
+- "Node.js" (https://nodejs.org/)
+- npm, which is included with Node.js
+- "Git" (https://git-scm.com/)
+
+Step 1 — Clone the Repository
+
+Open a terminal and run:
+
 git clone https://github.com/rolysajwan/devganga-amrit-website.git
+
+Move into the project directory:
+
 cd devganga-amrit-website
-```
 
-### 2. Install dependencies
+Step 2 — Install Dependencies
 
-``` bash
 npm ci
-```
 
-### 3. Start the development server
+This installs the dependencies specified by the project's lockfile.
 
-``` bash
+Step 3 — Start the Development Server
+
 npm run dev
-```
 
-Vite is configured to serve the development site on port **3000**.
+Open the local address printed in your terminal to view the website.
 
-### 4. Build and preview
+Step 4 — Create a Production Build
 
-``` bash
 npm run build
+
+The production output is generated in the "dist/" directory.
+
+Step 5 — Preview the Production Build
+
 npm run preview
-```
 
-## 📦 Available Scripts
+Use the local preview address printed by Vite to inspect the production build.
 
-  -----------------------------------------------------------------------
-  Command                             Description
-  ----------------------------------- -----------------------------------
-  `npm run dev`                       Start the Vite development server
+---
 
-  `npm run build`                     Run TypeScript checks and create
-                                      the production build
+📦 Available Commands
 
-  `npm run preview`                   Preview the production build
-                                      locally
-  -----------------------------------------------------------------------
+Command| Description
+"npm run dev"| Starts the development server
+"npm run build"| Runs the configured build process
+"npm run preview"| Previews the production build
 
-## 🗂️ Key Project Files
+---
 
-``` text
-.
+📁 Project Structure
+
+Below is a simplified overview of important files and directories.
+
+devganga-amrit-website/
+│
 ├── public/
-│   ├── images/devganga-logo-official.png
-│   ├── founder/index.html
+│   ├── images/
+│   │   └── devganga-logo-official.png
+│   ├── founder/
+│   │   └── index.html
 │   └── living-glass-atmosphere.css
+│
 ├── src/
 │   ├── App.tsx
 │   ├── design.css
 │   ├── style.css
 │   └── effects.ts
-├── .github/workflows/deploy.yml
+│
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
 ├── index.html
 ├── package.json
 ├── package-lock.json
-└── vite.config.ts
-```
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 
-This is a guide to key files, not an exhaustive listing of the
-repository.
+This is a simplified guide to key project files, not a complete listing of every file in the repository.
 
-## 🌐 Deployment
+---
 
-The project is configured for **GitHub Pages**.
+🌐 Deployment
 
--   **Website:** https://rolysajwan.github.io/devganga-amrit-website/
--   **Deployment workflow:** `.github/workflows/deploy.yml`
--   **Build output:** `dist/`
--   **Vite base path:** `/devganga-amrit-website/`
+The project is configured for deployment through GitHub Pages.
 
-The workflow builds the site and deploys the generated `dist/`
-directory. Check the repository's **Actions** tab for the latest
-deployment status.
+Live website:
+https://rolysajwan.github.io/devganga-amrit-website/
 
-## ⚠️ Product Visual & Safety Note
+Source repository:
+https://github.com/rolysajwan/devganga-amrit-website
 
-The bottle artwork in this repository is a **concept visual**, not proof
-of a confirmed commercial product. The site retains the **"NOT FOR
-DRINKING"** disclaimer. Do not treat this repository as evidence of
-product availability, laboratory testing, certification, or unverified
-health or purity claims.
+Deployment Configuration
 
-The current product presentation uses existing artwork with CSS
-perspective/tilt effects. The repository does **not** contain a
-confirmed production-ready bottle 3D model (`.glb` / `.gltf`); the
-presentation should not be described as a genuine 3D bottle mesh.
+- Hosting: GitHub Pages
+- Build tool: Vite
+- Build output: "dist/"
+- Vite base path: "/devganga-amrit-website/"
+- Workflow: ".github/workflows/deploy.yml"
 
-## 🤝 Contributing
+The deployment workflow is intended to build the application and publish the generated site.
 
-Suggestions and improvements are welcome. Preserve approved brand
-assets, logo animation, responsive navigation, visual effects, and
-mobile layout when making changes. Before submitting changes, run:
+To check whether the latest deployment succeeded, open the repository's Actions tab and inspect the most recent workflow run.
 
-``` bash
+---
+
+🖼️ Brand Assets
+
+The repository contains visual assets used by the website.
+
+The official logo is referenced in this README using a repository-relative image path:
+
+"./public/images/devganga-logo-official.png"
+
+Using a relative path allows GitHub to resolve the image from the repository's default branch, provided the file exists at that exact location and its filename matches.
+
+For best results, preserve the approved logo, colours, typography, and packaging artwork when updating the website or creating new brand materials.
+
+---
+
+⚠️ Product Artwork and Disclaimer
+
+Product artwork displayed in the project should be understood in the context of the current website implementation.
+
+A visual mockup does not independently establish that a product is commercially available, certified, laboratory-tested, or supported by particular health or purity claims.
+
+The website's existing “NOT FOR DRINKING” disclaimer should be preserved unless the product's intended use and applicable requirements have been formally verified.
+
+Do not interpret this repository as evidence of regulatory approval, product certification, or unverified product benefits.
+
+---
+
+🤝 Contributing and Improvements
+
+Ideas and improvements are welcome.
+
+When modifying the project:
+
+- Preserve the approved DevGanga Amrit brand identity.
+- Keep the official logo and product artwork accurate.
+- Maintain responsive behaviour on mobile and desktop.
+- Check animation performance and visual consistency.
+- Verify internal routes and asset paths.
+- Avoid committing unnecessary generated files or dependency directories.
+- Run the production build before deploying changes.
+
 npm run build
-```
 
-## 📄 License
+Review the build result before publishing your changes.
 
-No license is currently specified. Unless a license is added to the
-repository, do not assume the source code or brand assets are available
-for unrestricted reuse.
+---
 
-------------------------------------------------------------------------
+📄 License
 
-::: {align="center"}
-`<strong>`{=html}DEVGANGA AMRIT`</strong>`{=html}`<br />`{=html}
-`<sub>`{=html}Sacred Ganga Jal · From
-Devprayag`</sub>`{=html}`<br />`{=html} `<sub>`{=html}Built with care,
-inspired by Devprayag.`</sub>`{=html}
-:::
+No explicit software license is specified in this README.
+
+Unless a license is added to the repository, do not assume that the source code, logo, product artwork, or other brand assets are available for unrestricted reuse.
+
+---
+
+<div align="center">DEVGANGA AMRIT
+
+Sacred Ganga Jal · From Devprayag
+
+Rooted in heritage. Presented for a modern world.
+
+<br />"Visit Website" (https://rolysajwan.github.io/devganga-amrit-website/) · "Explore Repository" (https://github.com/rolysajwan/devganga-amrit-website)
+
+</div>
