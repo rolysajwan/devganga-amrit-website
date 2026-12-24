@@ -70,7 +70,7 @@ className="underlined-link"
 
     <h2>4. Cookies and Website Hosting</h2>
     <p style={{ lineHeight: 1.9 }}>
-      Our website is hosted using GitHub Pages. GitHub
+      Our website is hosted by a third-party provider. The host
       and other service providers may process technical
       information, such as access logs, as part of
       providing and securing their services. We do not
