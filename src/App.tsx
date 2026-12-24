@@ -661,8 +661,8 @@ function App() {
                 </a>
 
                 <p className="availability-note">
-                  Visual concept only. Product availability and pricing are not
-                  confirmed.
+                  For availability and pricing, please
+                  contact us.
                 </p>
                 <div className="marketplace-launch" id="marketplace-launch">
                   <p className="eyebrow">{t('market.eyebrow')}</p>
