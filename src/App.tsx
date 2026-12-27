@@ -30,7 +30,6 @@ import {
   useScrollEffects,
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
-import DevGangaLogoAnimation from './DevGangaLogoAnimation'
 import WaterHeroAnimation from './WaterHeroAnimation'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useI18n } from './i18n/I18nProvider'
@@ -354,8 +353,7 @@ function App() {
         </button>
       </header>
 
-      {/* OFFICIAL TRANSPARENT LOGO — in the open space below the header, before hero text */}
-      <DevGangaLogoAnimation />
+      {/* WATER HERO — old standalone logo removed; keep the header logo only */}
       <WaterHeroAnimation />
 
       <main id="main">
