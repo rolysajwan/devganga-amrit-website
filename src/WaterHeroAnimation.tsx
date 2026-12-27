@@ -3,41 +3,44 @@ import { useI18n } from './i18n/I18nProvider'
 
 const base = import.meta.env.BASE_URL
 
-/** Compact official logo followed by the water video hero. */
+/** Compact wordmark above a fully visible, uncropped water video. */
 export default function WaterHeroAnimation() {
   const { t } = useI18n()
 
   return (
     <>
       <style>{`
-        .dga-water-brand {
+        .dga-water-intro {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 18px 16px 12px;
           display: flex;
           justify-content: center;
           align-items: center;
-          width: 100%;
-          box-sizing: border-box;
-          padding: 12px 16px 8px;
-          background: transparent;
+          background: #fffdf7;
         }
-        .dga-water-brand img {
+        .dga-water-intro__logo {
           display: block;
-          width: 76px;
-          height: 76px;
-          max-width: 22vw;
+          width: min(190px, 48vw);
+          height: auto;
+          max-height: 64px;
           object-fit: contain;
         }
         .water-hero {
           position: relative;
+          z-index: 1;
           isolation: isolate;
           width: 100%;
-          height: clamp(210px, 28vw, 340px);
-          max-height: 340px;
+          height: clamp(190px, 31vw, 390px);
           min-height: 0;
+          max-height: 390px;
           margin: 0;
           padding: 0;
           overflow: hidden;
           background: #4c9fc9;
-          line-height: 0;
+          line-height: normal;
         }
         .water-hero__video {
           position: absolute;
@@ -46,25 +49,24 @@ export default function WaterHeroAnimation() {
           width: 100%;
           height: 100%;
           max-width: none;
-          object-fit: cover;
-          object-position: center;
+          object-fit: contain;
+          object-position: center center;
         }
         .water-hero__shade {
           position: absolute;
           inset: 0;
           z-index: 1;
           pointer-events: none;
-          background: linear-gradient(180deg, rgba(10,35,50,.02), rgba(10,35,50,.16));
+          background: linear-gradient(180deg, rgba(10,35,50,.01), rgba(10,35,50,.12));
         }
         .water-hero__actions {
           position: absolute;
           z-index: 2;
-          inset: auto 16px 16px;
+          inset: auto 16px 14px;
           display: flex;
           justify-content: center;
           align-items: center;
           gap: 10px;
-          line-height: 1.2;
         }
         .water-hero__actions .btn {
           min-height: 40px;
@@ -72,32 +74,34 @@ export default function WaterHeroAnimation() {
           font-size: .875rem;
         }
         @media (max-width: 600px) {
-          .dga-water-brand { padding: 10px 12px 8px; }
-          .dga-water-brand img { width: 64px; height: 64px; }
-          .water-hero {
-            height: 190px;
-            min-height: 190px;
-            max-height: 190px;
+          .dga-water-intro { padding: 12px 12px 8px; }
+          .dga-water-intro__logo {
+            width: min(158px, 46vw);
+            max-height: 52px;
           }
-          .water-hero__video { object-position: center; }
+          .water-hero {
+            height: 210px;
+            min-height: 210px;
+            max-height: 210px;
+          }
+          .water-hero__video { object-fit: contain; }
           .water-hero__actions {
-            inset: auto 10px 10px;
-            gap: 8px;
+            inset: auto 8px 8px;
+            gap: 7px;
           }
           .water-hero__actions .btn {
-            min-height: 36px;
-            padding-inline: 12px;
-            font-size: .78rem;
+            min-height: 34px;
+            padding-inline: 10px;
+            font-size: .76rem;
           }
         }
       `}</style>
 
-      <div className="dga-water-brand" aria-label="DevGanga Amrit">
+      <div className="dga-water-intro" aria-label="DevGanga Amrit">
         <img
-          src={`${base}images/devganga-logo-official.png`}
-          width={1536}
-          height={1536}
-          alt="DevGanga Amrit official logo"
+          className="dga-water-intro__logo"
+          src={`${base}images/devganga-wordmark-transparent.png`}
+          alt="DevGanga Amrit"
           decoding="async"
         />
       </div>
