@@ -74,11 +74,11 @@ export default function WaterHeroAnimation() {
           border-radius: inherit;
           pointer-events: none;
           box-shadow:
-            inset 0 11px 18px rgba(12, 39, 46, .42),
-            inset 0 3px 5px rgba(9, 31, 37, .35),
-            inset 0 -8px 13px rgba(255, 255, 255, .50),
-            inset 8px 0 13px rgba(20, 53, 57, .16),
-            inset -8px 0 13px rgba(20, 53, 57, .16);
+            inset 0 8px 14px rgba(12, 39, 46, .24),
+            inset 0 2px 4px rgba(9, 31, 37, .20),
+            inset 0 -7px 12px rgba(255, 255, 255, .52),
+            inset 7px 0 11px rgba(20, 53, 57, .10),
+            inset -7px 0 11px rgba(20, 53, 57, .10);
           border: 1px solid rgba(255, 255, 255, .45);
         }
         .water-hero__actions {
