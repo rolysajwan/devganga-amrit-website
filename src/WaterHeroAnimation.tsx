@@ -32,7 +32,7 @@ export default function WaterHeroAnimation() {
           position: relative;
           z-index: 0;
           isolation: isolate;
-          width: min(100%, 760px);
+          width: min(calc(100% - 32px), 760px);
           aspect-ratio: 1 / 1;
           height: auto;
           min-height: 0;
@@ -40,7 +40,14 @@ export default function WaterHeroAnimation() {
           margin: 0 auto 28px;
           padding: 0;
           overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, .82);
+          border-radius: 28px;
           background: #4c9fc9;
+          box-shadow:
+            0 0 0 1px rgba(24, 59, 43, .08),
+            inset 0 1px 0 rgba(255, 255, 255, .72),
+            0 28px 56px -30px rgba(17, 35, 29, .42),
+            0 10px 24px -16px rgba(17, 35, 29, .24);
           line-height: normal;
         }
         .water-hero__video {
@@ -87,8 +94,9 @@ export default function WaterHeroAnimation() {
             max-height: 76px;
           }
           .water-hero {
-            width: 100%;
+            width: calc(100% - 24px);
             aspect-ratio: 1 / 1;
+            border-radius: 22px;
             margin-bottom: 22px;
           }
           .water-hero__video { object-fit: contain; }
