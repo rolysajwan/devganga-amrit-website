@@ -3,7 +3,7 @@ import { useI18n } from './i18n/I18nProvider'
 
 const base = import.meta.env.BASE_URL
 
-/** Compact wordmark above a fully visible, uncropped water video. */
+/** Keep the intro below the floating navigation; preserve the water video's square frame. */
 export default function WaterHeroAnimation() {
   const { t } = useI18n()
 
@@ -12,10 +12,10 @@ export default function WaterHeroAnimation() {
       <style>{`
         .dga-water-intro {
           position: relative;
-          z-index: 1;
+          z-index: 0;
           width: 100%;
           box-sizing: border-box;
-          padding: 18px 16px 12px;
+          padding: 116px 16px 14px;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -23,20 +23,21 @@ export default function WaterHeroAnimation() {
         }
         .dga-water-intro__logo {
           display: block;
-          width: min(190px, 48vw);
+          width: min(230px, 58vw);
           height: auto;
-          max-height: 64px;
+          max-height: 76px;
           object-fit: contain;
         }
         .water-hero {
           position: relative;
-          z-index: 1;
+          z-index: 0;
           isolation: isolate;
-          width: 100%;
-          height: clamp(190px, 31vw, 390px);
+          width: min(100%, 760px);
+          aspect-ratio: 1 / 1;
+          height: auto;
           min-height: 0;
-          max-height: 390px;
-          margin: 0;
+          max-height: none;
+          margin: 0 auto 28px;
           padding: 0;
           overflow: hidden;
           background: #4c9fc9;
@@ -62,37 +63,43 @@ export default function WaterHeroAnimation() {
         .water-hero__actions {
           position: absolute;
           z-index: 2;
-          inset: auto 16px 14px;
+          inset: auto 16px 16px;
           display: flex;
           justify-content: center;
           align-items: center;
+          flex-wrap: wrap;
           gap: 10px;
         }
         .water-hero__actions .btn {
-          min-height: 40px;
+          min-height: 42px;
           padding-inline: 16px;
           font-size: .875rem;
         }
+        @media (min-width: 761px) {
+          .dga-water-intro { padding-top: 105px; }
+        }
         @media (max-width: 600px) {
-          .dga-water-intro { padding: 12px 12px 8px; }
+          .dga-water-intro {
+            padding: 116px 12px 12px;
+          }
           .dga-water-intro__logo {
-            width: min(158px, 46vw);
-            max-height: 52px;
+            width: min(210px, 62vw);
+            max-height: 68px;
           }
           .water-hero {
-            height: 210px;
-            min-height: 210px;
-            max-height: 210px;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 22px;
           }
           .water-hero__video { object-fit: contain; }
           .water-hero__actions {
-            inset: auto 8px 8px;
+            inset: auto 8px 10px;
             gap: 7px;
           }
           .water-hero__actions .btn {
-            min-height: 34px;
-            padding-inline: 10px;
-            font-size: .76rem;
+            min-height: 36px;
+            padding-inline: 11px;
+            font-size: .78rem;
           }
         }
       `}</style>
