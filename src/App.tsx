@@ -31,6 +31,7 @@ import {
 } from './effects'
 import DevprayagDepthScene from './DevprayagDepthScene'
 import DevGangaLogoAnimation from './DevGangaLogoAnimation'
+import WaterHeroAnimation from './WaterHeroAnimation'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useI18n } from './i18n/I18nProvider'
 
@@ -355,6 +356,7 @@ function App() {
 
       {/* OFFICIAL TRANSPARENT LOGO — in the open space below the header, before hero text */}
       <DevGangaLogoAnimation />
+      <WaterHeroAnimation />
 
       <main id="main">
         {/* HERO */}
@@ -384,15 +386,6 @@ function App() {
               <p className="hero-description rise" style={delay(450)}>
                 {t('hero.description')}
               </p>
-
-              <div className="hero-actions rise" style={delay(540)}>
-                <a href="#devprayag" className="btn btn-primary">
-                  {t('hero.cta.origin')} <ArrowRight size={17} />
-                </a>
-                <a href="#story" className="btn btn-glass">
-                  Our Story
-                </a>
-              </div>
 
               <p className="hero-note rise" style={delay(640)}>
                 {t('hero.note.a')}
@@ -673,8 +666,6 @@ function App() {
                 </div>
               </div>
             </div>
-
-
 
             <ul className="occasions" data-reveal aria-label={t('occasions.label')}>
               {occasions.map(({ label, Icon }, index) => (
