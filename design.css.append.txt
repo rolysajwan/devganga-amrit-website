@@ -1,0 +1,106 @@
+
+/* DEV GANGA AMRIT — compact transparent wordmark + silent water hero.
+   Appended overrides only; existing typography and design tokens stay intact. */
+.dga-logo-reveal {
+  min-height: 0;
+  padding: 92px 20px 14px;
+}
+
+.dga-logo-reveal__image {
+  width: clamp(240px, 42vw, 560px);
+  max-width: min(100%, 560px);
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+}
+
+.water-hero {
+  position: relative;
+  isolation: isolate;
+  width: min(1440px, 100%);
+  height: clamp(260px, 35vw, 470px);
+  margin: 0 auto 24px;
+  overflow: hidden;
+  border-radius: clamp(0px, 1.6vw, 24px);
+  background: var(--paper-2);
+}
+
+.water-hero__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.water-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(13, 49, 76, 0.02), rgba(13, 49, 76, 0.2));
+}
+
+.water-hero__actions {
+  position: absolute;
+  z-index: 2;
+  inset: auto 20px clamp(20px, 4vw, 42px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.water-hero__actions .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 960px) {
+  .dga-logo-reveal {
+    padding: 88px 16px 12px;
+  }
+  .dga-logo-reveal__image {
+    width: clamp(240px, 58vw, 500px);
+  }
+  .water-hero {
+    height: clamp(270px, 55vw, 410px);
+    margin-bottom: 18px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .dga-logo-reveal {
+    padding: 84px 12px 10px;
+  }
+  .dga-logo-reveal__image {
+    width: min(92vw, 430px);
+  }
+  .water-hero {
+    height: clamp(320px, 88vw, 430px);
+  }
+  .water-hero__actions {
+    inset-inline: 12px;
+    bottom: 22px;
+    gap: 9px;
+  }
+  .water-hero__actions .btn {
+    min-height: 46px;
+    padding-inline: 18px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-logo-reveal__image {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
