@@ -19,13 +19,13 @@ export default function WaterHeroAnimation() {
           display: flex;
           justify-content: center;
           align-items: center;
-          background: #fffdf7;
+          background: transparent;
         }
         .dga-water-intro__logo {
           display: block;
-          width: min(205px, 52vw);
+          width: min(285px, 70vw);
           height: auto;
-          max-height: 60px;
+          max-height: 88px;
           object-fit: contain;
         }
         .water-hero {
@@ -83,8 +83,8 @@ export default function WaterHeroAnimation() {
             padding: 78px 12px 10px;
           }
           .dga-water-intro__logo {
-            width: min(188px, 54vw);
-            max-height: 56px;
+            width: min(245px, 68vw);
+            max-height: 76px;
           }
           .water-hero {
             width: 100%;
