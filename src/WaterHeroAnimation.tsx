@@ -45,9 +45,6 @@ export default function WaterHeroAnimation() {
           background: #4c9fc9;
           box-shadow:
             0 0 0 1px rgba(22, 55, 45, .10),
-            inset 0 4px 7px rgba(15, 48, 54, .32),
-            inset 0 12px 20px rgba(12, 45, 52, .20),
-            inset 0 -3px 7px rgba(255, 255, 255, .82),
             0 7px 0 rgba(255, 255, 255, .55),
             0 18px 32px -18px rgba(17, 35, 29, .38);
           line-height: normal;
@@ -69,9 +66,24 @@ export default function WaterHeroAnimation() {
           pointer-events: none;
           background: linear-gradient(180deg, rgba(10,35,50,.01), rgba(10,35,50,.12));
         }
-        .water-hero__actions {
+        .water-hero::before {
+          content: "";
           position: absolute;
           z-index: 2;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          box-shadow:
+            inset 0 11px 18px rgba(12, 39, 46, .42),
+            inset 0 3px 5px rgba(9, 31, 37, .35),
+            inset 0 -8px 13px rgba(255, 255, 255, .50),
+            inset 8px 0 13px rgba(20, 53, 57, .16),
+            inset -8px 0 13px rgba(20, 53, 57, .16);
+          border: 1px solid rgba(255, 255, 255, .45);
+        }
+        .water-hero__actions {
+          position: absolute;
+          z-index: 3;
           inset: auto 16px 16px;
           display: flex;
           justify-content: center;
@@ -102,9 +114,6 @@ export default function WaterHeroAnimation() {
             margin-bottom: 22px;
             box-shadow:
               0 0 0 1px rgba(22, 55, 45, .10),
-              inset 0 4px 8px rgba(15, 48, 54, .34),
-              inset 0 12px 20px rgba(12, 45, 52, .22),
-              inset 0 -3px 7px rgba(255, 255, 255, .82),
               0 6px 0 rgba(255, 255, 255, .58),
               0 16px 28px -18px rgba(17, 35, 29, .36);
           }
