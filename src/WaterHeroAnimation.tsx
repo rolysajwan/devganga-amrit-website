@@ -15,7 +15,7 @@ export default function WaterHeroAnimation() {
           z-index: 0;
           width: 100%;
           box-sizing: border-box;
-          padding: 116px 16px 14px;
+          padding: 78px 16px 10px;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -23,9 +23,9 @@ export default function WaterHeroAnimation() {
         }
         .dga-water-intro__logo {
           display: block;
-          width: min(230px, 58vw);
+          width: min(205px, 52vw);
           height: auto;
-          max-height: 76px;
+          max-height: 60px;
           object-fit: contain;
         }
         .water-hero {
@@ -76,15 +76,15 @@ export default function WaterHeroAnimation() {
           font-size: .875rem;
         }
         @media (min-width: 761px) {
-          .dga-water-intro { padding-top: 105px; }
+          .dga-water-intro { padding-top: 72px; }
         }
         @media (max-width: 600px) {
           .dga-water-intro {
-            padding: 116px 12px 12px;
+            padding: 78px 12px 10px;
           }
           .dga-water-intro__logo {
-            width: min(210px, 62vw);
-            max-height: 68px;
+            width: min(188px, 54vw);
+            max-height: 56px;
           }
           .water-hero {
             width: 100%;
