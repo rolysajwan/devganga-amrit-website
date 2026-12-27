@@ -40,13 +40,13 @@ export default function WaterHeroAnimation() {
           margin: 0 auto 28px;
           padding: 0;
           overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, .92);
+          border: 1px solid rgba(255, 255, 255, .96);
           border-radius: 30px;
           background: #4c9fc9;
           box-shadow:
-            0 0 0 1px rgba(22, 55, 45, .10),
-            0 7px 0 rgba(255, 255, 255, .55),
-            0 18px 32px -18px rgba(17, 35, 29, .38);
+            0 0 0 1px rgba(126, 145, 129, .14),
+            0 5px 0 rgba(255, 255, 255, .58),
+            0 16px 30px -19px rgba(17, 35, 29, .30);
           line-height: normal;
         }
         .water-hero__video {
@@ -74,12 +74,12 @@ export default function WaterHeroAnimation() {
           border-radius: inherit;
           pointer-events: none;
           box-shadow:
-            inset 0 8px 14px rgba(12, 39, 46, .24),
-            inset 0 2px 4px rgba(9, 31, 37, .20),
-            inset 0 -7px 12px rgba(255, 255, 255, .52),
-            inset 7px 0 11px rgba(20, 53, 57, .10),
-            inset -7px 0 11px rgba(20, 53, 57, .10);
-          border: 1px solid rgba(255, 255, 255, .45);
+            inset 0 7px 13px rgba(12, 39, 46, .16),
+            inset 0 2px 4px rgba(9, 31, 37, .12),
+            inset 0 -7px 12px rgba(255, 255, 255, .48),
+            inset 6px 0 10px rgba(20, 53, 57, .07),
+            inset -6px 0 10px rgba(20, 53, 57, .07);
+          border: 1px solid rgba(255, 255, 255, .52);
         }
         .water-hero__actions {
           position: absolute;
@@ -113,9 +113,9 @@ export default function WaterHeroAnimation() {
             border-radius: 24px;
             margin-bottom: 22px;
             box-shadow:
-              0 0 0 1px rgba(22, 55, 45, .10),
-              0 6px 0 rgba(255, 255, 255, .58),
-              0 16px 28px -18px rgba(17, 35, 29, .36);
+              0 0 0 1px rgba(126, 145, 129, .14),
+              0 5px 0 rgba(255, 255, 255, .60),
+              0 14px 26px -18px rgba(17, 35, 29, .28);
           }
           .water-hero__video { object-fit: contain; }
           .water-hero__actions {
