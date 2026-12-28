@@ -2794,3 +2794,98 @@ main:not(#main) p {
   #marketplace-buttons-target {
     scroll-margin-top: 105px;
   }
+/* DEVGANGA AMRIT — PREMIUM HOMEPAGE IMAGE FINISH
+   Append this block to the VERY END of src/design.css.
+   Targets only the brand poster and the Devprayag aerial photo. */
+
+/* Brand poster: restrained ivory-and-gold editorial frame */
+.brand-poster {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 440px);
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .94);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(235,229,211,.78));
+  box-shadow: 0 0 0 1px rgba(184,155,98,.14), 0 8px 18px -12px rgba(24,59,43,.24), 0 24px 48px -28px rgba(24,59,43,.32);
+  transition: box-shadow 320ms ease, border-color 320ms ease, transform 320ms ease;
+}
+
+.brand-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-poster:hover {
+    border-color: #fff;
+    box-shadow: 0 0 0 1px rgba(184,155,98,.2), 0 12px 24px -14px rgba(24,59,43,.25), 0 30px 56px -28px rgba(24,59,43,.36);
+    transform: translateY(-2px);
+  }
+}
+
+/* Devprayag photo: a gallery-style inset frame, not edge-to-edge */
+.riverside-interlude {
+  position: relative;
+  width: min(calc(100% - 32px), 1180px);
+  max-width: 1180px;
+  margin: clamp(24px, 4vw, 48px) auto;
+  padding: 5px;
+  overflow: hidden;
+  line-height: 0;
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(226,236,244,.78));
+  box-shadow: 0 0 0 1px rgba(71,127,181,.10), 0 10px 22px -14px rgba(24,59,43,.24), 0 30px 62px -34px rgba(24,59,43,.34);
+  isolation: isolate;
+  transition: box-shadow 320ms ease, border-color 320ms ease, transform 320ms ease;
+}
+
+.riverside-interlude img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 21px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .riverside-interlude:hover {
+    border-color: #fff;
+    box-shadow: 0 0 0 1px rgba(71,127,181,.14), 0 14px 28px -16px rgba(24,59,43,.26), 0 36px 68px -34px rgba(24,59,43,.38);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-poster {
+    width: 100%;
+    margin-top: 28px;
+    padding: 4px;
+    border-radius: 19px;
+  }
+  .brand-poster img { border-radius: 14px; }
+  .riverside-interlude {
+    width: calc(100% - 24px);
+    max-width: 1180px;
+    margin: 28px auto;
+    padding: 4px;
+    border-radius: 22px;
+  }
+  .riverside-interlude img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-poster, .riverside-interlude { transition: none; }
+  .brand-poster:hover, .riverside-interlude:hover { transform: none; }
+}
