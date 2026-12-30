@@ -6,7 +6,7 @@
   2. Change MARKETPLACE_LIVE from false to true.
   3. Save the file. Nothing else needs editing.
 
-  While the switch is false, visitors see the "Arriving Very Soon" message.
+  While the switch is false, visitors see the localized marketplace availability message.
 */
 window.DGA_SHOP = {
   MARKETPLACE_LIVE: false,
