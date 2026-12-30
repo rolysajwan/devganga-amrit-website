@@ -1,16 +1,14 @@
-// PASTE YOUR THREE MARKETPLACE LINKS HERE (full https:// addresses)
-export const marketplaceLinks = {
-  amazon: 'AMAZON_LINK_HERE',
-  flipkart: 'FLIPKART_LINK_HERE',
-  meesho: 'MEESHO_LINK_HERE',
-}
-export type MarketplaceKey = keyof typeof marketplaceLinks
-export const isLive = (key: MarketplaceKey) => marketplaceLinks[key].startsWith('https://')
+// Reads the settings from public/shop-config.js. Edit that file, not this one.
+export type MarketplaceKey = 'amazon' | 'flipkart' | 'meesho'
+type ShopConfig = Partial<Record<MarketplaceKey, string>> & { MARKETPLACE_LIVE?: boolean }
 
-// Opens a marketplace in a new tab. Returns false while the link is still a placeholder.
+const config = (): ShopConfig => (window as unknown as { DGA_SHOP?: ShopConfig }).DGA_SHOP ?? {}
+export const isLive = (key: MarketplaceKey) => config().MARKETPLACE_LIVE === true && !!config()[key]?.startsWith('https://')
+
+// Opens a marketplace in a new tab. Returns false while it is not available.
 function openStore(key: MarketplaceKey) {
   if (!isLive(key)) return false
-  window.open(marketplaceLinks[key], '_blank', 'noopener,noreferrer')
+  window.open(config()[key], '_blank', 'noopener,noreferrer')
   return true
 }
 export const shop_amazon_click = () => openStore('amazon')

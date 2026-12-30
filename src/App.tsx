@@ -258,13 +258,13 @@ function App() {
         <LanguageSwitcher onOpen={() => setMenuOpen(false)} />
 
         <button type="button" className="header-shop-button" onClick={() => { closeMenu(); setMarketplaceDialogOpen(true) }}>
-          <ShoppingBag size={16} strokeWidth={1.8} aria-hidden="true" /> Shop Now
+          <ShoppingBag size={16} strokeWidth={1.8} aria-hidden="true" /> {t('header.shop')}
         </button>
-        <a href="#enquiry" className="header-enquiry" onClick={(event) => {
+        <a href="#enquiry" className="header-enquiry" data-track="Enquiry" onClick={(event) => {
           event.preventDefault()
           closeMenu()
           document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })
-        }}>Enquiry</a>
+        }}>{t('header.enquiry')}</a>
 
         <button
           className="menu-toggle"
