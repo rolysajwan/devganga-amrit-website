@@ -138,7 +138,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
   )
 }
 
-function MarketplaceButtons() {
+function MarketplaceButtons({ onUnavailable }: { onUnavailable: () => void }) {
   const { t } = useI18n()
   return (
     <div
@@ -156,7 +156,7 @@ function MarketplaceButtons() {
           aria-disabled={!getMarketplaceUrl(id)}
           className={`mp-btn mp-btn--${id}${getMarketplaceUrl(id) ? '' : ' is-unavailable'}`}
           data-track={`shop_${id}_click`}
-          onClick={(event) => { if (!getMarketplaceUrl(id)) event.preventDefault() }}
+          onClick={(event) => { if (!getMarketplaceUrl(id)) { event.preventDefault(); onUnavailable() } }}
         >
           <span className="mp-btn__logo" aria-hidden="true">
             {id === 'amazon' ? (
@@ -260,7 +260,7 @@ function App() {
 
         <LanguageSwitcher onOpen={() => setMenuOpen(false)} />
 
-        <button type="button" className="header-shop-button" aria-label={t('header.shop')} onClick={() => { closeMenu(); setMarketplaceDialogOpen(true) }}>
+        <button type="button" className="header-shop-button" aria-label={t('header.shop')} onClick={() => { closeMenu(); document.getElementById('marketplace-launch')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>
           <ShoppingBag size={19} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <button
@@ -579,7 +579,7 @@ function App() {
                 <div className="marketplace-launch" id="marketplace-launch">
                   <p className="eyebrow">{t('market.eyebrow')}</p>
                 <p className="marketplace-note">{t('market.note')}</p>
-                  <MarketplaceButtons />
+                  <MarketplaceButtons onUnavailable={() => setMarketplaceDialogOpen(true)} />
                 </div>
               </div>
             </div>
