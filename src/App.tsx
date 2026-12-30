@@ -46,7 +46,7 @@ const sectionIds = navItems.filter((item) => item.id).map((item) => item.id)
 
 import ShopDialog from './ShopDialog'
 import Enquiry from './Enquiry'
-import { shopHandlers } from './marketplaceLinks'
+import { getMarketplaceUrl } from './marketplaceLinks'
 import './shop.css'
 
 const whatsappLink =
@@ -138,7 +138,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
   )
 }
 
-function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
+function MarketplaceButtons() {
   const { t } = useI18n()
   return (
     <div
@@ -148,12 +148,15 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
       aria-label={t('market.groupLabel')}
     >
       {marketplaces.map(({ id, name, logoSrc }) => (
-        <button
+        <a
           key={id}
-          type="button"
-          className={`mp-btn mp-btn--${id}`}
+          href={getMarketplaceUrl(id) || undefined}
+          target={getMarketplaceUrl(id) ? '_blank' : undefined}
+          rel={getMarketplaceUrl(id) ? 'noopener noreferrer' : undefined}
+          aria-disabled={!getMarketplaceUrl(id)}
+          className={`mp-btn mp-btn--${id}${getMarketplaceUrl(id) ? '' : ' is-unavailable'}`}
           data-track={`shop_${id}_click`}
-          onClick={() => { if (!shopHandlers[id]()) onSelect() }}
+          onClick={(event) => { if (!getMarketplaceUrl(id)) event.preventDefault() }}
         >
           <span className="mp-btn__logo" aria-hidden="true">
             {id === 'amazon' ? (
@@ -167,7 +170,7 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
           <span className="mp-btn__arrow" aria-hidden="true">
             <ArrowRight size={15} strokeWidth={2} />
           </span>
-        </button>
+        </a>
       ))}
     </div>
   )
@@ -257,15 +260,9 @@ function App() {
 
         <LanguageSwitcher onOpen={() => setMenuOpen(false)} />
 
-        <button type="button" className="header-shop-button" onClick={() => { closeMenu(); setMarketplaceDialogOpen(true) }}>
-          <ShoppingBag size={16} strokeWidth={1.8} aria-hidden="true" /> {t('header.shop')}
+        <button type="button" className="header-shop-button" aria-label={t('header.shop')} onClick={() => { closeMenu(); setMarketplaceDialogOpen(true) }}>
+          <ShoppingBag size={19} strokeWidth={1.8} aria-hidden="true" />
         </button>
-        <a href="#enquiry" className="header-enquiry" data-track="Enquiry" onClick={(event) => {
-          event.preventDefault()
-          closeMenu()
-          document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })
-        }}>{t('header.enquiry')}</a>
-
         <button
           className="menu-toggle"
           type="button"
@@ -577,15 +574,12 @@ function App() {
                 </a>
 
                 <p className="availability-note">
-                  For availability and pricing, please
-                  contact us.
+                  {t('product.availability')}
                 </p>
                 <div className="marketplace-launch" id="marketplace-launch">
                   <p className="eyebrow">{t('market.eyebrow')}</p>
                 <p className="marketplace-note">{t('market.note')}</p>
-                  <MarketplaceButtons
-                    onSelect={() => setMarketplaceDialogOpen(true)}
-                  />
+                  <MarketplaceButtons />
                 </div>
               </div>
             </div>
@@ -661,7 +655,7 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp Enquiry <ArrowRight size={14} />
+                {t('footer.whatsapp')} <ArrowRight size={14} />
               </a>
             </div>
 
