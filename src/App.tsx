@@ -44,6 +44,11 @@ const navItems = [
 ]
 const sectionIds = navItems.filter((item) => item.id).map((item) => item.id)
 
+import ShopDialog from './ShopDialog'
+import Enquiry from './Enquiry'
+import { shopHandlers } from './marketplaceLinks'
+import './shop.css'
+
 const whatsappLink =
   'https://wa.me/919643345474?text=Hello%2C%20DEVGANGA%20AMRIT%20Team!%20I%20would%20like%20to%20know%20more%20about%20your%20Ganga%20Jal%20product.'
 
@@ -147,8 +152,8 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
           key={id}
           type="button"
           className={`mp-btn mp-btn--${id}`}
-          aria-haspopup="dialog"
-          onClick={onSelect}
+          data-track={`shop_${id}_click`}
+          onClick={() => { if (!shopHandlers[id]()) onSelect() }}
         >
           <span className="mp-btn__logo" aria-hidden="true">
             {id === 'amazon' ? (
@@ -165,71 +170,6 @@ function MarketplaceButtons({ onSelect }: { onSelect: () => void }) {
         </button>
       ))}
     </div>
-  )
-}
-
-function ComingSoonDialog({
-  open,
-  onClose,
-}: {
-  open: boolean
-  onClose: () => void
-}) {
-  const { t } = useI18n()
-  const dialogRef = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-
-    if (open && !dialog.open) dialog.showModal()
-  }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [open])
-
-  const closeDialog = () => dialogRef.current?.close()
-
-  return (
-    <dialog
-      ref={dialogRef}
-      className="coming-soon-dialog"
-      aria-labelledby="coming-soon-title"
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) closeDialog()
-      }}
-    >
-      <div className="coming-soon-content">
-        <button
-          className="coming-soon-close"
-          type="button"
-          aria-label={t('dialog.close')}
-          onClick={closeDialog}
-          autoFocus
-        >
-          <X size={19} aria-hidden="true" />
-        </button>
-        <span className="coming-soon-badge">{t('dialog.badge')}</span>
-        <p className="coming-soon-eyebrow">{t('dialog.eyebrow')}</p>
-        <h2 id="coming-soon-title">{t('dialog.title')}</h2>
-        <div className="coming-soon-copy">
-          <p>{t('dialog.p1')}</p>
-          <p>{t('dialog.p2')}</p>
-        </div>
-        <p className="coming-soon-closing">{t('dialog.closing')}</p>
-        <p className="coming-soon-signature">
-          {t('dialog.signature')}
-          <strong>{t('dialog.team')}</strong>
-        </p>
-      </div>
-    </dialog>
   )
 }
 
@@ -317,29 +257,14 @@ function App() {
 
         <LanguageSwitcher onOpen={() => setMenuOpen(false)} />
 
-        <a
-          href="#marketplace-buttons-target"
-          className="header-shop-button"
-          aria-label={t('nav.product')}
-          title={t('nav.product')}
-          onClick={(event) => {
-            // Use an explicit scroll so mobile browsers reliably land on the
-            // marketplace buttons rather than the top of the product section.
-            event.preventDefault()
-            closeMenu()
-            window.setTimeout(() => {
-              const target = document.getElementById('marketplace-buttons-target')
-              if (!target) return
-              const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-              target.scrollIntoView({
-                behavior: reducedMotion ? 'auto' : 'smooth',
-                block: 'start',
-              })
-            }, 80)
-          }}
-        >
-          <ShoppingBag size={19} strokeWidth={1.8} aria-hidden="true" />
-        </a>
+        <button type="button" className="header-shop-button" onClick={() => { closeMenu(); setMarketplaceDialogOpen(true) }}>
+          <ShoppingBag size={16} strokeWidth={1.8} aria-hidden="true" /> Shop Now
+        </button>
+        <a href="#enquiry" className="header-enquiry" onClick={(event) => {
+          event.preventDefault()
+          closeMenu()
+          document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })
+        }}>Enquiry</a>
 
         <button
           className="menu-toggle"
@@ -703,6 +628,7 @@ function App() {
             </a>
           </div>
         </section>
+        <Enquiry whatsappLink={whatsappLink} />
       </main>
 
       {/* FOOTER */}
@@ -787,7 +713,7 @@ function App() {
         <span>{t('whatsapp.fab')}</span>
       </a>
 
-      <ComingSoonDialog
+      <ShopDialog
         open={marketplaceDialogOpen}
         onClose={() => setMarketplaceDialogOpen(false)}
       />
