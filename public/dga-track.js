@@ -24,6 +24,8 @@
     };
     var sections = { home: 'Home', story: 'Our Story', devprayag: 'Devprayag', product: 'Product', contact: 'Contact', about: 'About Rahul', brand: 'The Brand', main: 'Main Content' };
     var label = function (el) {
+      var custom = el.getAttribute('data-track');
+      if (custom) return custom;
       var c = ' ' + el.getAttribute('class') + ' ', h = el.getAttribute('href') || '', text = (el.textContent || '').replace(/[←→↓↗+×]/g, '').trim();
       var m = c.match(/mp-btn--(\w+)/);
       if (m) return 'Buy on ' + m[1][0].toUpperCase() + m[1].slice(1);
@@ -53,6 +55,7 @@
       } catch (x) {}
     }, true);
     addEventListener('submit', function (e) {
+      if (e.target.hasAttribute('data-manual-track')) return;
       send('lead', (founder ? 'Founder Page - ' : '') + (e.target.getAttribute('name') || e.target.id || 'Website Form'));
     }, true);
     var seen = {}, waiting = false;
@@ -69,6 +72,7 @@
     var flush = function () { if (start) { send('time', '', '', Math.min(1800, Math.round((Date.now() - start) / 1000))); start = 0; } };
     document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); else { start = Date.now(); send('ping'); } });
     addEventListener('pagehide', flush);
+    window.dgaTrack = send;
     send('view');
     setInterval(function () { if (!document.hidden) send('ping'); }, 30000);
   } catch (e) {}
