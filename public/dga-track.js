@@ -51,7 +51,7 @@
         var el = e.target.closest('a,button,[role="button"]');
         if (!el) return;
         var name = label(el), out = el.href && (/^(tel|mailto):/.test(el.href) || (el.host && el.host !== location.host));
-        send('click', founder ? 'Founder Page - ' + name : name, out ? el.href.split('?')[0] : '');
+        send('click', founder && name.indexOf('shop_') !== 0 ? 'Founder Page - ' + name : name, out ? el.href.split('?')[0] : '');
       } catch (x) {}
     }, true);
     addEventListener('submit', function (e) {
