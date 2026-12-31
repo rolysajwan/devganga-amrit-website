@@ -492,6 +492,28 @@
 
 
 
+  <dialog class="marketplace-soon-dialog" id="marketplace-soon" aria-labelledby="marketplace-soon-title">
+    <div class="marketplace-soon-card">
+      <button class="marketplace-soon-close" type="button" aria-label="Close message">×</button>
+      <span class="marketplace-soon-kicker">DEVGANGA AMRIT</span>
+      <h2 id="marketplace-soon-title">Arriving Very Soon</h2>
+      <p>We’re preparing our marketplace availability. Please check back soon.</p>
+      <button class="marketplace-soon-action" type="button">Continue exploring</button>
+    </div>
+  </dialog>
+  <style>
+    .marketplace-soon-dialog{width:min(430px,calc(100vw - 32px));padding:0;border:1px solid rgba(255,255,255,.86);border-radius:28px;color:#183b2b;background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(235,245,253,.76));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:inset 0 1px 0 #fff,0 28px 80px -28px rgba(17,49,73,.4),0 8px 24px rgba(41,75,109,.12)}
+    .marketplace-soon-dialog[open]{animation:marketplace-soon-in .24s cubic-bezier(.2,.8,.2,1)}
+    .marketplace-soon-dialog::backdrop{background:rgba(15,35,48,.30);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+    .marketplace-soon-card{position:relative;padding:34px 28px 26px;text-align:center}
+    .marketplace-soon-kicker{font-size:.7rem;font-weight:700;letter-spacing:.18em;color:#8d7445}
+    .marketplace-soon-card h2{margin:12px 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2rem,7vw,2.6rem);line-height:1.05;color:#183b2b}
+    .marketplace-soon-card p{margin:0 auto 22px;max-width:31ch;color:#536a80;line-height:1.6;font-size:.96rem}
+    .marketplace-soon-close{position:absolute;right:13px;top:10px;width:34px;height:34px;border:1px solid rgba(150,174,194,.35);border-radius:50%;background:rgba(255,255,255,.55);color:#183b2b;font-size:1.4rem;cursor:pointer}
+    .marketplace-soon-action{min-height:44px;padding:0 22px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:linear-gradient(135deg,#245943,#103725);color:#fff;font-family:inherit;font-size:.92rem;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -10px rgba(16,55,37,.65);cursor:pointer}
+    @keyframes marketplace-soon-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(prefers-reduced-motion:reduce){.marketplace-soon-dialog[open]{animation:none}}
+  </style>
   <script src="../shop-config.js"></script>
   <script>
     (() => {
@@ -506,9 +528,23 @@
           anchor.rel = 'noopener noreferrer';
         } else {
           anchor.setAttribute('aria-disabled', 'true');
-          anchor.addEventListener('click', event => event.preventDefault());
+          anchor.setAttribute('role', 'button');
+          anchor.tabIndex = 0;
+          const showSoon = event => {
+            event.preventDefault();
+            const dialog = document.getElementById('marketplace-soon');
+            if (dialog && !dialog.open) dialog.showModal();
+          };
+          anchor.addEventListener('click', showSoon);
+          anchor.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') showSoon(event);
+          });
         }
       });
+      const dialog = document.getElementById('marketplace-soon');
+      dialog?.querySelector('.marketplace-soon-close')?.addEventListener('click', () => dialog.close());
+      dialog?.querySelector('.marketplace-soon-action')?.addEventListener('click', () => dialog.close());
+      dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     })();
   </script>
 </body>
