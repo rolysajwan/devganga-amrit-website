@@ -260,7 +260,7 @@ function App() {
 
         <LanguageSwitcher onOpen={() => setMenuOpen(false)} />
 
-        <button type="button" className="header-shop-button" aria-label={t('header.shop')} onClick={() => { closeMenu(); document.getElementById('marketplace-launch')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>
+        <button type="button" className="header-shop-button" aria-label={t('header.shop')} onClick={() => { closeMenu(); document.getElementById('marketplace-launch')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }) }}>
           <ShoppingBag size={19} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <button
