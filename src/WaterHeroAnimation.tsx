@@ -3,26 +3,24 @@ import { useI18n } from './i18n/I18nProvider'
 
 const base = import.meta.env.BASE_URL
 
-const labels: Record<string, [string, string]> = {
-  en: ['Menu', 'Contact'],
-  hi: ['मेनू', 'संपर्क'],
-  bn: ['মেনু', 'যোগাযোগ'],
-  mr: ['मेनू', 'संपर्क'],
-  ta: ['மெனு', 'தொடர்பு'],
+const labels: Record<string, [string]> = {
+  en: ['Menu'],
+  hi: ['मेनू'],
+  bn: ['মেনু'],
+  mr: ['मेनू'],
+  ta: ['மெனு'],
 }
 
 /** Keep the intro below the floating navigation; preserve the water video's square frame. */
 export default function WaterHeroAnimation() {
   const { t, lang } = useI18n()
-  const [menu, contact] = labels[lang] ?? labels.en
+  const [menu] = labels[lang] ?? labels.en
+  // [link, label, left, bottom]: positions follow the curve of the dial
   const items = [
-    ['#home', t('nav.home')],
-    ['#story', t('nav.story')],
-    ['#devprayag', t('nav.devprayag')],
-    ['#product', t('nav.product')],
-    [`${base}founder/`, t('nav.founder')],
-    ['#contact', contact],
-  ]
+    ['#story', t('nav.story'), 56, 150],
+    ['#product', t('nav.product'), 84, 100],
+    [`${base}founder/`, t('nav.founder'), 100, 50],
+  ] as const
 
   return (
     <>
@@ -138,17 +136,18 @@ export default function WaterHeroAnimation() {
         />
         <div className="water-hero__shade" aria-hidden="true" />
         <div className="dga-dial">
-          <div className="dga-dial__hub" style={{ '--n': items.length } as CSSProperties}>
-            <span className="dga-dial__ring" aria-hidden="true" />
-            <button type="button" className="dga-bubble dga-toggle" aria-expanded="false">
-              <i aria-hidden="true" />
-              {menu}
-            </button>
-            {items.map(([href, label], i) => (
-              <a key={href} href={href} className="dga-bubble" style={{ '--i': i } as CSSProperties}>
-                {label}
-              </a>
-            ))}
+          <button type="button" className="dga-bubble dga-toggle" aria-expanded="false">
+            <i aria-hidden="true" />
+            {menu}
+          </button>
+          <div className="dga-plate">
+            <div className="dga-face">
+              {items.map(([href, label, x, y]) => (
+                <a key={href} href={href} className="dga-bubble dga-item" style={{ '--x': `${x}px`, '--y': `${y}px` } as CSSProperties}>
+                  {label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
