@@ -92,41 +92,94 @@ export default function WaterHeroAnimation() {
           gap: 10px;
         }
         .water-hero__actions .btn {
-          min-height: 42px;
-          padding-inline: 16px;
+          position: relative;
+          isolation: isolate;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          min-height: 46px;
+          padding: 0 19px;
+          overflow: hidden;
+          border: 1px solid rgba(255,255,255,.72);
+          border-radius: 999px;
+          color: #17364a;
           font-size: .875rem;
+          font-weight: 600;
+          line-height: 1;
+          text-decoration: none;
+          -webkit-backdrop-filter: blur(22px) saturate(175%);
+          backdrop-filter: blur(22px) saturate(175%);
+          box-shadow:
+            inset 0 1.5px 0 rgba(255,255,255,.96),
+            inset 0 -1px 0 rgba(30,73,94,.12),
+            inset 1px 0 0 rgba(255,255,255,.45),
+            0 0 0 1px rgba(255,255,255,.18),
+            0 7px 18px -8px rgba(7,37,55,.42),
+            0 2px 5px rgba(7,37,55,.16);
+          transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, background .28s ease;
+        }
+        .water-hero__actions .btn::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          background: linear-gradient(125deg,rgba(255,255,255,.76),rgba(255,255,255,.18) 38%,rgba(150,220,247,.22) 70%,rgba(255,255,255,.42));
+          opacity: .92;
+        }
+        .water-hero__actions .btn::after {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          top: -65%;
+          left: -35%;
+          width: 42%;
+          height: 230%;
+          border-radius: 50%;
+          pointer-events: none;
+          background: linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+          transform: translateX(-180%) rotate(22deg);
+          transition: transform .65s cubic-bezier(.2,.8,.2,1);
+        }
+        .water-hero__actions .btn:hover {
+          transform: translateY(-2px);
+          box-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(30,73,94,.1), 0 0 0 1px rgba(255,255,255,.35), 0 12px 24px -8px rgba(7,37,55,.46);
+        }
+        .water-hero__actions .btn:hover::after { transform: translateX(420%) rotate(22deg); }
+        .water-hero__actions .btn:active { transform: translateY(0) scale(.97); }
+        .water-hero__actions .btn-primary {
+          color: #12384c;
+          background: linear-gradient(135deg,rgba(248,253,255,.82),rgba(179,226,246,.54));
+        }
+        .water-hero__actions .btn-glass {
+          color: #f7fcff;
+          background: linear-gradient(135deg,rgba(17,66,91,.42),rgba(24,95,125,.24));
+          border-color: rgba(255,255,255,.66);
+          text-shadow: 0 1px 5px rgba(5,31,46,.38);
+          box-shadow: inset 0 1.5px 0 rgba(255,255,255,.78), inset 0 -1px 0 rgba(4,34,51,.2), 0 7px 18px -8px rgba(7,37,55,.48);
+        }
+        .water-hero__actions .btn-glass::before { background: linear-gradient(130deg,rgba(255,255,255,.28),rgba(160,222,246,.12) 48%,rgba(255,255,255,.06)); }
+        @media (prefers-reduced-motion: reduce) {
+          .water-hero__actions .btn, .water-hero__actions .btn::after { transition: none; }
         }
         @media (min-width: 761px) {
           .dga-water-intro { padding-top: 72px; }
         }
         @media (max-width: 600px) {
-          .dga-water-intro {
-            padding: 78px 12px 10px;
-          }
-          .dga-water-intro__logo {
-            width: min(245px, 68vw);
-            max-height: 76px;
-          }
+          .dga-water-intro { padding: 78px 12px 10px; }
+          .dga-water-intro__logo { width: min(245px, 68vw); max-height: 76px; }
           .water-hero {
             width: calc(100% - 24px);
             aspect-ratio: 1 / 1;
             border-radius: 24px;
             margin-bottom: 22px;
-            box-shadow:
-              0 0 0 1px rgba(126, 145, 129, .14),
-              0 5px 0 rgba(255, 255, 255, .60),
-              0 14px 26px -18px rgba(17, 35, 29, .28);
+            box-shadow: 0 0 0 1px rgba(126, 145, 129, .14), 0 5px 0 rgba(255, 255, 255, .60), 0 14px 26px -18px rgba(17, 35, 29, .28);
           }
           .water-hero__video { object-fit: contain; }
-          .water-hero__actions {
-            inset: auto 8px 10px;
-            gap: 7px;
-          }
-          .water-hero__actions .btn {
-            min-height: 36px;
-            padding-inline: 11px;
-            font-size: .78rem;
-          }
+          .water-hero__actions { inset: auto 8px 10px; gap: 7px; }
+          .water-hero__actions .btn { min-height: 39px; padding-inline: 13px; font-size: .78rem; }
         }
       `}</style>
 
