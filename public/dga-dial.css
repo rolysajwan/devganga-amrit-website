@@ -31,23 +31,23 @@
 
 .dgm-dial .dgm-bubble svg {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   color: var(--gold);
 }
 
-/* ======================================== LIQUID GLASS TOGGLE (LIGHT BOTH SIDES) ======================================== */
+/* ======================================== LIQUID GLASS TOGGLE (WINDOW FROST) ======================================== */
 .dgm-dial .dgm-toggle {
   position: absolute;
   left: 16px;
   bottom: 16px;
   display: flex;
   align-items: center;
-  gap: 11px;
-  min-width: 144px;
-  height: 52px;
-  padding: 0 24px 0 9px;
-  border: 1px solid rgba(255, 255, 255, .58);
+  gap: 8px;
+  min-width: 118px;
+  height: 42px;
+  padding: 0 18px 0 6px;
+  border: 1px solid rgba(255, 255, 255, .56);
   border-radius: 999px;
   pointer-events: auto;
   overflow: hidden;
@@ -55,54 +55,52 @@
   color: var(--item-text);
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, .72) 0%,
-    rgba(255, 255, 255, .48) 50%,
-    rgba(235, 245, 239, .62) 100%
+    rgba(255, 255, 255, .54) 0%,
+    rgba(255, 255, 255, .28) 46%,
+    rgba(235, 245, 239, .38) 100%
   );
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, .90),
-    inset 0 0 0 1px rgba(255, 255, 255, .22),
-    0 14px 28px -10px rgba(0, 0, 0, .22),
-    0 3px 8px rgba(0, 0, 0, .10);
-  font-size: .86rem;
+    inset 0 1px 1px rgba(255, 255, 255, .88),
+    inset 1px 0 1px rgba(255, 255, 255, .36),
+    inset 0 -8px 16px rgba(255, 255, 255, .14),
+    0 12px 24px -10px rgba(0, 0, 0, .18),
+    0 2px 8px rgba(0, 0, 0, .06);
+  font-size: .75rem;
   font-weight: 600;
-  letter-spacing: .08em;
+  letter-spacing: .07em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, .45);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .38);
   transition: transform .25s ease, background-color .25s ease, border-color .25s ease;
 }
 
 .rahul-cover-hero .dgm-dial .dgm-toggle {
   background: linear-gradient(
     145deg,
-    rgba(255, 250, 245, .76) 0%,
-    rgba(255, 238, 222, .56) 50%,
-    rgba(248, 224, 204, .66) 100%
+    rgba(255, 252, 248, .58) 0%,
+    rgba(255, 238, 222, .32) 46%,
+    rgba(248, 224, 204, .42) 100%
   );
 }
 
-/* Toggle shine */
+/* Window mist + moving glass reflection on toggle */
 .dgm-dial .dgm-toggle::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(
-    115deg,
-    transparent 32%,
-    rgba(255, 255, 255, .52) 50%,
-    transparent 64%
-  );
-  transform: translateX(-130%);
+  background:
+    radial-gradient(125% 75% at 15% 0%, rgba(255, 255, 255, .52), transparent 58%),
+    linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .45) 50%, transparent 64%);
+  transform: translateX(-125%);
   transition: transform .85s ease;
 }
 
 .dgm-dial .dgm-toggle:hover::before,
 .dgm-dial[data-open] .dgm-toggle::before {
-  transform: translateX(130%);
+  transform: translateX(125%);
 }
 
 .dgm-dial .dgm-toggle:active {
@@ -112,27 +110,27 @@
 /* Toggle icon */
 .dgm-dial .dgm-toggle svg {
   box-sizing: content-box;
-  padding: 8px;
-  width: 18px;
-  height: 18px;
+  padding: 6px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   color: var(--item-text);
   background: linear-gradient(
     150deg,
-    rgba(255, 255, 255, .78),
-    rgba(255, 255, 255, .36)
+    rgba(255, 255, 255, .72),
+    rgba(255, 255, 255, .28)
   );
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, .95),
-    inset 0 -6px 10px rgba(255, 255, 255, .18),
-    0 5px 14px rgba(0, 0, 0, .10);
-  -webkit-backdrop-filter: blur(8px) saturate(180%);
-  backdrop-filter: blur(8px) saturate(180%);
+    inset 0 1px 1px rgba(255, 255, 255, .92),
+    inset 0 -4px 8px rgba(255, 255, 255, .14),
+    0 3px 10px rgba(0, 0, 0, .07);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
   transition: transform .6s cubic-bezier(.22, 1.4, .36, 1);
 }
 
 .dgm-dial[data-open] .dgm-toggle svg {
-  transform: rotate(135deg) scale(1.07);
+  transform: rotate(135deg) scale(1.06);
 }
 
 /* Toggle labels */
@@ -153,7 +151,7 @@
 @keyframes dgmLabel {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -165,8 +163,8 @@
 .dgm-dial .dgm-plate {
   position: absolute;
   left: 16px;
-  bottom: 82px;
-  width: min(234px, calc(100% - 32px));
+  bottom: 66px;
+  width: min(196px, calc(100% - 32px));
 }
 
 /* Main glass panel */
@@ -174,17 +172,17 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px;
+  gap: 3px;
+  padding: 6px;
   border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: 28px;
+  border-radius: 22px;
   overflow: hidden;
   /* Light, misty frosted glass */
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, .62) 0%,
-    rgba(255, 255, 255, .38) 42%,
-    rgba(235, 245, 239, .48) 100%
+    rgba(255, 255, 255, .58) 0%,
+    rgba(255, 255, 255, .34) 42%,
+    rgba(235, 245, 239, .44) 100%
   );
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
@@ -192,15 +190,15 @@
     inset 0 1px 1px rgba(255, 255, 255, .90),
     inset 1px 0 1px rgba(255, 255, 255, .40),
     inset -1px 0 1px rgba(255, 255, 255, .25),
-    inset 0 -12px 22px rgba(255, 255, 255, .15),
+    inset 0 -10px 18px rgba(255, 255, 255, .14),
     inset 0 0 0 1px rgba(255, 255, 255, .18),
-    0 18px 34px rgba(0, 0, 0, .18);
+    0 14px 28px rgba(0, 0, 0, .16);
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(16px) scale(.9);
+  transform: translateY(14px) scale(.92);
   transform-origin: 18% 100%;
-  clip-path: inset(100% 55% 0 0 round 28px);
+  clip-path: inset(100% 55% 0 0 round 22px);
   transition:
     clip-path .38s cubic-bezier(.5, 0, .2, 1),
     transform .38s cubic-bezier(.5, 0, .2, 1),
@@ -228,7 +226,7 @@
   opacity: 1;
   pointer-events: auto;
   transform: none;
-  clip-path: inset(0 0 0 0 round 28px);
+  clip-path: inset(0 0 0 0 round 22px);
   transition:
     clip-path .62s cubic-bezier(.22, 1, .36, 1),
     transform .62s cubic-bezier(.22, 1.25, .36, 1),
@@ -243,21 +241,20 @@
 .dgm-dial .dgm-item {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   width: 100%;
-  min-height: 54px;
-  padding: 0 15px;
+  min-height: 43px;
+  padding: 0 11px;
   border: 1px solid rgba(255, 255, 255, .34);
-  border-radius: 19px;
-  /* Separate each option without making it opaque */
+  border-radius: 15px;
   background: rgba(255, 255, 255, .20);
   color: var(--item-text);
   text-align: left;
-  font-size: .94rem;
+  font-size: .82rem;
   font-weight: 500;
   text-shadow: 0 1px 2px rgba(255, 255, 255, .30);
   opacity: 0;
-  transform: translateY(16px) scale(.96);
+  transform: translateY(14px) scale(.96);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .58),
     inset 0 -6px 12px rgba(255, 255, 255, .07),
@@ -272,7 +269,9 @@
 /* Option icons */
 .dgm-dial .dgm-item svg {
   box-sizing: content-box;
-  padding: 8px;
+  padding: 6px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   color: var(--item-text);
   background: linear-gradient(
@@ -290,12 +289,12 @@
 /* Right-side chevron */
 .dgm-dial .dgm-item::after {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   margin-left: auto;
   border-top: 1.5px solid var(--item-text);
   border-right: 1.5px solid var(--item-text);
-  transform: rotate(45deg) translateX(-4px);
+  transform: rotate(45deg) translateX(-3px);
   opacity: .48;
   transition: opacity .3s ease, transform .3s ease;
 }
@@ -337,11 +336,11 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .dgm-dial .dgm-toggle,
   .dgm-dial .dgm-face {
-    background: rgba(235, 245, 239, .94);
+    background: rgba(235, 245, 239, .92);
   }
   .rahul-cover-hero .dgm-dial .dgm-toggle,
   .rahul-cover-hero .dgm-dial .dgm-face {
-    background: rgba(255, 238, 222, .95);
+    background: rgba(255, 238, 222, .94);
   }
 }
 
