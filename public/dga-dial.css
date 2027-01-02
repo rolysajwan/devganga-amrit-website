@@ -1,21 +1,21 @@
-/* Small Liquid Glass corner menu. Nothing moves: options only fade in at fixed spots. */
-.dgm-dial{position:absolute;inset:0;z-index:5;pointer-events:none;font-family:'DM Sans',system-ui,sans-serif}
-.dgm-dial .dgm-plate{position:absolute;left:42px;bottom:42px;width:0;height:0}
-.dgm-dial .dgm-bubble{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:3px;border-radius:50%;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;font-size:.56rem;font-weight:700;line-height:1.05;color:#0b2c3d;border:1px solid rgba(255,255,255,.75);
- background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.4));
- -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
- box-shadow:inset 0 1px 1px #fff,inset 0 -6px 10px -6px rgba(10,60,90,.35),0 8px 18px -6px rgba(4,25,40,.5),0 1px 3px rgba(4,25,40,.2)}
-.rahul-cover-hero .dgm-dial .dgm-bubble{color:#fff;border-color:rgba(255,255,255,.4);background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 48%,rgba(255,255,255,.18));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 10px -6px rgba(255,255,255,.35),0 8px 18px -6px rgba(0,0,0,.8)}
-.dgm-dial .dgm-bubble svg{width:18px;height:18px}
-.dgm-dial .dgm-item{left:-26px;top:-26px;width:52px;height:52px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-.dgm-dial[data-open] .dgm-item{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s}
-.dgm-dial .dgm-item:nth-child(1){transform:translateY(-96px)}
-.dgm-dial .dgm-item:nth-child(2){transform:translate(68px,-68px)}
-.dgm-dial .dgm-item:nth-child(3){transform:translateX(96px)}
-.dgm-dial .dgm-toggle{left:12px;bottom:12px;width:60px;height:60px;pointer-events:auto}
+/* Corner menu card. Still at rest; unfolds from the button and folds back. */
+.dgm-dial{--ink:#0c3528;--ink2:#061f17;--gold:#d8b675;--text:#f6efe0;position:absolute;inset:0;z-index:5;pointer-events:none;font-family:'DM Sans',system-ui,sans-serif}
+.rahul-cover-hero .dgm-dial{--ink:#242120;--ink2:#0d0c0b;--gold:#ffa45c}
+.dgm-dial .dgm-bubble{box-sizing:border-box;margin:0;border:0;font-family:inherit;line-height:1.2;text-decoration:none;cursor:pointer;color:var(--text)}
+.dgm-dial .dgm-bubble svg{flex:none;width:18px;height:18px;color:var(--gold)}
+.dgm-dial .dgm-toggle{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;min-width:132px;height:48px;padding:0 20px 0 8px;border-radius:999px;pointer-events:auto;font-size:.86rem;font-weight:600;letter-spacing:.05em;background:linear-gradient(160deg,var(--ink),var(--ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent),inset 0 1px 0 1px rgba(255,255,255,.1),0 14px 28px -10px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.25);transition:filter .2s}
+.dgm-dial .dgm-toggle svg{box-sizing:content-box;padding:7px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--ink2);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.dgm-dial[data-open] .dgm-toggle svg{transform:rotate(135deg)}
 .dgm-dial .dgm-toggle .dgm-off,.dgm-dial[data-open] .dgm-toggle .dgm-on{display:none}
-.dgm-dial[data-open] .dgm-toggle .dgm-off{display:block}
-.dgm-dial[data-open] .dgm-toggle svg{transform:rotate(45deg)}
-.dgm-dial .dgm-bubble:hover,.dgm-dial .dgm-bubble:active{filter:brightness(1.1)}
-.dgm-dial .dgm-bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dgm-dial .dgm-bubble{background-color:#dcebf3}.rahul-cover-hero .dgm-dial .dgm-bubble{background-color:#2b2725}}
+.dgm-dial[data-open] .dgm-toggle .dgm-off{display:inline}
+.dgm-dial .dgm-plate{position:absolute;left:14px;bottom:72px;width:min(216px,calc(100% - 28px));filter:drop-shadow(0 18px 24px rgba(0,0,0,.38))}
+.dgm-dial .dgm-face{display:flex;flex-direction:column;padding:6px;border-radius:20px;background:linear-gradient(165deg,var(--ink),var(--ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent),inset 0 1px 0 1px rgba(255,255,255,.08);visibility:hidden;opacity:0;clip-path:inset(100% 40% 0 0 round 20px);transition:clip-path .36s cubic-bezier(.4,0,.2,1),opacity .24s .12s,visibility 0s .36s}
+.dgm-dial[data-open] .dgm-face{visibility:visible;opacity:1;pointer-events:auto;clip-path:inset(0 0 0 0 round 20px);transition:clip-path .55s cubic-bezier(.22,1,.36,1),opacity .15s}
+.dgm-dial .dgm-item{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;border-radius:14px;background:none;text-align:left;font-size:.92rem;font-weight:500;opacity:0;transform:translateY(10px);transition:opacity .15s,transform .2s,background-color .2s}
+.dgm-dial .dgm-item+.dgm-item{box-shadow:0 -1px 0 rgba(255,255,255,.09)}
+.dgm-dial .dgm-item::after{content:"";width:6px;height:6px;margin-left:auto;border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);transform:rotate(45deg)}
+.dgm-dial[data-open] .dgm-item{opacity:1;transform:none;transition:opacity .35s calc(.12s + var(--i) * .07s),transform .5s cubic-bezier(.22,1,.36,1) calc(.12s + var(--i) * .07s),background-color .2s}
+.dgm-dial .dgm-item:hover,.dgm-dial .dgm-item:active{background-color:rgba(255,255,255,.09)}
+.dgm-dial .dgm-toggle:hover,.dgm-dial .dgm-toggle:active{filter:brightness(1.18)}
+.dgm-dial .dgm-bubble:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dgm-dial *{transition-duration:.01ms!important;transition-delay:0s!important}}
