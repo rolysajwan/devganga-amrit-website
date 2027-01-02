@@ -1,11 +1,9 @@
 /* Liquid Glass corner menu. Unfolds from the button and folds back. */
-
 .dgm-dial {
   --tint: rgba(210, 235, 222, .24);
   --gold: #e8c987;
   --text: #fff;
   --item-text: #173b2d;
-
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -38,85 +36,66 @@
   color: var(--gold);
 }
 
-
-/* ========================================
-   LIQUID GLASS TOGGLE
-======================================== */
-
+/* ======================================== LIQUID GLASS TOGGLE ======================================== */
 .dgm-dial .dgm-toggle {
   position: absolute;
   left: 16px;
   bottom: 16px;
-
   display: flex;
   align-items: center;
   gap: 11px;
-
   min-width: 144px;
   height: 52px;
   padding: 0 24px 0 9px;
-
   border-radius: 999px;
   pointer-events: auto;
   overflow: hidden;
   isolation: isolate;
-
-  background:
-    linear-gradient(
-      150deg,
-      rgba(255, 255, 255, .25),
-      rgba(255, 255, 255, .08) 30%,
-      rgba(20, 80, 60, .94) 75%,
-      rgba(6, 31, 23, .97)
-    );
-
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, .25),
+    rgba(255, 255, 255, .08) 30%,
+    rgba(20, 80, 60, .94) 75%,
+    rgba(6, 31, 23, .97)
+  );
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
-
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, .65),
     inset 0 0 0 1px rgba(255, 255, 255, .18),
     0 14px 28px -10px rgba(0, 0, 0, .38),
     0 3px 8px rgba(0, 0, 0, .16);
-
   font-size: .86rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
   text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
-
   transition: transform .25s ease;
 }
 
 .rahul-cover-hero .dgm-dial .dgm-toggle {
-  background:
-    linear-gradient(
-      150deg,
-      rgba(255, 255, 255, .26),
-      rgba(255, 255, 255, .08) 30%,
-      rgba(100, 55, 30, .94) 75%,
-      rgba(48, 25, 15, .97)
-    );
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, .26),
+    rgba(255, 255, 255, .08) 30%,
+    rgba(100, 55, 30, .94) 75%,
+    rgba(48, 25, 15, .97)
+  );
 }
 
-
 /* Toggle shine */
-
 .dgm-dial .dgm-toggle::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-
   border-radius: inherit;
-
   background: linear-gradient(
     115deg,
     transparent 32%,
     rgba(255, 255, 255, .42) 50%,
     transparent 64%
   );
-
   transform: translateX(-130%);
   transition: transform .85s ease;
 }
@@ -130,33 +109,25 @@
   transform: scale(.96);
 }
 
-
 /* Toggle icon */
-
 .dgm-dial .dgm-toggle svg {
   box-sizing: content-box;
   padding: 8px;
-
   width: 18px;
   height: 18px;
-
   border-radius: 50%;
   color: #fff;
-
   background: linear-gradient(
     150deg,
     rgba(255, 255, 255, .50),
     rgba(255, 255, 255, .14)
   );
-
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, .95),
     inset 0 -6px 10px rgba(255, 255, 255, .14),
     0 5px 14px rgba(0, 0, 0, .22);
-
   -webkit-backdrop-filter: blur(8px) saturate(180%);
   backdrop-filter: blur(8px) saturate(180%);
-
   transition: transform .6s cubic-bezier(.22, 1.4, .36, 1);
 }
 
@@ -164,9 +135,7 @@
   transform: rotate(135deg) scale(1.07);
 }
 
-
 /* Toggle labels */
-
 .dgm-dial .dgm-toggle .dgm-off,
 .dgm-dial[data-open] .dgm-toggle .dgm-on {
   display: none;
@@ -186,74 +155,51 @@
     opacity: 0;
     transform: translateY(6px);
   }
-
   to {
     opacity: 1;
     transform: none;
   }
 }
 
-
-/* ========================================
-   FROSTED LIQUID GLASS MENU
-======================================== */
-
+/* ======================================== FROSTED LIQUID GLASS MENU ======================================== */
 .dgm-dial .dgm-plate {
   position: absolute;
   left: 16px;
   bottom: 82px;
-
   width: min(234px, calc(100% - 32px));
-
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .16));
 }
 
-
 /* Main glass panel */
-
 .dgm-dial .dgm-face {
   position: relative;
-
   display: flex;
   flex-direction: column;
   gap: 4px;
-
   padding: 8px;
-
-  border: 1px solid rgba(255, 255, 255, .48);
+  border: 1px solid rgba(255, 255, 255, .55);
   border-radius: 28px;
-
   overflow: hidden;
-  isolation: isolate;
-
-  /* Light, misty glass instead of a dark panel */
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, .48) 0%,
-      rgba(255, 255, 255, .28) 42%,
-      rgba(235, 245, 239, .36) 100%
-    );
-
-  -webkit-backdrop-filter: blur(24px) saturate(155%);
-  backdrop-filter: blur(24px) saturate(155%);
-
+  /* Light, misty frosted glass */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, .62) 0%,
+    rgba(255, 255, 255, .38) 42%,
+    rgba(235, 245, 239, .48) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, .88),
-    inset 1px 0 1px rgba(255, 255, 255, .36),
-    inset -1px 0 1px rgba(255, 255, 255, .20),
-    inset 0 -12px 22px rgba(255, 255, 255, .12),
-    inset 0 0 0 1px rgba(255, 255, 255, .15),
-    0 12px 32px rgba(0, 0, 0, .12);
-
+    inset 0 1px 1px rgba(255, 255, 255, .90),
+    inset 1px 0 1px rgba(255, 255, 255, .40),
+    inset -1px 0 1px rgba(255, 255, 255, .25),
+    inset 0 -12px 22px rgba(255, 255, 255, .15),
+    inset 0 0 0 1px rgba(255, 255, 255, .18),
+    0 18px 34px rgba(0, 0, 0, .18);
   visibility: hidden;
   opacity: 0;
-
   transform: translateY(16px) scale(.9);
   transform-origin: 18% 100%;
-
   clip-path: inset(100% 55% 0 0 round 28px);
-
   transition:
     clip-path .38s cubic-bezier(.5, 0, .2, 1),
     transform .38s cubic-bezier(.5, 0, .2, 1),
@@ -261,45 +207,27 @@
     visibility 0s .38s;
 }
 
-
 /* Soft mist and moving glass reflection */
-
 .dgm-dial .dgm-face::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-
   pointer-events: none;
-
   background:
-    radial-gradient(
-      120% 65% at 12% 0%,
-      rgba(255, 255, 255, .48),
-      transparent 55%
-    ),
-    linear-gradient(
-      115deg,
-      transparent 36%,
-      rgba(255, 255, 255, .25) 50%,
-      transparent 64%
-    );
-
+    radial-gradient(120% 65% at 12% 0%, rgba(255, 255, 255, .48), transparent 55%),
+    linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, .25) 50%, transparent 64%);
   transform: translateX(-55%);
   transition: transform .95s ease .15s;
 }
 
-
 /* Open animation */
-
 .dgm-dial[data-open] .dgm-face {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
-
   transform: none;
   clip-path: inset(0 0 0 0 round 28px);
-
   transition:
     clip-path .62s cubic-bezier(.22, 1, .36, 1),
     transform .62s cubic-bezier(.22, 1.25, .36, 1),
@@ -310,41 +238,29 @@
   transform: translateX(55%);
 }
 
-
-/* ========================================
-   INDIVIDUAL MENU OPTIONS
-======================================== */
-
+/* ======================================== INDIVIDUAL MENU OPTIONS ======================================== */
 .dgm-dial .dgm-item {
   display: flex;
   align-items: center;
   gap: 14px;
-
   width: 100%;
   min-height: 54px;
   padding: 0 15px;
-
   border: 1px solid rgba(255, 255, 255, .34);
   border-radius: 19px;
-
   /* Separate each option without making it opaque */
   background: rgba(255, 255, 255, .20);
-
   color: var(--item-text);
   text-align: left;
-
   font-size: .94rem;
   font-weight: 500;
   text-shadow: 0 1px 2px rgba(255, 255, 255, .30);
-
   opacity: 0;
   transform: translateY(16px) scale(.96);
-
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .58),
     inset 0 -6px 12px rgba(255, 255, 255, .07),
     0 2px 8px rgba(0, 0, 0, .035);
-
   transition:
     opacity .15s,
     transform .2s,
@@ -352,59 +268,41 @@
     border-color .25s;
 }
 
-
 /* Option icons */
-
 .dgm-dial .dgm-item svg {
   box-sizing: content-box;
   padding: 8px;
-
   border-radius: 50%;
   color: var(--item-text);
-
   background: linear-gradient(
     150deg,
     rgba(255, 255, 255, .68),
     rgba(255, 255, 255, .28)
   );
-
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, .90),
     inset 0 -4px 8px rgba(255, 255, 255, .12),
     0 4px 12px rgba(0, 0, 0, .07);
-
   transition: transform .35s cubic-bezier(.22, 1.5, .36, 1);
 }
 
-
 /* Right-side chevron */
-
 .dgm-dial .dgm-item::after {
   content: "";
-
   width: 6px;
   height: 6px;
-
   margin-left: auto;
-
   border-top: 1.5px solid var(--item-text);
   border-right: 1.5px solid var(--item-text);
-
   transform: rotate(45deg) translateX(-4px);
   opacity: .48;
-
-  transition:
-    opacity .3s ease,
-    transform .3s ease;
+  transition: opacity .3s ease, transform .3s ease;
 }
 
-
 /* Staggered item entrance */
-
 .dgm-dial[data-open] .dgm-item {
   opacity: 1;
   transform: none;
-
   transition:
     opacity .4s calc(.16s + var(--i) * .09s),
     transform .55s cubic-bezier(.22, 1.3, .36, 1) calc(.16s + var(--i) * .09s),
@@ -412,9 +310,7 @@
     border-color .25s;
 }
 
-
 /* Hover and active states */
-
 .dgm-dial .dgm-item:hover,
 .dgm-dial .dgm-item:active {
   background-color: rgba(255, 255, 255, .38);
@@ -430,30 +326,23 @@
   transform: rotate(45deg);
 }
 
-
 /* Keyboard focus */
-
 .dgm-dial .dgm-bubble:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
-
 /* Browser fallback */
-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .dgm-dial .dgm-face {
     background: rgba(235, 245, 239, .94);
   }
-
   .rahul-cover-hero .dgm-dial .dgm-face {
     background: rgba(255, 238, 222, .95);
   }
 }
 
-
 /* Reduced motion accessibility */
-
 @media (prefers-reduced-motion: reduce) {
   .dgm-dial * {
     transition-duration: .01ms !important;
