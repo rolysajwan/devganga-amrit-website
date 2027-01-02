@@ -1,25 +1,25 @@
 import type { CSSProperties } from 'react'
+import { Home, Mail, Package, Plus } from 'lucide-react'
 import { useI18n } from './i18n/I18nProvider'
 
 const base = import.meta.env.BASE_URL
 
-const labels: Record<string, [string]> = {
-  en: ['Menu'],
-  hi: ['मेनू'],
-  bn: ['মেনু'],
-  mr: ['मेनू'],
-  ta: ['மெனு'],
+const labels: Record<string, [string, string, string]> = {
+  en: ['Explore', 'Close', 'Contact'],
+  hi: ['देखें', 'बंद करें', 'संपर्क'],
+  bn: ['দেখুন', 'বন্ধ', 'যোগাযোগ'],
+  mr: ['पहा', 'बंद', 'संपर्क'],
+  ta: ['பார்க்க', 'மூடு', 'தொடர்பு'],
 }
 
 /** Keep the intro below the floating navigation; preserve the water video's square frame. */
 export default function WaterHeroAnimation() {
   const { t, lang } = useI18n()
-  const [menu] = labels[lang] ?? labels.en
-  // [link, label, left, bottom]: positions follow the curve of the dial
+  const [explore, close, contact] = labels[lang] ?? labels.en
   const items = [
-    ['#story', t('nav.story'), 56, 150],
-    ['#product', t('nav.product'), 84, 100],
-    [`${base}founder/`, t('nav.founder'), 100, 50],
+    ['#home', t('nav.home'), Home],
+    ['#product', t('nav.product'), Package],
+    ['#contact', contact, Mail],
   ] as const
 
   return (
@@ -137,13 +137,15 @@ export default function WaterHeroAnimation() {
         <div className="water-hero__shade" aria-hidden="true" />
         <div className="dga-dial">
           <button type="button" className="dga-bubble dga-toggle" aria-expanded="false">
-            <i aria-hidden="true" />
-            {menu}
+            <Plus aria-hidden="true" />
+            <span className="dga-on">{explore}</span>
+            <span className="dga-off">{close}</span>
           </button>
           <div className="dga-plate">
             <div className="dga-face">
-              {items.map(([href, label, x, y]) => (
-                <a key={href} href={href} className="dga-bubble dga-item" style={{ '--x': `${x}px`, '--y': `${y}px` } as CSSProperties}>
+              {items.map(([href, label, Icon], i) => (
+                <a key={href} href={href} className="dga-bubble dga-item" style={{ '--i': i } as CSSProperties}>
+                  <Icon aria-hidden="true" />
                   {label}
                 </a>
               ))}
