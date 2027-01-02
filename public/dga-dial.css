@@ -1,21 +1,21 @@
-/* Clay fan menu, following the reference: three options open up and to the right. */
-.dga-dial{position:absolute;inset:0;z-index:5;pointer-events:none;container-type:size;font-family:'Nunito','DM Sans',system-ui,sans-serif}
-.dga-dial>*{--g:clamp(92px,28cqmin,134px);--o:clamp(74px,22cqmin,98px);--f:clamp(120px,37cqmin,210px);--c0:calc(var(--g) / 2 + 14px)}
-.dga-dial .dga-plate{position:absolute;left:var(--c0);bottom:var(--c0);width:0;height:0}
-.dga-dial .dga-bubble{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:6px;border:0;border-radius:50%;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;font-weight:800;font-size:.75rem;line-height:1.1;color:#5b5470;background:var(--c);
- box-shadow:12px 16px 28px rgba(40,25,90,.34),inset 7px 9px 14px var(--l),inset -9px -12px 16px var(--d)}
-.dga-dial .dga-bubble svg{width:26px;height:26px;color:var(--ink)}
-.dga-dial .dga-item{left:0;top:0;width:var(--o);height:var(--o);opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.4);transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s,visibility 0s .55s;transition-delay:calc((2 - var(--i))*55ms),calc((2 - var(--i))*55ms),.65s}
-.dga-dial[data-open] .dga-item{pointer-events:auto;opacity:1;visibility:visible;transform:translate(-50%,-50%) translate(calc(var(--f) * var(--x)),calc(var(--f) * var(--y)));transition-delay:calc(var(--i)*75ms),calc(var(--i)*75ms),0s}
-.dga-dial[data-open] .dga-item:hover,.dga-dial[data-open] .dga-item:focus-visible{translate:0 -5px;scale:1.06}
-.dga-dial .dga-item:nth-child(1){--x:0;--y:-1;--c:#a9e8cd;--l:rgba(255,255,255,.75);--d:rgba(46,139,102,.38);--ink:#2e8b66}
-.dga-dial .dga-item:nth-child(2){--x:.707;--y:-.707;--c:#ffd3ae;--l:rgba(255,255,255,.8);--d:rgba(205,110,45,.4);--ink:#c2621f}
-.dga-dial .dga-item:nth-child(3){--x:1;--y:0;--c:#a9d6ff;--l:rgba(255,255,255,.8);--d:rgba(58,110,205,.38);--ink:#3568c4}
-.dga-dial .dga-toggle{z-index:1;left:var(--c0);bottom:var(--c0);width:var(--g);height:var(--g);transform:translate(-50%,50%);pointer-events:auto;color:#fff;font-size:.82rem;text-shadow:0 1px 2px rgba(91,67,184,.6);--c:#b7a6ff;--l:rgba(255,255,255,.8);--d:rgba(104,80,205,.45);--ink:#fff;transition:scale .35s cubic-bezier(.34,1.56,.64,1)}
-.dga-dial .dga-toggle svg{width:34px;height:34px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-.dga-dial[data-open] .dga-toggle svg{transform:rotate(135deg)}
+/* Small Liquid Glass corner menu. Nothing moves: options only fade in at fixed spots. */
+.dga-dial{position:absolute;inset:0;z-index:5;pointer-events:none;font-family:'DM Sans',system-ui,sans-serif}
+.dga-dial .dga-plate{position:absolute;left:42px;bottom:42px;width:0;height:0}
+.dga-dial .dga-bubble{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:3px;border-radius:50%;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;font-size:.56rem;font-weight:700;line-height:1.05;color:#0b2c3d;border:1px solid rgba(255,255,255,.75);
+ background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.4));
+ -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
+ box-shadow:inset 0 1px 1px #fff,inset 0 -6px 10px -6px rgba(10,60,90,.35),0 8px 18px -6px rgba(4,25,40,.5),0 1px 3px rgba(4,25,40,.2)}
+.rahul-cover-hero .dga-dial .dga-bubble{color:#fff;border-color:rgba(255,255,255,.4);background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 48%,rgba(255,255,255,.18));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 10px -6px rgba(255,255,255,.35),0 8px 18px -6px rgba(0,0,0,.8)}
+.dga-dial .dga-bubble svg{width:18px;height:18px}
+.dga-dial .dga-item{left:-26px;top:-26px;width:52px;height:52px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.dga-dial[data-open] .dga-item{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s}
+.dga-dial .dga-item:nth-child(1){transform:translateY(-96px)}
+.dga-dial .dga-item:nth-child(2){transform:translate(68px,-68px)}
+.dga-dial .dga-item:nth-child(3){transform:translateX(96px)}
+.dga-dial .dga-toggle{left:12px;bottom:12px;width:60px;height:60px;pointer-events:auto}
 .dga-dial .dga-toggle .dga-off,.dga-dial[data-open] .dga-toggle .dga-on{display:none}
 .dga-dial[data-open] .dga-toggle .dga-off{display:block}
-.dga-dial .dga-bubble:active{scale:.93 .89}
-.dga-dial .dga-bubble:focus-visible{outline:4px solid #fff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.dga-dial *{transition-duration:.01ms!important;transition-delay:0s!important}}
+.dga-dial[data-open] .dga-toggle svg{transform:rotate(45deg)}
+.dga-dial .dga-bubble:hover,.dga-dial .dga-bubble:active{filter:brightness(1.1)}
+.dga-dial .dga-bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dga-dial .dga-bubble{background-color:#dcebf3}.rahul-cover-hero .dga-dial .dga-bubble{background-color:#2b2725}}
