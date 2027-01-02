@@ -1,21 +1,21 @@
 /* Small Liquid Glass corner menu. Nothing moves: options only fade in at fixed spots. */
-.dga-dial{position:absolute;inset:0;z-index:5;pointer-events:none;font-family:'DM Sans',system-ui,sans-serif}
-.dga-dial .dga-plate{position:absolute;left:42px;bottom:42px;width:0;height:0}
-.dga-dial .dga-bubble{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:3px;border-radius:50%;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;font-size:.56rem;font-weight:700;line-height:1.05;color:#0b2c3d;border:1px solid rgba(255,255,255,.75);
+.dgm-dial{position:absolute;inset:0;z-index:5;pointer-events:none;font-family:'DM Sans',system-ui,sans-serif}
+.dgm-dial .dgm-plate{position:absolute;left:42px;bottom:42px;width:0;height:0}
+.dgm-dial .dgm-bubble{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:3px;border-radius:50%;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit;font-size:.56rem;font-weight:700;line-height:1.05;color:#0b2c3d;border:1px solid rgba(255,255,255,.75);
  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 48%,rgba(255,255,255,.4));
  -webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);
  box-shadow:inset 0 1px 1px #fff,inset 0 -6px 10px -6px rgba(10,60,90,.35),0 8px 18px -6px rgba(4,25,40,.5),0 1px 3px rgba(4,25,40,.2)}
-.rahul-cover-hero .dga-dial .dga-bubble{color:#fff;border-color:rgba(255,255,255,.4);background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 48%,rgba(255,255,255,.18));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 10px -6px rgba(255,255,255,.35),0 8px 18px -6px rgba(0,0,0,.8)}
-.dga-dial .dga-bubble svg{width:18px;height:18px}
-.dga-dial .dga-item{left:-26px;top:-26px;width:52px;height:52px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-.dga-dial[data-open] .dga-item{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s}
-.dga-dial .dga-item:nth-child(1){transform:translateY(-96px)}
-.dga-dial .dga-item:nth-child(2){transform:translate(68px,-68px)}
-.dga-dial .dga-item:nth-child(3){transform:translateX(96px)}
-.dga-dial .dga-toggle{left:12px;bottom:12px;width:60px;height:60px;pointer-events:auto}
-.dga-dial .dga-toggle .dga-off,.dga-dial[data-open] .dga-toggle .dga-on{display:none}
-.dga-dial[data-open] .dga-toggle .dga-off{display:block}
-.dga-dial[data-open] .dga-toggle svg{transform:rotate(45deg)}
-.dga-dial .dga-bubble:hover,.dga-dial .dga-bubble:active{filter:brightness(1.1)}
-.dga-dial .dga-bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dga-dial .dga-bubble{background-color:#dcebf3}.rahul-cover-hero .dga-dial .dga-bubble{background-color:#2b2725}}
+.rahul-cover-hero .dgm-dial .dgm-bubble{color:#fff;border-color:rgba(255,255,255,.4);background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 48%,rgba(255,255,255,.18));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 10px -6px rgba(255,255,255,.35),0 8px 18px -6px rgba(0,0,0,.8)}
+.dgm-dial .dgm-bubble svg{width:18px;height:18px}
+.dgm-dial .dgm-item{left:-26px;top:-26px;width:52px;height:52px;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.dgm-dial[data-open] .dgm-item{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s}
+.dgm-dial .dgm-item:nth-child(1){transform:translateY(-96px)}
+.dgm-dial .dgm-item:nth-child(2){transform:translate(68px,-68px)}
+.dgm-dial .dgm-item:nth-child(3){transform:translateX(96px)}
+.dgm-dial .dgm-toggle{left:12px;bottom:12px;width:60px;height:60px;pointer-events:auto}
+.dgm-dial .dgm-toggle .dgm-off,.dgm-dial[data-open] .dgm-toggle .dgm-on{display:none}
+.dgm-dial[data-open] .dgm-toggle .dgm-off{display:block}
+.dgm-dial[data-open] .dgm-toggle svg{transform:rotate(45deg)}
+.dgm-dial .dgm-bubble:hover,.dgm-dial .dgm-bubble:active{filter:brightness(1.1)}
+.dgm-dial .dgm-bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dgm-dial .dgm-bubble{background-color:#dcebf3}.rahul-cover-hero .dgm-dial .dgm-bubble{background-color:#2b2725}}
