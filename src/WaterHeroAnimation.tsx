@@ -135,16 +135,16 @@ export default function WaterHeroAnimation() {
           tabIndex={-1}
         />
         <div className="water-hero__shade" aria-hidden="true" />
-        <div className="dga-dial">
-          <button type="button" className="dga-bubble dga-toggle" aria-expanded="false">
+        <div className="dgm-dial">
+          <button type="button" className="dgm-bubble dgm-toggle" aria-expanded="false">
             <Plus aria-hidden="true" />
-            <span className="dga-on">{explore}</span>
-            <span className="dga-off">{close}</span>
+            <span className="dgm-on">{explore}</span>
+            <span className="dgm-off">{close}</span>
           </button>
-          <div className="dga-plate">
-            <div className="dga-face">
+          <div className="dgm-plate">
+            <div className="dgm-face">
               {items.map(([href, label, Icon], i) => (
-                <a key={href} href={href} className="dga-bubble dga-item" style={{ '--i': i } as CSSProperties}>
+                <a key={href} href={href} className="dgm-bubble dgm-item" style={{ '--i': i } as CSSProperties}>
                   <Icon aria-hidden="true" />
                   {label}
                 </a>
