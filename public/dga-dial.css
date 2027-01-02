@@ -36,7 +36,7 @@
   color: var(--gold);
 }
 
-/* ======================================== LIQUID GLASS TOGGLE ======================================== */
+/* ======================================== LIQUID GLASS TOGGLE (LIGHT BOTH SIDES) ======================================== */
 .dgm-dial .dgm-toggle {
   position: absolute;
   left: 16px;
@@ -47,39 +47,39 @@
   min-width: 144px;
   height: 52px;
   padding: 0 24px 0 9px;
+  border: 1px solid rgba(255, 255, 255, .58);
   border-radius: 999px;
   pointer-events: auto;
   overflow: hidden;
   isolation: isolate;
+  color: var(--item-text);
   background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, .25),
-    rgba(255, 255, 255, .08) 30%,
-    rgba(20, 80, 60, .94) 75%,
-    rgba(6, 31, 23, .97)
+    145deg,
+    rgba(255, 255, 255, .72) 0%,
+    rgba(255, 255, 255, .48) 50%,
+    rgba(235, 245, 239, .62) 100%
   );
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, .65),
-    inset 0 0 0 1px rgba(255, 255, 255, .18),
-    0 6px 14px -6px rgba(0, 0, 0, .14),
-    0 2px 5px rgba(0, 0, 0, .06);
+    inset 0 1px 1px rgba(255, 255, 255, .90),
+    inset 0 0 0 1px rgba(255, 255, 255, .22),
+    0 14px 28px -10px rgba(0, 0, 0, .22),
+    0 3px 8px rgba(0, 0, 0, .10);
   font-size: .86rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, .2);
-  transition: transform .25s ease;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .45);
+  transition: transform .25s ease, background-color .25s ease, border-color .25s ease;
 }
 
 .rahul-cover-hero .dgm-dial .dgm-toggle {
   background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, .26),
-    rgba(255, 255, 255, .08) 30%,
-    rgba(100, 55, 30, .94) 75%,
-    rgba(48, 25, 15, .97)
+    145deg,
+    rgba(255, 250, 245, .76) 0%,
+    rgba(255, 238, 222, .56) 50%,
+    rgba(248, 224, 204, .66) 100%
   );
 }
 
@@ -93,7 +93,7 @@
   background: linear-gradient(
     115deg,
     transparent 32%,
-    rgba(255, 255, 255, .42) 50%,
+    rgba(255, 255, 255, .52) 50%,
     transparent 64%
   );
   transform: translateX(-130%);
@@ -116,16 +116,16 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  color: #fff;
+  color: var(--item-text);
   background: linear-gradient(
     150deg,
-    rgba(255, 255, 255, .50),
-    rgba(255, 255, 255, .14)
+    rgba(255, 255, 255, .78),
+    rgba(255, 255, 255, .36)
   );
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, .95),
-    inset 0 -6px 10px rgba(255, 255, 255, .14),
-    0 5px 14px rgba(0, 0, 0, .22);
+    inset 0 -6px 10px rgba(255, 255, 255, .18),
+    0 5px 14px rgba(0, 0, 0, .10);
   -webkit-backdrop-filter: blur(8px) saturate(180%);
   backdrop-filter: blur(8px) saturate(180%);
   transition: transform .6s cubic-bezier(.22, 1.4, .36, 1);
@@ -197,6 +197,7 @@
     0 18px 34px rgba(0, 0, 0, .18);
   visibility: hidden;
   opacity: 0;
+  pointer-events: none;
   transform: translateY(16px) scale(.9);
   transform-origin: 18% 100%;
   clip-path: inset(100% 55% 0 0 round 28px);
@@ -213,4 +214,180 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  pointer
+  pointer-events: none;
+  background:
+    radial-gradient(120% 65% at 12% 0%, rgba(255, 255, 255, .48), transparent 55%),
+    linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, .25) 50%, transparent 64%);
+  transform: translateX(-55%);
+  transition: transform .95s ease .15s;
+}
+
+/* Open animation */
+.dgm-dial[data-open] .dgm-face {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  clip-path: inset(0 0 0 0 round 28px);
+  transition:
+    clip-path .62s cubic-bezier(.22, 1, .36, 1),
+    transform .62s cubic-bezier(.22, 1.25, .36, 1),
+    opacity .18s;
+}
+
+.dgm-dial[data-open] .dgm-face::before {
+  transform: translateX(55%);
+}
+
+/* ======================================== INDIVIDUAL MENU OPTIONS ======================================== */
+.dgm-dial .dgm-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 15px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 19px;
+  /* Separate each option without making it opaque */
+  background: rgba(255, 255, 255, .20);
+  color: var(--item-text);
+  text-align: left;
+  font-size: .94rem;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .30);
+  opacity: 0;
+  transform: translateY(16px) scale(.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .58),
+    inset 0 -6px 12px rgba(255, 255, 255, .07),
+    0 2px 8px rgba(0, 0, 0, .035);
+  transition:
+    opacity .15s,
+    transform .2s,
+    background-color .25s,
+    border-color .25s;
+}
+
+/* Option icons */
+.dgm-dial .dgm-item svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 50%;
+  color: var(--item-text);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, .68),
+    rgba(255, 255, 255, .28)
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .90),
+    inset 0 -4px 8px rgba(255, 255, 255, .12),
+    0 4px 12px rgba(0, 0, 0, .07);
+  transition: transform .35s cubic-bezier(.22, 1.5, .36, 1);
+}
+
+/* Right-side chevron */
+.dgm-dial .dgm-item::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-top: 1.5px solid var(--item-text);
+  border-right: 1.5px solid var(--item-text);
+  transform: rotate(45deg) translateX(-4px);
+  opacity: .48;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+/* Staggered item entrance */
+.dgm-dial[data-open] .dgm-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .4s calc(.16s + var(--i) * .09s),
+    transform .55s cubic-bezier(.22, 1.3, .36, 1) calc(.16s + var(--i) * .09s),
+    background-color .25s,
+    border-color .25s;
+}
+
+/* Hover and active states */
+.dgm-dial .dgm-item:hover,
+.dgm-dial .dgm-item:active {
+  background-color: rgba(255, 255, 255, .38);
+  border-color: rgba(255, 255, 255, .65);
+}
+
+.dgm-dial .dgm-item:hover svg {
+  transform: scale(1.10) rotate(-5deg);
+}
+
+.dgm-dial .dgm-item:hover::after {
+  opacity: .9;
+  transform: rotate(45deg);
+}
+
+/* Keyboard focus */
+.dgm-dial .dgm-bubble:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Browser fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dgm-dial .dgm-toggle,
+  .dgm-dial .dgm-face {
+    background: rgba(235, 245, 239, .94);
+  }
+  .rahul-cover-hero .dgm-dial .dgm-toggle,
+  .rahul-cover-hero .dgm-dial .dgm-face {
+    background: rgba(255, 238, 222, .95);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .dgm-dial * {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}
+
+/* Toggle open/close wiring */
+(() => {
+  const bind = () => {
+    document.querySelectorAll('.dgm-dial').forEach(dial => {
+      if (dial.dataset.dgmBound) return;
+      dial.dataset.dgmBound = '1';
+      const toggle = dial.querySelector('.dgm-toggle');
+      if (!toggle) return;
+
+      const setOpen = open => {
+        if (open) dial.setAttribute('data-open', '');
+        else dial.removeAttribute('data-open');
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+
+      toggle.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!dial.hasAttribute('data-open'));
+      });
+
+      document.addEventListener('click', e => {
+        if (!dial.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') setOpen(false);
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind, { once: true });
+  } else {
+    bind();
+  }
+})();
